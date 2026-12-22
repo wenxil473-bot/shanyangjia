@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5"><meta name="referrer" content="no-referrer">
-<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="13.1">
+<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="13.2">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo="><style id="editor-css">*{box-sizing:border-box}
 :root{--ink:#192d26;--muted:#67756f;--pale:#f5f7f5;--paper:#fff;--line:#e2e8e3;--green:#146444;--dark:#124b39;--mint:#e8f4ec;--danger:#af4236;--soft:#f2f6f2;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:var(--pale);font-synthesis:none;accent-color:var(--green);font-variant-numeric:tabular-nums}
 body,h1,h2,h3,p{margin:0}
@@ -2375,6 +2375,28 @@ body>main.wrap #tab-create,body>main.wrap #tab-library{margin-top:23px}
  #preview .share-choice131 button{font-size:13px;padding-inline:5px}
 }
 
+/* 13.2 — 核对本次分享和撤销实记 */
+#who132{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e2e9df;color:#284333}
+#who132 strong{font-size:16px;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#preview #who132{position:sticky;top:-1px;background:#fff;z-index:1;padding-top:7px}
+@media(max-width:790px){#preview #who132{top:57px;z-index:1}#preview .preview-header{z-index:2}}
+#who132 span{white-space:nowrap;font-size:13px;color:#456253;font-variant-numeric:tabular-nums}
+#drop-empty132{font-size:13px;padding:7px 0;color:#8f4d1f}
+#changes132{border:1px solid #dce6dc;border-radius:9px;margin:9px 0 12px;background:#fafbf8;overflow:hidden}
+#changes132 summary{font-size:13px;padding:11px;color:#225b42;font-weight:550;cursor:pointer}
+#changes132>div{font-size:13px;max-height:33dvh;overflow:auto;line-height:1.55;margin:0;padding:0 11px 11px;color:#3e5448}
+#changes132 section{border-top:1px solid #dce5da;padding-top:7px;margin-top:8px;overflow-wrap:anywhere}
+#changes132 p{font-size:13px;margin:4px 0}
+#changes132 em{font-style:normal;color:#6a6554;margin-right:6px}
+#tab-home .journal132{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#254a38;background:#f0f5ee;border-radius:7px;padding:0 6px 0 10px;margin:5px 0;font-size:13px}
+#tab-home .journal132 button{display:flex;align-items:center;gap:4px;color:#096148;font:inherit;font-weight:600;min-height:38px;padding:6px;background:transparent}
+#tab-home .journal132 .ico{height:15px;width:15px}
+
+body .brand .word132,body .viewbar .word132{display:inline-flex;align-items:flex-start;line-height:1.16;white-space:nowrap;letter-spacing:.055em;color:#163a2f;font-weight:700}
+body .viewbar .word132{font-size:17px}
+body .word132>sup{display:inline-block;position:relative;top:-.31em;margin-left:1px;font-size:clamp(9px,.46em,10px);font-weight:600;letter-spacing:.055em;line-height:1;white-space:nowrap;color:#175842}
+body .viewbar .word132>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.45;letter-spacing:0;color:#506555}
+
 body .dish13{--paint:#728978;--ear:#baaa79;--size:114px;position:relative;display:inline-block;vertical-align:middle;isolation:isolate;box-sizing:border-box;width:var(--size);height:auto;max-width:100%;flex:none;aspect-ratio:1.09;line-height:1;font:inherit;margin:0;padding:0;overflow:visible;color:#214c3b}
 body .dish13.sunlit{--paint:#cf8736;--ear:#dfb05b}
 body .dish13.sprout{--paint:#4d8572;--ear:#70a386}
@@ -2666,7 +2688,7 @@ body .provenance li .ref13>summary{font-size:13px}
 
 <header class="topbar">
 <div class="wrap top-inner">
- <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo=" alt="" width="36" height="36">膳谱</div>
+ <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo=" alt="" width="36" height="36"><span class="word132">膳谱<sup>合梁</sup></span></div>
 
  <div class="account">
   <button class="saved" id="save-open" title="保存状态与备份" aria-label="保存状态与备份"><svg class="ico" aria-hidden="true"><use href="#check-check"></use></svg><span id="save-status" role="status">正在打开</span></button>
@@ -2821,7 +2843,7 @@ body .provenance li .ref13>summary{font-size:13px}
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
  <p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注和身体资料，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 13.1 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <footer>膳谱 13.2 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3139,14 +3161,17 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  <div class="preview-columns">
   <div class="proof"><iframe id="report-frame" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox" title="打印及下载网页预览"></iframe></div>
   <div class="controls">
+   <div id="who132" aria-live="polite"></div>
    <div id="scope-settings"><div class="section-head"><h3>选择日期</h3><small id="export-count" role="status"></small></div>
    <div id="date-shortcuts"><button class="minor" id="export-today">当前日</button><button class="minor" id="export-week">本周</button><button class="minor" id="export-month">当月</button><button class="minor" id="select-all">全选</button></div>
     <div id="export-days" class="scroller"></div>
+    <button type="button" class="minor" id="drop-empty132" hidden></button>
     <label class="check"><input type="checkbox" id="include-body">附上年龄、身高、体重和性别参数</label>
     <p class="helper">内部备注与其他档案不会导出。</p>
-    <label class="check sign-off"><input type="checkbox" id="reviewed">已核对食材、份量、过敏禁忌与替换建议</label>
+    <label class="check sign-off"><input type="checkbox" id="reviewed">已核对所选日期的食材、份量和饮食限制</label>
    </div>
    <div id="review-result"></div>
+   <details id="changes132" hidden><summary></summary><div></div></details>
    <div id="export-controls">
     <div class="delivery131">
      <div class="share-choice131">
@@ -3249,6 +3274,81 @@ function makeDelivery(p,options={}){const days=p.days.filter(d=>(options.dayIds|
 module.exports = {MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,id,today,blankDay,blankPerson,rmr,totals,allRows,totalText,review,shopping,foodSnapshot,personKeys,recipientData,makeDelivery};
 
 },
+"./followup.js":(module,require,exports)=>{
+'use strict';
+const {MEALS,allRows,fmt}=require('./domain.js');
+
+// The old checkbox had no date list. A single-day review has an unambiguous scope.
+function approved(p){
+ if(Array.isArray(p.checkedDates132))return new Set(p.checkedDates132);
+ return new Set(p.reviewed&&p.days.length===1?[p.days[0].date]:[]);
+}
+function reviewed(p,days){
+ const dates=approved(p);
+ return !!days.length&&days.every(d=>dates.has(d.date)&&allRows(d).length>0);
+}
+function checkDays(p,days,on){
+ const dates=approved(p);
+ for(const d of days){
+  if(on&&allRows(d).length)dates.add(d.date);else dates.delete(d.date);
+ }
+ p.checkedDates132=p.days.filter(d=>dates.has(d.date)).map(d=>d.date);
+ p.reviewed=reviewed(p,p.days);
+}
+function reset(p){p.checkedDates132=[];p.reviewed=false}
+
+// Only compare like-for-like food records. Never subtract grams from millilitres.
+function byFood(rows){
+ const map=new Map();
+ for(const {food:f,amount} of rows){
+  const id=JSON.stringify([f.name,f.state,f.unit,f.source,f.kcal,f.carbs,f.fat,f.protein]);
+  if(!map.has(id))map.set(id,{food:f,qty:0});
+  map.get(id).qty+=amount;
+ }
+ return map;
+}
+function changes(before,after){
+ const changes=[];
+ for(const [key,label]of MEALS){
+  const a=byFood(before.meals[key]),b=byFood(after.meals[key]);
+  for(const id of new Set([...a.keys(),...b.keys()])){
+   const from=a.get(id)?.qty||0,to=b.get(id)?.qty||0;
+   if(Math.abs(from-to)<.00001)continue;
+   changes.push({date:after.date,key,label,food:(b.get(id)||a.get(id)).food,from,to});
+  }
+ }
+ return changes;
+}
+function sinceLast(days,versions){
+ const remaining=new Map(days.map(d=>[d.date,d])),groups=[];
+ for(let i=versions.length-1;i>=0&&remaining.size;i--){
+  const old=versions[i];
+  for(const d of old.person.days){
+   const current=remaining.get(d.date);
+   if(!current)continue;
+   remaining.delete(d.date);
+   groups.push({date:d.date,version:old.version,rows:changes(d,current)});
+  }
+ }
+ return {groups:groups.sort((a,b)=>a.date.localeCompare(b.date)),newDates:[...remaining.keys()]};
+}
+function line(row){
+ const {food,from,to}=row,qty=n=>fmt(n,3)+' '+food.unit;
+ return food.name+'（'+food.state+'）'+(from?to?qty(from)+' → '+qty(to):'移除 '+qty(from):'新增 '+qty(to));
+}
+function response(days,replies,answers,isDraft,only=null){
+ const text=[];
+ replies.forEach(({note,status},i)=>{
+  if(only!==null&&only!==i)return;
+  const day=days[i];
+  const line=MEALS.filter(([key])=>!isDraft&&day.meals[key]?.length&&status[key]).map(([key,l])=>l+' '+answers[status[key]]).join('，');
+  if(line||note.trim())text.push([day.date,line,note.trim()].filter(Boolean).join('\n'));
+ });
+ return {count:text.length,value:text.length?(isDraft?'餐单修改意见':'餐单反馈')+'\n'+text.join('\n\n'):''};
+}
+module.exports={reviewed,checkDays,reset,changes,sinceLast,line,response};
+
+},
 "./dish.js":(module,require,exports)=>{
 'use strict';
 // Pure view over a meal. Photos are always bundled assets. No customer data goes to a remote image service.
@@ -3324,6 +3424,11 @@ module.exports={dish,layout,unique,plateList,arranged};
 'use strict';
 // The static HTML, both link viewers and the editor share the same dish and citation components.
 module.exports=`
+body .brand .word132,body .viewbar .word132{display:inline-flex;align-items:flex-start;line-height:1.16;white-space:nowrap;letter-spacing:.055em;color:#163a2f;font-weight:700}
+body .viewbar .word132{font-size:17px}
+body .word132>sup{display:inline-block;position:relative;top:-.31em;margin-left:1px;font-size:clamp(9px,.46em,10px);font-weight:600;letter-spacing:.055em;line-height:1;white-space:nowrap;color:#175842}
+body .viewbar .word132>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.45;letter-spacing:0;color:#506555}
+
 body .dish13{--paint:#728978;--ear:#baaa79;--size:114px;position:relative;display:inline-block;vertical-align:middle;isolation:isolate;box-sizing:border-box;width:var(--size);height:auto;max-width:100%;flex:none;aspect-ratio:1.09;line-height:1;font:inherit;margin:0;padding:0;overflow:visible;color:#214c3b}
 body .dish13.sunlit{--paint:#cf8736;--ear:#dfb05b}
 body .dish13.sprout{--paint:#4d8572;--ear:#70a386}
@@ -4815,6 +4920,7 @@ const {breakdown,compactName,dateAfter,dateLabel,example,foodImage,reportThumb,f
 const {searchFoods}=require('./food-search.js');
 const {linkPayload,mealFragment}=require('./meal-only.js');
 const {shareURL}=require('./share.js');
+const F=require('./followup.js');
 const {imagePages,loadThumbnails}=require('./report-image.js');
 
 const {weekOf,weekEntries,mealBreakdown,moveRow,editTrail,groups,filterFoods,qrGraphic}=require('./workbench.js');
@@ -5003,6 +5109,7 @@ document.addEventListener('click',e=>{
 
 
 function resetDay11(){
+ lastJournal132=null;
  act12(null);real12=false;chartMetric12='kcal';$('bring12').hidden=true;
  $('history-find11').value=$('history-type11').value=$('find-cn').value=$('sort-cn').value=$('source-cn').value='';
  category.value='全部';resetCompare();
@@ -5030,7 +5137,7 @@ function dateView11(date,pick=''){
 function switchDay(d,pick=''){
  act12(null);
  if(!d)return;
- if(activeDay!==d.id&&compareFoods.length)resetCompare();
+ if(activeDay!==d.id){lastJournal132=null;if(compareFoods.length)resetCompare()}
  virtual11=person().days.includes(d)?null:d;
  activeDay=d.id;layout11='day';meal11=pick;
  if(!virtual11)try{sessionStorage.setItem('sp-day-'+person().id,d.id)}catch{}
@@ -5406,7 +5513,7 @@ function commit(){
 }
 function changed(needsReview=true,switchOnly=false){
  persistDay11();
- const p=person();if(needsReview)p.reviewed=false;
+ const p=person();if(needsReview)F.reset(p);
  if(!switchOnly||!p.updatedAt)p.updatedAt=new Date().toISOString();unsaved=true;
  if(currentTab==='profile'){paintBackupTime();profile11()}
  renderStatus();
@@ -5479,6 +5586,7 @@ function clearPreview(){
  exportState=null;shownReport=null;reportSaved=false;previousReport=false;
  clearLinks131();
  $('report-frame').removeAttribute('srcdoc');$('include-body').checked=false;$('reviewed').checked=false;
+ $('who132').replaceChildren();$('changes132').hidden=true;$('changes132').querySelector('div')?.replaceChildren();
  $('export-days').replaceChildren();$('review-result').replaceChildren();$('delivery-history').replaceChildren();
  resetImageTools('img');$('img-wrap').replaceChildren();gallery=[];shoppingText='';$('shopping-body').replaceChildren();
  for(const t of select('.fallback')){t.value='';t.hidden=true;}
@@ -5907,7 +6015,7 @@ function startExport(snapshot=null){
  $('scope-settings').hidden=previousReport;
  $('preview-title').textContent=previousReport?'导出记录 · 版本 '+snapshot.version:'预览与导出';
  $('export-days').innerHTML=person().days.map(d=>'<label class="check"><input type="checkbox" data-export-day value="'+d.id+'" '+(exportState.dayIds.includes(d.id)?'checked':'')+'>'+esc(d.date)+' '+esc(d.label)+'</label>').join('');
- $('reviewed').checked=person().reviewed;
+ $('reviewed').checked=false;
  $('date-shortcuts').hidden=person().days.length<2;
  $('share').hidden=!navigator.share;
  if(snapshot){shownReport=structuredClone(snapshot);reportSaved=true;paintReport();}else refreshExport();
@@ -5921,7 +6029,13 @@ function refreshExport(){
  $('select-all').textContent=person().days.length>MAX_EXPORT||dayIds.length===person().days.length?'清空':'全选';
  $('export-count').textContent='已选 '+dayIds.length+' / '+MAX_EXPORT+' 天';
  $('export-month').textContent=Number(day().date.slice(5,7))+' 月';
- reportSaved=false;shownReport=dayIds.length&&dayIds.length<=MAX_EXPORT?makeDelivery(person(),exportState):null;
+ const p=person(),chosen=p.days.filter(d=>dayIds.includes(d.id)),ok=!!chosen.length&&chosen.length<=MAX_EXPORT;
+ const empty=chosen.filter(d=>!allRows(d).length).length;
+ $('drop-empty132').hidden=!empty||empty===chosen.length;
+ $('drop-empty132').textContent='去掉 '+empty+' 个空白日期';
+ $('reviewed').disabled=!ok||!!empty;
+ $('reviewed').checked=ok&&F.reviewed(p,chosen);
+ reportSaved=false;shownReport=ok?makeDelivery({...p,reviewed:$('reviewed').checked},exportState):null;
  paintReport();
 }
 function focusExportDay(){
@@ -5963,10 +6077,30 @@ function prepareLinks131(report){
  catch(e){explain('meal',e)}
  shareURL(report,base,catalog).then(url=>ready('plan',url)).catch(e=>explain('plan',e));
 }
+function scope132(r){
+ const box=$('who132'),details=$('changes132');
+ details.hidden=true;details.open=false;details.querySelector('div').replaceChildren();
+ box.hidden=!r;box.replaceChildren();
+ if(!r)return;
+ const days=r.person.days;
+ const count=days.reduce((n,d)=>n+MEALS.filter(([k])=>d.meals[k].length).length,0);
+ const span=days.length===1?days[0].date:days.length+' 天';
+ const name=displayName(r.person);
+ box.innerHTML='<strong>'+esc(name)+'</strong><span>'+esc(span)+' · '+count+' 餐</span>';
+ if(previousReport||!person().deliveries.length)return;
+ const {groups,newDates}=F.sinceLast(days,person().deliveries);
+ if(!groups.length)return;
+ const updated=groups.filter(g=>g.rows.length);
+ const num=updated.reduce((n,g)=>n+g.rows.length,0);
+ details.hidden=false;
+ details.querySelector('summary').textContent='对照上次导出 · '+(num?num+' 项食材变动':'食材与份量相同')+(newDates.length?' · 新增 '+newDates.length+' 天':'');
+ details.querySelector('div').innerHTML='<p>按日期对比最近留存的计划，不含实记和说明。</p>'+groups.map(g=>'<section><b>'+esc(g.date)+' · 对比版本 '+g.version+'</b>'+(
+  g.rows.map(row=>'<p><em>'+row.label+'</em>'+esc(F.line(row))+'</p>').join('')||'<p>食材与份量相同</p>')+'</section>').join('')+(newDates.length?'<p>首次导出 '+esc(newDates.join('、'))+'</p>':'');
+}
 function paintReport(){
  const r=shownReport;
  const alertText=exportState.dayIds.length>MAX_EXPORT?'单次最多 31 天，请缩小范围':'请选择要导出的日期';
- prepareLinks131(r);
+ scope132(r);prepareLinks131(r);
  $('export-controls').hidden=!r;
  $('report-frame').srcdoc=r?reportHTML(r,reportThumb):'<p style="font:16px sans-serif;text-align:center;margin-top:20%">'+alertText+'</p>';
  $('preview').querySelector('.fallback').hidden=true;
@@ -6281,27 +6415,15 @@ function revision11(version){
  const before=person().deliveries.find(x=>x.version===version);if(!before)return;
  $('delta-head11').textContent='版本 '+version+' 与当前餐单';
  const changes=[];
- const group=rows=>{
-  const byFood=new Map();
-  for(const {food:f,amount} of rows){
-   const k=JSON.stringify([f.name,f.state,f.unit,f.source,f.kcal,f.carbs,f.fat,f.protein]);
-   if(!byFood.has(k))byFood.set(k,{food:f,qty:0});
-   byFood.get(k).qty+=amount;
-  }
-  return byFood
- };
  for(const d of before.person.days){
   const match=person().days.find(x=>x.date===d.date);
   if(!match){changes.push('<h3>'+esc(d.date)+' · 当前档案无此日期</h3>');continue}
-  for(const [k,l] of MEALS){
-   const a=group(d.meals[k]),b=group(match.meals[k]);
-   const diff=[];
-   for(const id of new Set([...a.keys(),...b.keys()])){
-    const f=(a.get(id)||b.get(id)).food,qty1=a.get(id)?.qty||0,qty2=b.get(id)?.qty||0;
-    if(Math.abs(qty1-qty2)<.00001)continue;
-    diff.push(`<div class="diff11">${photo(f,true)}<div>${esc(f.name)}<small>${esc(f.state)} · ${esc(f.source||'自填')}</small></div><span>${qty1?fmt(qty1,3)+' '+f.unit:'新增'} → <b>${qty2?fmt(qty2,3)+' '+f.unit:'移除'}</b></span></div>`);
-   }
-   if(diff.length)changes.push('<h3>'+esc(d.date)+' · '+l+'</h3>'+diff.join(''))
+  let last;
+  for(const row of F.changes(d,match)){
+   const {food:f,from:qty1,to:qty2}=row;
+   if(row.key!==last)changes.push('<h3>'+esc(d.date)+' · '+row.label+'</h3>');
+   last=row.key;
+   changes.push(`<div class="diff11">${photo(f,true)}<div>${esc(f.name)}<small>${esc(f.state)} · ${esc(f.source||'自填')}</small></div><span>${qty1?fmt(qty1,3)+' '+f.unit:'新增'} → <b>${qty2?fmt(qty2,3)+' '+f.unit:'移除'}</b></span></div>`);
   }
  }
  $('changes11').innerHTML=changes.join('')||'<div class="empty11">'+icon('check-check')+'食物和份量没有变化</div>';
@@ -6440,7 +6562,7 @@ function diary(d,range){
  ${week.map(x=>`<button class="chart-row" data-date="${x.date}" ${x.date===d.date?'aria-current="date"':''}><span>${+x.date.slice(5,7)}/${+x.date.slice(8)}</span><span class="chart-lines"><i style="width:${100*x.planned/scale}%"></i><i style="width:${100*x.actual/scale}%"></i></span><span>${x.planned===null?'—':fmt(x.planned)}</span><b>${x.actual===null?'—':fmt(x.actual)}</b><small>${x.meals?x.meals+' 餐':'未记'}</small></button>`).join('')}
  <p>只汇总已记录的食物。未记录或热量资料不全的日期显示「—」，不按零计算。</p></div>`;
 }
-let logEditor=null;
+let logEditor=null,lastJournal132=null;
 function openActual(k){
  const d=day(),saved=d.journal?.[k];
  if(d.date>today()||!Object.hasOwn(d.meals,k))return;
@@ -6487,9 +6609,23 @@ $('actual-dialog').oncancel=e=>{e.preventDefault();exitActual()};
 $('actual-dialog').onclose=()=>{
  logEditor=null;$('actual-list').replaceChildren();$('actual-results').replaceChildren();
 };
+function undoAvailable132(d,k){
+ const a=lastJournal132;
+ return a?.d===d&&a.p===person()&&a.k===k&&a.after===d.journal?.[k];
+}
+function revertJournal132(k){
+ const d=day();
+ if(!undoAvailable132(d,k))return;
+ const {earlier}=lastJournal132;
+ lastJournal132=null;
+ if(earlier)(d.journal??={})[k]=earlier;else if(d.journal)delete d.journal[k];
+ changed(false);drawHome();toast('已撤销这次实记操作');
+}
 function setJournal(d,k,rows){
  if(d!==day()||d.date>today())return;
+ const earlier=d.journal?.[k];
  act12(null);if(rows?.length)(d.journal??={})[k]=structuredClone(rows);else if(d.journal)delete d.journal[k];
+ lastJournal132={p:person(),d,k,earlier,after:d.journal?.[k]};
  changed(false);drawHome();
 }
 $('actual-save').onclick=()=>{
@@ -6600,6 +6736,7 @@ function drawHome(){
     return `<section class="serving10">
      <div class="topmeal10"><div class="when"><b>${icon(mealIcons[k])}${l}</b><span>${energyOf(rows)} kcal</span></div>
      <div class="tick">${d.date>now?'<small>未到日期</small>':log?`<button data-actual="${k}" class="done10" aria-label="修改${l}实记">${icon('check-check')}已记 ${energyOf(log)} kcal</button>`:`${rows.length?`<button data-log="${k}" aria-label="按计划吃完${l}">${icon('check')}按计划吃完</button>`:''}<button data-actual="${k}" aria-label="填写${l}实记">实记</button>`}</div></div>
+     ${undoAvailable132(d,k)?`<div class="journal132"><span>${log?lastJournal132.earlier?'已修改':'已记录':'已移除'}${l}实记</span><button data-undo-log132="${k}" aria-label="撤销${l}实记操作">${icon('undo-2')}撤销</button></div>`:''}
      ${mac11(rows)}<div class="foodgrid">${meal11&&!rows.length?'<div class="none11">还没安排'+l+'，可以添加食物或选择常用餐。</div>':''}${rows.map(r=>`<div class="piece10"><button data-details="${r.id}" title="${esc(r.food.name)} · 查看来源与营养">${photo(r.food)}<span>${esc(r.food.name)}<small>${meal11?nutrition(r)+' kcal':fmt(r.amount,2)+' '+r.food.unit} · ${esc(r.food.state)}</small></span></button>${meal11?portionButtons11(r):''}${!unsafe&&lookup(r.food,catalog)?`<button class="swap10" aria-label="替换${l}${esc(r.food.name)}" title="替换食物" data-swap="${r.id}">${icon('arrow-right-left')}</button>`:''}</div>`).join('')}</div>
      <div class="line10 more10"><button data-add="${k}" aria-label="添加${l}食物">${icon('plus')}添加食物</button><button data-combo="${k}" aria-label="${l}常用餐与批量添加">${icon('book-open')}常用餐</button>${rows.length?`<button data-divide12="${k}">${icon('utensils')}共锅分餐</button>`:''}</div>
      ${source12(d,k)}
@@ -7033,6 +7170,7 @@ document.addEventListener('click',async e=>{
  estimate();saveDraft();field('name').focus();
  }
  if('basket'in a){$('shopping-range').value='week';setupShop12();openPanel('shopping-dialog');}
+ if(a.undoLog132)revertJournal132(a.undoLog132);
  if(a.log&&day().date<=today()&&day().meals[a.log]?.length&&!day().journal?.[a.log])setJournal(day(),a.log,day().meals[a.log]);
  if(a.fact){
   const f=catalog[a.fact];foodDetails({food:f,amount:100});
@@ -7074,6 +7212,7 @@ async function init(){
   state={people:[demo],currentId:demo.id};
  }
  if(!person())state.currentId=state.people[0].id;
+ for(const p of state.people)p.reviewed=F.reviewed(p,p.days);
  activeDay=resumeDay(person());
  connectVault();
  $('save-now').onclick=$('save-again').onclick=manualSave;
@@ -7270,7 +7409,14 @@ $('select-all').onclick=()=>markExport($('select-all').textContent==='全选'?pe
 $('export-week').onclick=()=>markExport(spanWeek().filter(d=>allRows(d).length));
 $('export-today').onclick=()=>markExport([day()]);
 $('export-month').onclick=()=>markExport(person().days.filter(d=>d.date.startsWith(day().date.slice(0,7))&&allRows(d).length));
-$('reviewed').onchange=e=>{person().reviewed=e.target.checked;changed(false);refreshExport();};
+$('reviewed').onchange=e=>{
+ const p=person();
+ if(previousReport||exportState?.personId!==p.id)return;
+ const days=p.days.filter(d=>exportState.dayIds.includes(d.id));
+ if(days.length>MAX_EXPORT||!days.length)return;
+ F.checkDays(p,days,e.target.checked);changed(false);refreshExport();
+};
+$('drop-empty132').onclick=()=>markExport(person().days.filter(d=>exportState.dayIds.includes(d.id)&&allRows(d).length));
 for(const b of select('#export-controls button'))b.onclick=()=>{try{exportAction(b.id);}catch(e){toast(e.message);}};
 $('preview').onclose=()=>{if(!$('preview').open)clearLinks131();if(currentTab==='home')drawHome();if(currentTab==='history')renderHistory();};
 $('img-prev').onclick=()=>{if(imageIndex>0){imageIndex--;paintImage();}};
@@ -7284,6 +7430,157 @@ $('img-save').onclick=()=>{
 $('custom-form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),basis=Number(data.get('basis'));const f={name:String(data.get('name')).trim(),state:String(data.get('state')).trim(),unit:data.get('unit'),source:String(data.get('source')).trim(),sourceNote:'由方案制定者按包装标签录入，已换算成每100单位。',url:null,kcal:Number(data.get('energy'))/(data.get('energyUnit')==='kJ'?4.184:1)*100/basis};for(const k of ['protein','carbs','fat'])f[k]=data.get(k)===''?null:Number(data.get(k))*100/basis;if(!f.name||!f.state||!f.source||MACROS.some(k=>f[k]!=null&&(!Number.isFinite(f[k])||f[k]<0||f[k]>(k==='kcal'?1000:100)))){toast('请核对标签基准、名称、来源及每100单位营养值');return;}selectFood(f);};
 
 };
+
+},
+"./reader-day.js":(module,require,exports)=>{
+'use strict';
+const {MEALS,allRows,today,esc}=require('./domain.js');
+
+// Limit the screen and printout to the same selected date. The link stays intact.
+function install({days,nodes,available,isDraft,answers,replies,replyDay,renderReply,answer}){
+ const get=id=>document.getElementById(id);
+ const main=document.querySelector('main'),bar=document.querySelector('.viewbar');
+ const quick=[],at=today();
+ const sub=document.createElement('div');sub.id='reading132';
+ const picker=bar.querySelector('select');
+ const multi=days.length>1;
+ const print=get('print');
+ const stamp=document.createElement('p');stamp.className='print-date132';
+ main.querySelector('.receipt-header')?.append(stamp);
+ function choose(i,jump=false){
+  const day=days[i];
+  main.classList.toggle('single132',!!day);
+  nodes.forEach((el,j)=>el.classList.toggle('other132',!!day&&i!==j));
+  const active=sub.querySelector('[data-scope132="'+i+'"]');
+  for(const button of sub.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===active));
+  if(active){
+   const a=active.getBoundingClientRect(),parent=active.parentElement,b=parent.getBoundingClientRect();
+   if(a.left<b.left||a.right>b.right)parent.scrollLeft+=a.left-b.left+a.width/2-b.width/2;
+  }
+  if(picker)picker.hidden=!!day;
+  print.textContent=day?'打印当天':'打印 / PDF';
+  stamp.textContent=day?'本次仅打印 '+day.date:'';
+  const j=available.indexOf(day);
+  if(j>=0){replyDay.value=String(j);renderReply()}
+  if(jump&&day)nodes[i].scrollIntoView({block:'start'});
+ }
+ if(multi){
+  const rail=document.createElement('div');rail.className='dateRail132';
+  rail.setAttribute('role','group');rail.setAttribute('aria-label','查看餐单日期');
+  rail.innerHTML='<button data-scope132="-1">全部</button>'+days.map(({date},i)=>{
+   const when=at===date?'今天':'周'+'日一二三四五六'[new Date(date+'T12:00:00Z').getUTCDay()];
+   return '<button data-scope132="'+i+'" aria-label="'+esc(date+' '+when)+'"><small>'+when+'</small><b>'+Number(date.slice(5,7))+'/'+Number(date.slice(8))+'</b></button>';
+  }).join('');
+  rail.onclick=e=>{const b=e.target.closest('button');if(b)choose(Number(b.dataset.scope132))};
+  sub.append(rail);
+  const current=days.findIndex(d=>d.date===at);
+  if(current>=0&&days.length>5){
+   const todayBtn=document.createElement('button');todayBtn.id='to-today132';todayBtn.textContent='今天';
+   todayBtn.onclick=()=>{choose(current);window.scrollTo(0,0)};
+   bar.querySelector('#print').before(todayBtn);
+  }
+  bar.after(sub);
+  choose(-1);
+  get('jump-day').addEventListener('click',()=>choose(days.indexOf(available[+replyDay.value])),true);
+ }
+ const inline=[];
+ nodes.forEach((section,dayIndex)=>{
+  const d=days[dayIndex],index=available.indexOf(d);
+  if(index<0||d.date>at||isDraft||!allRows(d).length)return;
+  const meter=document.createElement('div');meter.className='progress132';meter.setAttribute('role','status');
+  const h=section.querySelector('h2');h.after(meter);
+  quick.push({meter,index,keys:MEALS.filter(([k])=>d.meals[k].length).map(([k])=>k)});
+  for(const [key,label] of MEALS){
+   const heading=section.querySelector('h3.'+key);
+   if(!heading||!d.meals[key].length)continue;
+   const line=document.createElement('div');line.className='mealReply132';line.dataset.forMeal=key;
+   line.setAttribute('role','group');line.setAttribute('aria-label',d.date+' '+label+'反馈');
+   line.innerHTML='<span>这餐</span>'+answers.slice(1).map((text,j)=>'<button type="button" data-choice132="'+(j+1)+'">'+text+'</button>').join('');
+   const foods=heading.nextElementSibling;
+   if(!foods)continue;
+   foods.after(line);inline.push({line,index,key});
+   line.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    replyDay.value=String(index);
+    answer(index,key,Number(b.dataset.choice132));
+   };
+  }
+ });
+ return function sync(){
+  for(const {line,index,key}of inline){
+   const pick=replies[index].status[key];
+   for(const b of line.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.choice132===pick));
+  }
+  for(const {meter,index,keys}of quick){
+   const n=keys.filter(k=>replies[index].status[k]).length;
+   const suffix=get('reply-keep').checked?'':' · 暂存';
+   meter.textContent='已填 '+n+' / '+keys.length+' 餐'+(n?suffix+' · 在「反馈」复制':'');
+  }
+ };
+}
+module.exports={install};
+
+},
+"./reader-style.js":(module,require,exports)=>{
+'use strict';
+module.exports=`
+@media screen{
+ .print-date132{display:none}
+ body[data-reader=plan] .viewbar select{max-width:42%}
+ .viewbar #to-today132{background:#eef4ed;color:#18523c;border-color:#d9e6dc;font-weight:550}
+ body:not([data-reader=plan]) #reading132,.viewbar [hidden],main.single132>.other132,main.single132>:is(.summary-report,.shopping-report,.provenance){display:none!important}
+ #reading132{max-width:960px;margin:0 auto;padding:2px 12px}
+ .dateRail132{display:flex;align-items:stretch;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:8px 0 3px}
+ .dateRail132 button,.mealReply132 button{font-family:inherit;font-size:14px;background:#fff;color:#335844;border:1px solid #dce5db;border-radius:9px;min-height:38px;cursor:pointer}
+ .dateRail132 button{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;padding:5px 10px;min-width:53px;line-height:1.4}
+ .dateRail132 small{font-size:12px;color:inherit}
+ .dateRail132 b{font-variant-numeric:tabular-nums}
+ .dateRail132 button[aria-pressed=true],.mealReply132 button[aria-pressed=true]{color:white;background:#1a624a;border-color:#1a624a}
+ .progress132{font-size:13px;line-height:1.6;color:#346248;margin:4px 0 6px}
+ .mealReply132{display:flex;align-items:center;gap:7px;margin:11px 0 6px;padding:4px 0}
+ .mealReply132 span{font-size:13px;color:#587165;padding-right:5px}
+ .mealReply132 button{flex:1;max-width:118px;min-height:38px;background:#f4f7f2;padding:7px 5px;font-size:13px}
+ #reader-tools .keep-line{margin-bottom:9px;line-height:1.35}
+ #reader-tools .keep-line small{color:#526e5d}
+ #reader-tools .keep-line small[data-error]{color:#994213}
+ #reader-tools #reply-range132:not([hidden]){display:flex;background:#f0f4ee;border-radius:8px;margin:12px 0 4px;padding:3px}
+ #reader-tools #reply-panel #reply-range132 button{flex:1;border:0;background:none;color:#495f52;font-size:13px}
+ #reader-tools #reply-panel #reply-range132 button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #2a402015;color:#154b34;font-weight:600}
+ #reader-tools #reply-panel .send132{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+ #reader-tools #reply-panel .send132 button{flex:1;min-height:42px}
+ #reader-tools #reply-info{display:block;margin:6px 0 14px;color:#48614f}
+ #reader-tools #reply-panel .reply-meal button[aria-pressed=true],.mealReply132 button[aria-pressed=true]{font-weight:600}
+ #reader-tools #buy-panel .buy-tools{position:sticky;top:0;z-index:1;background:white;padding-top:9px}
+ #reader-tools #buy-panel .receive-row b{color:#1b493c}
+ #reader-tools #buy-panel small{color:#566a5e}
+ #reader-tools #reply-panel #reply-note{font-size:16px}
+ @media(max-width:790px){
+  #reader-tools{margin:4px auto}
+  #reader-tools .keep-line{padding:7px 1px 3px;margin-bottom:7px}
+  #reader-tools #reply-panel>summary{padding-block:10px 6px}
+  #reader-tools #reply-panel .reply-meal{padding-block:5px}
+  #reader-tools #reply-panel .reply-line{margin:4px 0 9px}
+  #reader-tools #reply-panel #reply-note{min-height:72px;margin-bottom:2px}
+  #reader-tools #reply-range132:not([hidden]){margin-top:6px}
+  #reader-tools #reply-panel .send132{margin:3px 0}
+  #reader-tools #reply-info{margin:4px 0 9px}
+ }
+ @media(max-height:730px){
+  #reader-tools #reply-panel .send132{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:white;padding-block:6px;box-shadow:0 -4px 8px #fff}
+ }
+ @media(max-width:380px){
+  .mealReply132{gap:4px}
+  .mealReply132 span{padding-right:2px}
+  .mealReply132 button{font-size:12px;padding-inline:3px}
+  body[data-reader=plan] .viewbar select{max-width:34%}
+  .viewbar #to-today132{padding-inline:6px}
+ }
+}
+@media print{
+ main.single132>.other132,main.single132>:is(.summary-report,.shopping-report,.provenance),main:not(.single132) .print-date132{display:none!important}
+ main.single132 .print-date132{display:block;color:#173b2f;font-weight:600;font-size:11pt}
+ #reading132,.mealReply132,.progress132,#to-today132{display:none!important}}
+`;
 
 },
 "./reader.js":(module,require,exports)=>{
@@ -7346,7 +7643,6 @@ const css=`
  #reader-tools textarea{resize:vertical}
  #reader-tools #reply-note{min-height:90px}
  #reader-tools .reply-meal button{min-height:39px}
- body:not([data-reader=plan]) .viewbar span{color:#617869;font-weight:500}
  .copy-meal131{background:#f2f6f0;border:1px solid #d9e5d9;border-radius:7px;color:#20553a;padding:7px 10px;margin-left:auto;font:500 13px/1.35 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
  .copy-fallback131{width:100%;padding:10px;border:1px solid #b6cfba;color:inherit;border-radius:7px;font:inherit;font-size:15px;margin-bottom:9px}
  .read-notes131{margin-top:10px;padding:16px 18px;border-radius:12px;border:1px solid #dce4dc;background:white}
@@ -7369,7 +7665,7 @@ const css=`
 `;
 function mount(days,draft){
  const $=selector=>document.querySelector(selector);
- const style=document.createElement('style');style.textContent=css;document.head.append(style);
+ const style=document.createElement('style');style.textContent=css+require('./reader-style.js');document.head.append(style);
  const nav=document.createElement('nav');
  nav.id='read-nav131';nav.setAttribute('aria-label','餐单与反馈');
  nav.innerHTML='<div>'+pages.map(([id,title,d])=>'<button type="button" data-read="'+id+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+title+'</button>').join('')+'</div>';
@@ -7387,7 +7683,7 @@ function mount(days,draft){
   if(old)pos[old]=window.scrollY;
   body.dataset.reader=id;
   for(const b of nav.querySelectorAll('button'))if(b.dataset.read===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
-  $('.viewbar span').textContent=id==='plan'?'膳谱':'膳谱  /  '+pages.find(a=>a[0]===id)[1];
+  $('#read-loc132').textContent=id==='plan'?'':'　/　'+pages.find(a=>a[0]===id)[1];
   if(old)window.scrollTo(0,top||old===id?0:(pos[id]||0));
  };
  nav.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.read)};
@@ -7414,6 +7710,8 @@ async function mountShopping(days,isDraft){
  const {shopping,fmt,esc,allRows,MEALS,today}=require('./domain.js');
  const available=days.filter(d=>allRows(d).length);
  if(!available.length)return;
+ const {response}=require('./followup.js');
+ let sync=()=>{};
  const answers=['未填','按计划','有调整','没吃'];
  const dayNodes=[...document.querySelectorAll('main section.day,main section.simple-day')];
  const bar=document.querySelector('.viewbar'),wrap=document.createElement('div');
@@ -7422,11 +7720,14 @@ async function mountShopping(days,isDraft){
  <details id="reply-panel"><summary>${isDraft?'给出修改意见':'记录与反馈'} <small id="reply-count"></small></summary>
  <div class="reply-line"><select id="reply-day" aria-label="反馈日期"></select><button id="jump-day">查看这天餐单</button></div>
  <div id="reply-items"></div><label class="reply-note"><span id="note-tip"></span><textarea id="reply-note" rows="2" maxlength="320" placeholder="如午餐少了半碗饭，晚餐想换一种蔬菜"></textarea></label>
+ <div id="reply-range132" hidden role="group" aria-label="复制反馈的范围"><button type="button" data-range132="day" aria-pressed="true">仅这一天</button><button type="button" data-range132="all" aria-pressed="false">全部已填</button></div>
  <textarea readonly id="reply-out" rows="4" aria-label="发给制定人的文字" hidden></textarea>
- <div class="reply-line"><small id="reply-info" role="status">仅复制文字，由你发送。</small><button type="button" id="reply-copy">复制全部反馈</button></div>
+ <div class="send132"><button type="button" id="reply-copy">复制当天反馈</button></div>
+ <small id="reply-info" role="status">仅复制文字，由你发送。</small>
  </details>
  <div class="keep-line"><label><input id="reply-keep" type="checkbox"> 本机记住勾选与反馈</label><small id="keep-state" role="status">默认刷新后清空</small></div>`;
  bar.after(wrap);
+ wrap.prepend(wrap.querySelector('.keep-line'));
  const get=id=>document.getElementById(id);
  const panel=get('buy-panel'),pick=s=>panel.querySelector(s),range=pick('select'),left=pick('input'),lines=pick('.buy-rows'),copy=pick('button'),note=pick('.buy-foot'),fallback=pick('textarea');
  const replyDay=get('reply-day'),replyNote=get('reply-note'),out=get('reply-out'),keep=get('reply-keep'),info=get('keep-state');
@@ -7437,6 +7738,19 @@ async function mountShopping(days,isDraft){
  });
  replyDay.value=String(Math.max(0,available.findIndex(d=>d.date===today())));
  let key=null,raw=null,local=null;
+ let sendAll=false;
+ const scopeBox=get('reply-range132');
+ scopeBox.hidden=available.length<2;
+ function resetScope(){
+  sendAll=false;
+  for(const b of scopeBox.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.range132==='day'));
+ }
+ scopeBox.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  sendAll=b.dataset.range132==='all';
+  for(const el of scopeBox.querySelectorAll('button'))el.setAttribute('aria-pressed',String(b===el));
+  updateResponse();
+ };
  try{
   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(location.hash)));
   key='sp-reader-v1-'+Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
@@ -7470,18 +7784,29 @@ async function mountShopping(days,isDraft){
  keep.disabled=!key;keep.checked=!!local&&!!key;
  if(!key)info.textContent='本页暂存，刷新后清空';
  else if(keep.checked)info.textContent='已从本机恢复';
+ function warn(msg){
+  info.dataset.error='true';info.textContent=msg;keep.checked=false;keep.disabled=true;
+  sync();
+ }
+ window.addEventListener('storage',e=>{
+  if(key&&(e.key===key||e.key===null)&&e.storageArea===localStorage&&localStorage.getItem(key)!==raw)warn('其他窗口已改动，当前页暂停保存。请先复制反馈。');
+ });
  function persist(remove=false){
   if(!key||(!keep.checked&&!remove))return;
   try{
+   delete info.dataset.error;
    if(localStorage.getItem(key)!==raw){
-    info.textContent='其他窗口有更新，本页未保存。可先复制反馈。';return;
+    warn('其他窗口有更新，本页未保存。请先复制反馈。');return;
    }
    if(remove){
     localStorage.removeItem(key);raw=null;info.textContent='本机副本已清除，本页刷新后清空';return;
    }
    const next=JSON.stringify({feedback:replies,checks:Object.fromEntries([...marks].map(([k,v])=>[k,[...v]])),pantry});
    localStorage.setItem(key,next);raw=next;info.textContent='已存本机 · 仅限这个链接';
-  }catch{info.textContent='未能写入，请先复制反馈'}
+  }catch{
+   if(remove){keep.checked=true;info.dataset.error='true';info.textContent='未能清除本机副本，请检查浏览器设置。'}
+   else{keep.checked=false;info.dataset.error='true';info.textContent='未能写入，本页暂存。请先复制反馈。'}
+  }finally{sync()}
  }
  keep.onchange=()=>{
   if(!keep.checked&&!confirm('清除这个链接在本机保存的勾选、库存和反馈？当前页面仍可查看。')){keep.checked=true;return}
@@ -7509,7 +7834,7 @@ async function mountShopping(days,isDraft){
   const invalid=lines.querySelector('input:invalid');
   pick('summary small').textContent='待买 '+todo.length+' / '+items.length;
   copy.disabled=!todo.length||!!invalid;
-  note.textContent=invalid?'请检查已有数量。':(todo.length?'':'已全部备齐。')+'按标注状态合计。已有量按食物共用，勾选按日期范围分开。';
+  note.textContent=invalid?'请检查已有数量。':(todo.length?'':'已全部备齐。')+(scope!=='all'&&available.length>1?'单日清单独立扣减库存，多天采购请选择全部日期。':'按标注状态合计，勾选按日期范围分开。');
   text=['待买清单 · '+chosen[0].date+(chosen.length>1?' 至 '+chosen.at(-1).date+'（'+chosen.length+' 天）':''),...todo].join('\n');
  }
  lines.oninput=e=>{
@@ -7541,15 +7866,22 @@ async function mountShopping(days,isDraft){
  };
  function updateResponse(){
   replyRev++;
-  const content=[];
-  replies.forEach(({note,status},i)=>{
-   const line=MEALS.filter(([k])=>status[k]).map(([k,l])=>l+' '+answers[status[k]]).join('，');
-   if(line||note.trim())content.push([available[i].date,line,note.trim()].filter(Boolean).join('\n'));
-  });
-  get('reply-count').textContent=content.length?'已填 '+content.length+' 天':'';
-  out.hidden=!content.length;get('reply-copy').disabled=!content.length;
-  out.value=content.length?(isDraft?'餐单修改意见':'餐单反馈')+'\n'+content.join('\n\n'):'';
-  get('reply-info').textContent='只复制预览内容，需自行发送。';
+  const all=response(available,replies,answers,isDraft);
+  const content=sendAll?all:response(available,replies,answers,isDraft,+replyDay.value);
+  get('reply-count').textContent=all.count?'已填 '+all.count+' 天':'';
+  out.hidden=!content.count;get('reply-copy').disabled=!content.count;
+  get('reply-copy').textContent=sendAll?'复制全部反馈（'+all.count+' 天）':'复制当天反馈';
+  out.value=content.value;
+  get('reply-info').textContent=content.count?'复制上方文字后，请自行粘贴发送。':all.count?'这天尚未填写，可切换到「全部已填」。':'填写后可预览并复制反馈。';
+  sync();
+ }
+ function answer(i,k,v){
+  const entry=replies[i],d=available[i];
+  if(!entry||isDraft||d.date>today()||!d.meals[k]?.length||![1,2,3].includes(v))return;
+  if(entry.status[k]===v)delete entry.status[k];else entry.status[k]=v;
+  resetScope();
+  if(replyDay.value===String(i))renderReply();else updateResponse();
+  persist();
  }
  function renderReply(){
   const i=+replyDay.value,d=available[i],entry=replies[i],allow=!isDraft&&d.date<=today();
@@ -7559,18 +7891,16 @@ async function mountShopping(days,isDraft){
  }
  get('reply-items').onclick=e=>{
   const btn=e.target.closest('button');if(!btn)return;
-  const entry=replies[+replyDay.value],k=btn.dataset.reply,v=+btn.dataset.choice;
-  if(entry.status[k]===v)delete entry.status[k];else entry.status[k]=v;
-  for(const el of btn.parentElement.querySelectorAll('button'))el.setAttribute('aria-pressed',String(entry.status[k]===+el.dataset.choice));
-  updateResponse();persist();
+  const {reply,choice}=btn.dataset;answer(+replyDay.value,reply,+choice);
+  get('reply-items').querySelector('[data-reply="'+reply+'"][data-choice="'+choice+'"]')?.focus({preventScroll:true});
  };
  replyNote.oninput=()=>{replies[+replyDay.value].note=replyNote.value;updateResponse();persist()};
- replyDay.onchange=renderReply;
+ replyDay.onchange=()=>{resetScope();renderReply()};
  get('jump-day').onclick=()=>dayNodes[days.indexOf(available[+replyDay.value])]?.scrollIntoView({block:'start'});
  dayNodes.forEach((el,i)=>{
   const idx=available.indexOf(days[i]);if(idx<0)return;
   const btn=document.createElement('button');btn.className='give-reply';btn.textContent=isDraft?'建议修改这天':'反馈这天的餐单';
-  btn.onclick=()=>{replyDay.value=String(idx);renderReply();get('reply-panel').open=true;get('reply-panel').scrollIntoView({block:'start'})};
+  btn.onclick=()=>{replyDay.value=String(idx);resetScope();renderReply();get('reply-panel').open=true;get('reply-panel').scrollIntoView({block:'start'})};
   el.append(btn);
  });
  get('reply-copy').onclick=async()=>{
@@ -7578,6 +7908,7 @@ async function mountShopping(days,isDraft){
   try{await navigator.clipboard.writeText(text);if(n===replyRev)get('reply-info').textContent='已复制，请粘贴发送';}
   catch{if(n===replyRev){out.focus();out.select();get('reply-info').textContent='长按或按 Ctrl+C 复制'}}
  };
+ sync=require('./reader-day.js').install({days,nodes:dayNodes,available,isDraft,answers,replies,replyDay,renderReply:replyDay.onchange,answer});
  render();renderReply();
 }
 
@@ -7666,7 +7997,7 @@ module.exports = async function view(){
 
   `;
   document.head.append(style);
-  document.body.innerHTML='<div class="viewbar"><span>膳谱</span><button id="print">打印 / PDF</button></div>'+rendered;
+  document.body.innerHTML='<div class="viewbar"><span class="word132">膳谱<sup>合梁</sup><i id="read-loc132"></i></span><button id="print">打印 / PDF</button></div>'+rendered;
   const print=document.getElementById('print');
   print.onclick=()=>window.print();
   require('./references.js').copySupport(document);
