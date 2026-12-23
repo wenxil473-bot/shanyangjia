@@ -2395,7 +2395,6 @@ body>main.wrap #tab-create,body>main.wrap #tab-library{margin-top:23px}
 
 body .brand .word132,body .viewbar .word132{display:inline-flex;align-items:flex-start;line-height:1.16;white-space:nowrap;letter-spacing:.055em;color:#163a2f;font-weight:700}
 body .viewbar .word132{font-size:17px}
-body .word132>sup{display:inline-block;position:relative;top:-.31em;margin-left:1px;font-size:clamp(9px,.46em,10px);font-weight:600;letter-spacing:.055em;line-height:1;white-space:nowrap;color:#175842}
 body .viewbar .word132>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.45;letter-spacing:0;color:#506555}
 
 body .dish13{--paint:#728978;--ear:#baaa79;--size:114px;position:relative;display:inline-block;vertical-align:middle;isolation:isolate;box-sizing:border-box;width:var(--size);height:auto;max-width:100%;flex:none;aspect-ratio:1.09;line-height:1;font:inherit;margin:0;padding:0;overflow:visible;color:#214c3b}
@@ -2862,7 +2861,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 
 <header class="topbar">
 <div class="wrap top-inner">
- <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo=" alt="" width="36" height="36"><span class="word132">膳谱<sup>合梁</sup></span></div>
+ <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo=" alt="" width="36" height="36"><span class="word132">膳谱</span></div>
 
  <div class="account">
   <button class="saved" id="save-open" title="保存状态与备份" aria-label="保存状态与备份"><svg class="ico" aria-hidden="true"><use href="#check-check"></use></svg><span id="save-status" role="status">正在打开</span></button>
@@ -4110,7 +4109,6 @@ module.exports={dish,layout,unique,plateList,arranged,compose,plate,serving};
 module.exports=`
 body .brand .word132,body .viewbar .word132{display:inline-flex;align-items:flex-start;line-height:1.16;white-space:nowrap;letter-spacing:.055em;color:#163a2f;font-weight:700}
 body .viewbar .word132{font-size:17px}
-body .word132>sup{display:inline-block;position:relative;top:-.31em;margin-left:1px;font-size:clamp(9px,.46em,10px);font-weight:600;letter-spacing:.055em;line-height:1;white-space:nowrap;color:#175842}
 body .viewbar .word132>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.45;letter-spacing:0;color:#506555}
 
 body .dish13{--paint:#728978;--ear:#baaa79;--size:114px;position:relative;display:inline-block;vertical-align:middle;isolation:isolate;box-sizing:border-box;width:var(--size);height:auto;max-width:100%;flex:none;aspect-ratio:1.09;line-height:1;font:inherit;margin:0;padding:0;overflow:visible;color:#214c3b}
@@ -8858,7 +8856,7 @@ module.exports = async function view(){
 
   `;
   document.head.append(style);
-  document.body.innerHTML='<div class="viewbar"><span class="word132">膳谱<sup>合梁</sup><i id="read-loc132"></i></span><button id="print">打印 / PDF</button></div>'+rendered;
+  document.body.innerHTML='<div class="viewbar"><span class="word132">膳谱<i id="read-loc132"></i></span><button id="print">打印 / PDF</button></div>'+rendered;
   const print=document.getElementById('print');
   print.onclick=()=>window.print();
   require('./references.js').copySupport(document);
