@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5"><meta name="referrer" content="no-referrer">
-<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.1">
+<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.2">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo="><style id="editor-css">*{box-sizing:border-box}
 :root{--ink:#192d26;--muted:#67756f;--pale:#f5f7f5;--paper:#fff;--line:#e2e8e3;--green:#146444;--dark:#124b39;--mint:#e8f4ec;--danger:#af4236;--soft:#f2f6f2;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:var(--pale);font-synthesis:none;accent-color:var(--green);font-variant-numeric:tabular-nums}
 body,h1,h2,h3,p{margin:0}
@@ -2625,6 +2625,84 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
  #quick15 .quick15 button{min-width:0;min-height:35px;padding:3px 0;font-size:13px}
  #quick15 [data-sort14="417"]{grid-column:span 2}
 }
+/* Nutrient review and actual portions */
+button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:100%;min-height:42px;padding:9px 12px;margin-top:10px;background:#edf5ee;border-radius:10px;color:var(--dark);font-size:14px;overflow-wrap:anywhere}
+.go142 span{margin-left:auto;color:#476656;font-size:12px}
+.go142 .ico{width:16px;height:16px}
+#nutri142{margin:16px 0;scroll-margin:80px;font-variant-numeric:tabular-nums}
+#heading142{margin:0}
+#heading142:focus{outline:0}
+.row142,.pick142,.portion142 summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.modes142,.scopes142{display:grid;gap:4px;padding:4px;border-radius:12px;background:#eff4f0}
+.modes142{grid-template-columns:repeat(2,minmax(54px,1fr))}
+.scopes142{margin:12px 0 6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.scopes142 button,.modes142 button{min-width:0;min-height:36px;color:#37594b;font-size:14px;border-radius:9px}
+.scopes142 button[aria-pressed=true]{background:white;color:#0c5139;box-shadow:0 1px 4px #173c2921;font-weight:650}
+.modes142 button[aria-pressed=true],#factors142 button[aria-pressed=true]{background:var(--dark);color:white}
+.note142,#nutri142 p{color:#53685d}
+.cards142{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.cards142 button{display:flex;align-items:start;flex-direction:column;padding:11px 14px;border:1px solid var(--line);border-radius:11px;gap:2px;text-align:left}
+.cards142 button[aria-pressed=true]{border-color:var(--green);background:#f0f8f1;box-shadow:inset 0 0 0 1px var(--green)}
+.cards142 span{color:#365245;font-size:14px}
+.cards142 strong{font-size:19px;color:#173d2f;overflow-wrap:anywhere;max-width:100%}
+.pick142{justify-content:flex-start;gap:12px}.pick142 label{flex:none}
+.pick142 label{font-size:14px;color:#475f54;white-space:nowrap}
+.pick142 select{width:min(360px,100%);min-width:0;background-color:white;padding-block:9px}
+.result142{margin-top:20px;flex-wrap:wrap}
+.result142 h3{font-size:17px;margin:0;overflow-wrap:anywhere}
+.result142 b{font-size:20px;color:var(--green)}
+.sources142{max-height:350px;overflow:auto;padding:0 6px 0 0}
+.portion142{padding:10px 2px;border-top:1px solid #ebefec;font-size:14px}
+.portion142 summary{min-height:35px;list-style:none;position:relative}
+.portion142 summary:has(.bar142){padding-bottom:11px}
+.portion142 summary a,.portion142 p a{color:var(--green);text-underline-offset:3px}
+.intro142{flex-wrap:wrap;gap:0 6px}
+.intro142 button{flex-shrink:0;min-height:38px;color:var(--green);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.cards142 button{justify-content:flex-start}
+.portion142 summary::-webkit-details-marker{display:none}
+.portion142 summary:after{content:"";width:6px;height:6px;border-right:1.5px solid #50695b;border-bottom:1.5px solid #50695b;transform:rotate(45deg);margin:0 4px 4px;flex-shrink:0}
+.portion142[open] summary:after{transform:rotate(225deg);margin:4px 4px 0}
+.portion142 span{flex:1;overflow-wrap:anywhere}
+.portion142 b{font-size:15px;text-align:right;overflow-wrap:anywhere;max-width:48%}
+.portion142 small{display:block;margin-top:1px}
+.bar142{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#eef3f0;border-radius:4px;margin-top:7px}
+.bar142 i{height:100%;border-radius:4px;display:block;background:#679477}
+.share142{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+.share142 summary,.diff142 summary{padding:6px 0;font-size:14px;color:var(--green);font-weight:600}
+.share142 textarea{display:block;width:100%;resize:vertical;font-size:15px;line-height:1.65;margin:10px 0;background:#f9fbf9}
+.none142{padding:20px;text-align:center}
+.diff142{margin:8px 0 0;background:#f8f8f2;border-radius:9px;padding:2px 10px}
+.diff142 p{font-size:13px;margin:4px 0 8px;overflow-wrap:anywhere}
+#scale142{border-bottom:1px solid var(--line);padding:6px 0 10px;font-size:14px;font-weight:600}
+#scale142 small,#delta142{font-size:12px;font-weight:400;color:#52685e}
+#factors142{margin-top:6px}
+@media(hover:hover){.cards142 button:hover,.go142:hover,.scopes142 button:not([aria-pressed=true]):hover{background:#e3f0e6}}
+@media(max-width:690px){
+ .cards142{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .cards142 button{padding:8px 10px;gap:0}
+ .cards142 strong{font-size:17px}
+ .scopes142 button{font-size:13px;min-height:38px}
+ #nutri142{margin:10px 0;scroll-margin:68px}
+ .go142 span{font-size:12px}
+ #tab-home button.go142{margin-top:2px}
+}
+@media(max-width:360px){
+ .cards142 strong{font-size:15px}
+ .scopes142{gap:2px}
+ .modes142{grid-template-columns:repeat(2,minmax(44px,1fr))}
+ .go142{gap:4px}
+ #factors142 button{font-size:12px}
+}
+#actual-dialog{padding-bottom:0;scroll-padding-bottom:85px}
+#actual-dialog #actual-delete{font-size:13px;padding:9px 0;margin:6px 0 4px}
+#actual-dialog .actions{position:sticky;bottom:0;z-index:2;padding:11px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:10px;background:#fff;box-shadow:0 -5px 8px -7px #1939272b}
+#actual-dialog #actual-save{min-height:42px;padding:8px 18px}
+#actual-dialog [data-real-amount]{scroll-margin-bottom:15px}
+@media(max-width:380px){
+ #actual-dialog .actions{gap:4px}
+ #actual-dialog #actual-save{padding-inline:10px}
+}
+@media(max-height:390px){#actual-dialog .actions{position:static}}
 </style>
 </head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
@@ -2925,9 +3003,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 </section>
 <section id="ranking14" aria-label="营养素快速排序">
  <div id="quick15"></div>
- <div id="active-rank15" hidden><strong id="rank-name15"></strong><button id="asc14" type="button" hidden>从高到低 ↓</button><button type="button" id="clear-rank15" aria-label="清除营养素排序">清除</button></div>
+ <div id="active-rank15" hidden><strong id="rank-name15"></strong><button type="button" data-fromrank142>查看当日明细</button><button id="asc14" type="button" hidden>从高到低 ↓</button><button type="button" id="clear-rank15" aria-label="清除营养素排序">清除</button></div>
 </section><div id="group11"></div>
-<div class="libline11"><div class="switch11"><button data-view11="grid">图鉴</button><button data-view11="list">列表</button></div><span id="match-cn" aria-live="polite"></span><button class="minor" data-reset11>重置筛选</button></div>
+<div class="libline11"><div class="switch11"><button data-view11="grid">图鉴</button><button data-view11="list">列表</button></div><span id="match-cn" aria-live="polite"></span><button class="minor" data-reset11 aria-label="清除筛选，查看全部食物">查看全部</button></div>
 <div id="tray11">
  <div id="tray-plate13"></div>
  <button id="tray-toggle131" aria-controls="tray-body131" aria-expanded="false"><b id="tray-title131" aria-live="polite">已选</b><small id="tray-meta131"></small></button>
@@ -3027,7 +3105,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
  <p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 14.1 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <footer>膳谱 14.2 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3114,10 +3192,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
 <dialog id="actual-dialog" aria-labelledby="actual-title">
  <div class="section-head"><div><h2 id="actual-title"></h2><small id="actual-date"></small></div><button class="icon-only" id="actual-cancel" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
  <div class="actual-metrics" id="actual-stats" aria-live="polite"></div>
- <div id="actual-plate13"></div><div id="actual-list"></div><div id="actual12"></div>
+ <div id="actual-plate13"></div><div id="scale142" hidden><div>整餐份量 <small>手动修改后，以新份量为 100%</small></div><div class="scopes142" id="factors142"></div><div id="delta142" role="status"></div></div><div id="actual-list"></div><div id="actual12"></div>
  <label class="search"><svg class="ico" aria-hidden="true"><use href="#search"/></svg><input id="actual-query" type="search" placeholder="搜索并添加实际吃的食物" aria-label="搜索实际食物" autocomplete="off"></label>
  <div id="actual-results"></div><p class="helper" id="actual-hint"></p>
- <div class="actions"><button type="button" data-combo="actual" class="minor">常用餐</button><button class="minor" id="actual-plan">按原计划</button><button class="minor danger" id="actual-delete">撤销记录</button><button id="actual-save" class="primary">记录本餐</button></div>
+ <button class="minor danger" id="actual-delete">撤销记录</button>
+ <div class="actions"><button type="button" data-combo="actual" class="minor">常用餐</button><button class="minor" id="actual-plan">按原计划</button><button id="actual-save" class="primary">记录本餐</button></div>
 </dialog>
 <dialog id="shopping-dialog" aria-labelledby="shopping-title"><div class="section-head"><h2 id="shopping-title">备料清单</h2><button type="button" class="icon-only" aria-label="关闭" data-close><svg class="ico" aria-hidden="true"><use href="#x"></use></svg></button></div>
  <label>汇总范围<select id="shopping-range"><option value="day">当天</option><option value="week">餐单所在周</option><option value="all">全部日期</option></select></label><div class="splitinputs12 shops12"><label>选择餐次<select id="shop-meal12"><option value="">所有餐次</option><option value="breakfast">早餐</option><option value="lunch">午餐</option><option value="dinner">晚餐</option><option value="snack">加餐</option></select></label><label>备餐份数<select id="shop-scale12"><option value="1">1 份</option><option value="2">2 份</option><option value="3">3 份</option><option value="4">4 份</option><option value="5">5 份</option><option value="6">6 份</option><option value="7">7 份</option><option value="8">8 份</option><option value="9">9 份</option><option value="10">10 份</option><option value="11">11 份</option><option value="12">12 份</option><option value="13">13 份</option><option value="14">14 份</option><option value="15">15 份</option><option value="16">16 份</option><option value="17">17 份</option><option value="18">18 份</option><option value="19">19 份</option><option value="20">20 份</option></select></label></div><div class="shop-head"><small id="shop-range"></small><b id="shop-count"></b></div><progress id="shop-meter" aria-label="采购进度"></progress><div class="shop-head"><label class="check"><input id="shop-left" type="checkbox">只看待买</label><button id="shop-reset" class="minor">清空勾选</button></div><details id="stock-info"><summary id="stock-summary"></summary><div id="stock-view"></div></details><p class="helper stock-tip">按同一称重状态扣除已有量。库存由你更新，打卡不会自动扣减。</p><p id="shop-finish" hidden>本次采购已完成</p><div id="shopping-body" class="scroller"></div><div id="buy12"></div><button id="copy-shopping" class="primary full"><svg class="ico" aria-hidden="true"><use href="#copy"></use></svg>复制清单</button><textarea hidden readonly class="fallback" aria-label="备料文字"></textarea></dialog>
@@ -3407,6 +3486,140 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div role="status" id="toast" hidden></div>
 <script type="module">
 const factories = {
+"./summary142.js":(module,require,exports)=>{
+'use strict';
+const {MEALS,MACROS,foodSnapshot,esc,fmt}=require('./domain.js');
+const {foods}=require('./catalog.js');
+const Rank=require('./ranks15.js'), M=require('./micro14.js'), F=require('./followup.js');
+const {urls}=require('./references.js'),supp=require('./supplement15.json');
+const quick=['301','303','304','309','306','307','401','291'];
+const keyOf=f=>JSON.stringify(foodSnapshot(f));
+const lookup=new Map();
+for(const f of Object.values(foods)){
+ const key=keyOf(f);
+ lookup.set(key,lookup.has(key)?null:f);
+}
+function entries(day,real,scope){
+ return MEALS.flatMap(([key,meal])=>{
+  if(scope&&scope!==key)return [];
+  const rows=(real?day.journal:day.meals)?.[key]||[];
+  return rows.map(({food,amount})=>({meal,food,amount,match:food.unit==='g'?lookup.get(keyOf(food)):null}));
+ });
+}
+function total(rows,key){
+ const parts=rows.map(r=>{
+  const raw=MACROS.includes(key)?r.food[key]:r.match?M.rankValue(r.match,key):null;
+  return {...r,raw,value:Number.isFinite(raw)?raw*r.amount/100:null};
+ }).sort((a,b)=>(b.value??-1)-(a.value??-1));
+ const numeric=parts.filter(p=>p.value!=null);
+ const trace=parts.filter(p=>p.raw==='Tr').length;
+ return {key,parts,trace,known:numeric.length,count:rows.length,
+  sum:numeric.length?numeric.reduce((s,p)=>s+p.value,0):null};
+}
+const number=n=>n!==0&&Math.abs(n)<.01?M.value(n):fmt(n,2);
+function display(t){
+ const u=Rank.labels[t.key][1];
+ return t.sum==null?(t.trace?'微量':'—'):number(t.sum)+' '+u;
+}
+function caption(t){
+ return t.known===t.count?'全部有数值':t.known+' / '+t.count+' 项有数值';
+}
+function heading(d,rows,actual,scope){
+ const type=actual?'实记':'计划',meal=MEALS.find(([k])=>k===scope)?.[1];
+ return [d.date,type,meal||'合计 '+new Set(rows.map(r=>r.meal)).size+' 餐'].join(' · ');
+}
+function summaryText(d,actual,scope,key){
+ const rows=entries(d,actual,scope);
+ if(!rows.length)return '';
+ const items=Array.from(new Set([...MACROS,...quick,key])).map(k=>total(rows,k));
+ const lines=items.filter(t=>t.sum!==null||t.key===key||MACROS.includes(t.key)).map(t=>
+  Rank.labels[t.key][0]+'  '+display(t)+(t.known===t.count?'':'（'+caption(t)+'）'));
+ return ['膳谱 · 营养小结',heading(d,rows,actual,scope),...lines,
+  actual?'仅含已记录的食物。':'按计划份量估算，非实际摄入。',
+  '只合计有数值的部分。微量和缺值未计入，— 表示无数值。'].join('\n');
+}
+function source(p,key){
+ const f=p.match;
+ if(MACROS.includes(key))return f?.source||'原记录';
+ if(!f)return '未匹配到相同的克重食物记录';
+ if(f.chinaReference){
+  const area=supp.iodine[f.code],vit=supp.vitamin[f.code];
+  const table=key==='iodine'&&area?'表四 · 第 '+area[0]+' 页 · 按品名匹配，采样地 '+area[3]:
+   (key==='biotin'||key==='421')&&vit?'表 5-2 · 第 '+vit[0]+' 页 · 编码 '+f.code:'编码 '+f.code+' · PDF 第 '+f.page+'–'+(f.page+1)+' 页';
+  return '中国食物成分表 第 6 版 · '+table;
+ }
+ return M.data[f.id]?.ndb?'USDA SR28 · NDB '+M.data[f.id].ndb+'（近似匹配）':'食物库未列数值';
+}
+function access(p,key){
+ const f=p.match;
+ if(!f)return '';
+ const sr=!f.chinaReference&&!MACROS.includes(key);
+ if(sr&&!M.data[f.id]?.ndb)return '';
+ const url=f.chinaReference?urls[14]:sr?'https://github.com/maxsu/USDA-SR28':urls[17];
+ const text=f.chinaReference?'核对图书版本':sr?'查看 SR28 数据表':'查看原表文件';
+ return ' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+text+' ↗</a>';
+}
+function contribution(t){
+ const [label,u]=Rank.labels[t.key];
+ const parts=t.parts.map(p=>{
+  const name=esc(p.food.name),v=p.value==null?M.value(p.raw):number(p.value)+' '+u;
+  const share=t.sum&&p.value!=null?Math.min(100,100*p.value/t.sum):0;
+  return '<details class="portion142"><summary><span>'+name+'<small>'+p.meal+' · '+esc(p.food.state)+' · '+fmt(p.amount,3)+' '+esc(p.food.unit)+'</small></span><b>'+esc(v)+'</b>'+
+    (p.value==null?'':'<span class="bar142" aria-hidden="true"><i style="width:'+share+'%"></i></span>')+'</summary>'+
+    '<p>'+esc(source(p,t.key))+access(p,t.key)+(p.value==null?'':'<br>每 100 '+esc(p.food.unit)+' 含 '+esc(M.value(p.raw))+' '+u+' × '+fmt(p.amount,3)+' ÷ 100')+'</p></details>';
+ }).join('');
+ const missing=t.count-t.known-t.trace;
+ return '<div class="row142 result142"><h3>'+esc(label)+' · '+(t.known<t.count?'已知小计':'合计')+'</h3><b>'+esc(display(t))+'</b></div>'+
+ '<p>'+[caption(t),t.trace?t.trace+' 项微量':'',missing?missing+' 项缺值':''].filter(Boolean).join('，')+'。'+
+ (t.sum?'条形表示占已知小计的比例。':'')+'点食物看来源。</p>'+
+ '<div class="sources142">'+parts+'</div>';
+}
+function options(key){
+ return Rank.groups('').map(g=>'<optgroup label="'+esc(g.name)+'">'+g.keys.map(k=>'<option value="'+k+'" '+(key===k?'selected':'')+'>'+esc(Rank.labels[k].join(' · '))+'</option>').join('')+'</optgroup>').join('');
+}
+function panel(d,actual,scope,key){
+ const rows=entries(d,actual,scope),label=Rank.labels[key][0];
+ const tabs='<div class="row142"><div><h2 id="heading142" tabindex="-1">营养明细</h2><small>'+esc(d.date)+'</small></div><div class="modes142">'+
+ ['计划','实记'].map((l,i)=>'<button type="button" data-mode142="'+i+'" aria-pressed="'+(!!i===actual)+'">'+l+'</button>').join('')+'</div></div>'+
+ '<div class="scopes142">'+[['','全部'],...MEALS].map(([k,l])=>'<button type="button" data-scope142="'+k+'" aria-pressed="'+(k===scope)+'">'+l+'</button>').join('')+'</div>';
+ if(!rows.length)return tabs+'<div class="none142"><p>'+(actual?'尚无实记，只统计已记录的食物。':'还没有安排食物。')+'</p><button type="button" class="secondary" data-back142>返回餐单</button></div>';
+ const cards=quick.map(k=>{
+  const t=total(rows,k);
+  return '<button type="button" data-nutrient142="'+k+'" aria-pressed="'+(key===k)+'"><span>'+esc(Rank.labels[k][0])+'</span><strong>'+
+   esc(display(t))+'</strong>'+(t.known===t.count?'':'<small>'+caption(t)+'</small>')+'</button>';
+ }).join('');
+ const meals=MEALS.filter(([,l])=>rows.some(r=>r.meal===l)).map(([,l])=>l).join('、');
+ const copy='<details class="share142"><summary>分享营养小结</summary><p>仅复制下方文字，不含姓名、体检数据或备注。</p><textarea id="text142" aria-label="营养小结预览" rows="7" readonly>'+esc(summaryText(d,actual,scope,key))+'</textarea><button type="button" class="primary" id="copy142">复制小结</button> <small role="status" id="status142"></small></details>';
+ return tabs+'<div class="row142 intro142"><p class="note142">'+(actual?'仅统计实记':'按计划份量估算')+' · '+meals+' · '+rows.length+' 项食物</p><button type="button" data-preview142>分享小结</button></div>'+
+ '<div class="cards142">'+cards+'</div>'+
+ '<div class="pick142"><label for="key142">全部成分</label><select id="key142">'+options(key)+'</select></div>'+
+ '<div aria-live="polite">'+contribution(total(rows,key))+'</div>'+
+ '<button type="button" class="go142" data-library142>去食物库看'+esc(label)+'排名 <span aria-hidden="true">→</span></button>'+copy;
+}
+function scale(base,factor){
+ if(!base.length||base.some(v=>!Number.isFinite(v)||v<.1||v>3000))return null;
+ if(base.some(v=>v*factor<10||v*factor>300000))return null;
+ const next=base.map(v=>factor===100?v:Math.round(v*factor*10)/1000);
+ return next.every(v=>v>=.1&&v<=3000)?next:null;
+}
+function diff(d,k){
+ if(!d.journal?.[k]?.length)return '';
+ const delta=F.changes(d,{date:d.date,meals:{...d.meals,[k]:d.journal[k]}});
+ return delta.length?'<details class="diff142"><summary>计划与实记 · '+delta.length+' 项变化</summary>'+delta.map(r=>'<p>'+esc(F.line(r))+'</p>').join('')+'</details>':'';
+}
+function comparison(plan,rows){
+ if(!rows.length||!plan.length||rows.some(r=>r.amount==null))return '';
+ const bits=['kcal','protein'].map(k=>{
+  const a=total(plan,k),b=total(rows,k);
+  if(a.known!==a.count||b.known!==b.count)return '';
+  const delta=b.sum-a.sum;
+  return Rank.labels[k][0]+' '+(Math.abs(delta)<.0000001?'相同':(delta>0?'+':'−')+number(Math.abs(delta))+' '+Rank.labels[k][1]);
+ }).filter(Boolean);
+ return bits.length?'与计划相比　'+bits.join('　'):'';
+}
+module.exports={entries,total,summaryText,panel,scale,diff,comparison};
+
+},
 "./ranks15.js":(module,require,exports)=>{
 'use strict';
 const Micro=require('./micro14.js'),{esc}=require('./domain.js');
@@ -3794,6 +4007,7 @@ function detail(p,d,real){
 function render(p,d,real){
  return '<div class="guide-head"><div class="line-actions"><h1>能量收支</h1><select class="right" aria-label="能量日期" id="energy-date14">'+(p.days.includes(d)?p.days:[...p.days,d]).map(day=>'<option value="'+esc(day.id)+'" '+(day.id===d.id?'selected':'')+'>'+esc(day.date)+'</option>').join('')+'</select></div><div class="line-actions">'+['计划','实记'].map((l,i)=>'<button type="button" data-energy14="'+i+'" aria-pressed="'+(Boolean(i)===real)+'">'+l+'</button>').join('')+'<label class="eat14">本日净运动 kcal <input id="eat14" type="number" inputmode="decimal" min="0" max="10000" step="any" value="'+(p.sport14?.[d.date]??'')+'" placeholder="选填"></label></div><small>填运动额外消耗，休息日可填 0。不要填全天活动热量。</small></div>'+
  '<div id="detail14">'+detail(p,d,real)+'</div>'+
+ '<section class="paper" id="nutri142" aria-labelledby="heading142"></section>'+
  '<section class="paper legend14"><h2>消耗是怎样算的</h2><dl>'+
  [['TDEE · 全天总消耗','包括静息、进食和活动。定制使用 EER 估计维持需要，输入的运动值只拆分已有总量。'],
  ['BMR · 基础代谢','需在严格的空腹、静卧等条件下测定。有报告值时用于示意，否则展示 Mifflin 公式估计的静息代谢 RMR，二者条件不同。'],
@@ -7091,7 +7305,36 @@ $('confirm-restore').onclick=async()=>{
 
 const form=$('consult'), field=n=>form.elements.namedItem(n);
 const H=require('./health14.js'),R=require('./rules14.js'),Panel=require('./panel14.js'),Energy=require('./energy14.js'),Micro=require('./micro14.js');
-let actual14=false,asc14=false;
+const Summary=require('./summary142.js');
+let actual14=false,asc14=false,scope142='',metric142='301';
+function render142(focusSelector){
+ const box=$('nutri142');
+ box.innerHTML=Summary.panel(day(),actual14,scope142,metric142);
+ if(focusSelector)box.querySelector(focusSelector)?.focus({preventScroll:true});
+}
+function reveal142(){
+ $('heading142').focus({preventScroll:true});
+ $('nutri142').scrollIntoView({block:'start'});
+}
+function setMode142(actual,fromPanel){
+ actual14=actual;
+ const y=$('nutri142').getBoundingClientRect().top;
+ select('[data-energy14]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.energy14)===+actual));
+ $('detail14').innerHTML=Energy.detail(person(),day(),actual14);
+ render142(fromPanel?'[data-mode142][aria-pressed=true]':'');
+ if(fromPanel)window.scrollBy(0,$('nutri142').getBoundingClientRect().top-y);
+}
+async function copy142(){
+ const area=$('text142'),status=$('status142');
+ try{
+  await navigator.clipboard.writeText(area.value);
+  status.textContent='已复制，可直接粘贴发送';
+ }catch{
+  if(!area.isConnected)return;
+  area.focus();area.select();
+  status.textContent='已选中文字，请手动复制';
+ }
+}
 $('optional-new14').innerHTML=H.panel('new');
 $('optional-my14').innerHTML=H.panel('my');
 $('prefs-new14').innerHTML=Panel.choices('new');
@@ -7143,7 +7386,7 @@ function setSelected14(root){
  else{person().meats14=list;changed(false)}
 }
 function drawEnergy14(){
- $('tab-energy').innerHTML=Energy.render(person(),day(),actual14);
+ $('tab-energy').innerHTML=Energy.render(person(),day(),actual14);render142();
 }
 function drawLabs14(){
  H.fill($('exam-my'),person().exam14);
@@ -7187,7 +7430,11 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  if(e.target.id==='energy-date14'){
  const d=person().days.find(d=>d.id===e.target.value);
- if(d&&validInputs())switchDay(d);drawEnergy14();
+ if(!d||!validInputs()){e.target.value=day().id;return}
+ switchDay(d);drawEnergy14();
+ }
+ if(e.target.id==='key142'){
+  metric142=e.target.value;render142('#key142');
  }
 });
 document.addEventListener('click',e=>{
@@ -7197,7 +7444,31 @@ document.addEventListener('click',e=>{
  const a=b.dataset;
  if('all14'in a||'none14'in a){const el=b.closest('.meats14');Panel.showMeats(el,'all14'in a?allMeats14:[]);setSelected14(el)}
  if('auto14'in a){field('percent14').value='';estimate();saveDraft()}
- if('energy14'in a&&validInputs()){actual14=!!Number(a.energy14);drawEnergy14()}
+ if('energy14'in a&&validInputs())setMode142(!!Number(a.energy14),false);
+ if('mode142'in a&&validInputs())setMode142(!!Number(a.mode142),true);
+ if('summary142'in a||'fromrank142'in a){
+  if(!validInputs())return;
+  scope142='fromrank142'in a?'':meal11;
+  if('fromrank142'in a)metric142=$('sort-cn').value||'301';
+  actual14=!!(scope142?day().journal?.[scope142]?.length:actualRows(day()).length);
+  showTab('energy');reveal142();
+ }
+ if('scope142'in a){
+  scope142=a.scope142;render142('[data-scope142][aria-pressed=true]');
+ }
+ if(a.nutrient142){
+  metric142=a.nutrient142;render142('[data-nutrient142][aria-pressed=true]');
+ }
+ if('library142'in a&&validInputs()){
+  $('find-cn').value=$('source-cn').value='';category.value='全部';
+  $('sort-cn').value=metric142;asc14=false;if(scope142)target11=scope142;showTab('library');
+ }
+ if('back142'in a&&validInputs()){meal11=scope142;showTab('home')}
+ if('preview142'in a){
+  const panel=$('nutri142').querySelector('.share142');panel.open=true;
+  panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'center'});
+ }
+ if(b.id==='copy142')copy142();
  if(a.sort14){picker15.close();pickRank15($('sort-cn').value===a.sort14?'':a.sort14)}
  if(b.id==='asc14'){asc14=!asc14;drawLibrary()}
 });
@@ -7321,7 +7592,7 @@ function clearDraft(){
  $('draft-label').textContent='';
 }
 function switchDraft(){
- actual14=false;
+ actual14=false;scope142='';metric142='301';$('tab-energy').replaceChildren();
  changingDraft=true;
  try{form.reset()}finally{changingDraft=false}
  restoreDraft();syncNew14();
@@ -7416,12 +7687,29 @@ function openActual(k){
  logEditor={k,d,custom:commonFoods(person()).map(r=>r.food).filter(f=>!lookup(f,catalog)),rows:structuredClone(saved||d.meals[k]),dirty:false};
  $('actual-title').textContent=MEALS.find(([key])=>key===k)[1]+' · 实际摄入';
  $('actual-date').textContent=d.date+'　'+displayName(person());
+ $('actual-save').textContent=saved?'保存修改':'记录本餐';
  $('actual-delete').hidden=!saved;$('actual-plan').disabled=!d.meals[k].length;
  $('actual-query').value='';$('actual-results').replaceChildren();
  drawActual();openPanel('actual-dialog');
  if(!logEditor.rows.length)$('actual-query').focus();
 }
+function base142(){
+ logEditor.base142=logEditor.rows.map(r=>r.amount);
+ logEditor.factor142=100;
+}
+$('factors142').innerHTML=[50,75,100,125,150].map(f=>'<button type="button" data-factor142="'+f+'">'+f+'%</button>').join('');
+$('factors142').onclick=e=>{
+ const button=e.target.closest('[data-factor142]');
+ if(!logEditor||!button||button.disabled)return;
+ const factor=+button.dataset.factor142,next=Summary.scale(logEditor.base142,factor);
+ if(!next||logEditor.factor142===factor)return;
+ select('[data-real-amount]').forEach((el,i)=>{
+  el.value=next[i];logEditor.rows[i].amount=next[i];
+ });
+ logEditor.factor142=factor;logEditor.dirty=true;updateActual();
+};
 function drawActual(){
+ base142();
  const {rows}=logEditor;
  $('actual-list').innerHTML=rows.map(({food:f,amount},i)=>`<div class="actual-row">${photo(f)}<span>${esc(f.name)}<small>${esc(f.state)} · <span data-energy="${i}"></span></small></span><label><input type="number" min="0.1" max="3000" step="any" inputmode="decimal" value="${amount??''}" required data-real-amount="${i}" aria-label="${esc(f.name)}实际份量">${f.unit}</label><button type="button" class="icon-only" data-skip="${i}" aria-label="移除${esc(f.name)}">${icon('x')}</button></div>`).join('')||'<p class="helper">搜索食物，添加实际吃过的内容。</p>';
  updateActual();
@@ -7434,12 +7722,20 @@ function updateActual(){
  $('actual12').innerHTML=foot('diary',bad?'请先补齐份量。':rows.length?'已录 '+rows.length+' 项，合计 '+energyOf(rows)+' kcal。':'');
  $('actual-stats').innerHTML=metricCells(bad?[]:rows);
  $('actual-save').disabled=!rows.length||bad;
+ $('scale142').hidden=!rows.length;
+ select('[data-factor142]').forEach(b=>{
+  const f=+b.dataset.factor142;
+  b.disabled=!Summary.scale(logEditor.base142,f);
+  b.setAttribute('aria-pressed',String(!b.disabled&&logEditor.factor142===f));
+  b.title=b.disabled?'调整后份量须在 0.1 至 3000 之间':'整餐调整至 '+f+'%';
+ });
+ $('delta142').textContent=bad?'请先补齐有效份量':Summary.comparison(logEditor.d.meals[logEditor.k],rows);
  $('actual-hint').textContent=bad?'请填写 0.1–3000 之间的份量。':'热量与营养按输入份量估算。仅更新实际记录，分享餐单仍按原计划。';
 }
 $('actual-list').oninput=e=>{
  const el=e.target;if(!el.hasAttribute('data-real-amount'))return;
  logEditor.rows[+el.dataset.realAmount].amount=el.checkValidity()?Number(el.value):null;
- logEditor.dirty=true;updateActual();
+ logEditor.dirty=true;base142();updateActual();
 };
 $('actual-query').oninput=e=>{
  const q=e.target.value.trim();
@@ -7454,7 +7750,7 @@ function exitActual(){
 $('actual-cancel').onclick=exitActual;
 $('actual-dialog').oncancel=e=>{e.preventDefault();exitActual()};
 $('actual-dialog').onclose=()=>{
- logEditor=null;$('actual-list').replaceChildren();$('actual-results').replaceChildren();
+ logEditor=null;$('delta142').textContent='';$('actual-list').replaceChildren();$('actual-results').replaceChildren();
 };
 function undoAvailable132(d,k){
  const a=lastJournal132;
@@ -7485,7 +7781,7 @@ $('actual-delete').onclick=()=>{
  setJournal(logEditor.d,logEditor.k,null);$('actual-dialog').close();toast('已撤销这餐记录');
 };
 $('actual-plan').onclick=()=>{
- if(logEditor.d.meals[logEditor.k].length&&confirm('用计划份量替换此处的食物？点「记录本餐」后才会生效。')){
+ if(logEditor.d.meals[logEditor.k].length&&confirm('用计划份量替换此处的食物？保存后才会生效。')){
   logEditor.rows=structuredClone(logEditor.d.meals[logEditor.k]);logEditor.dirty=true;drawActual();
  }
 };
@@ -7520,7 +7816,7 @@ function kcalPanel(p,d,planned,actual,loggedMeals,gap){
  ${p.tdee?`<div>估算消耗 <b>${fmt(p.tdee)} kcal</b></div>`:''}
  ${count&&d.scope==='partial'?'<small>当前仅安排部分餐次</small>':''}
  ${displayMetrics.some(([k])=>[actual[k],planned[k]].some(t=>t.count&&t.known<t.count))?'<small>≥ 仅计已知数据，— 表示无数据。</small>':''}
- </div></section>`;
+ </div><button class="go142" type="button" data-summary142><b>${meal11?picked11(meal11):''}营养明细</b><span>钙、铁、维生素等</span>${icon('chevron-right')}</button></section>`;
 }
 
 
@@ -7587,6 +7883,7 @@ function drawHome(){
      ${undoAvailable132(d,k)?`<div class="journal132"><span>${log?lastJournal132.earlier?'已修改':'已记录':'已移除'}${l}实记</span><button data-undo-log132="${k}" aria-label="撤销${l}实记操作">${icon('undo-2')}撤销</button></div>`:''}
      ${mac11(rows)}<div class="foodgrid">${meal11&&!rows.length?'<div class="none11">还没安排'+l+'，可以添加食物或选择常用餐。</div>':''}${rows.map(r=>`<div class="piece10"><button data-details="${r.id}" title="${esc(r.food.name)} · 查看来源与营养">${photo(r.food)}<span>${esc(r.food.name)}<small>${meal11?nutrition(r)+' kcal':fmt(r.amount,2)+' '+r.food.unit} · ${esc(r.food.state)}</small></span></button>${meal11?portionButtons11(r):''}${!unsafe&&lookup(r.food,catalog)?`<button class="swap10" aria-label="替换${l}${esc(r.food.name)}" title="替换食物" data-swap="${r.id}">${icon('arrow-right-left')}</button>`:''}</div>`).join('')}</div>
      <div class="line10 more10"><button data-add="${k}" aria-label="添加${l}食物">${icon('plus')}添加食物</button><button data-combo="${k}" aria-label="${l}常用餐与批量添加">${icon('book-open')}常用餐</button>${rows.length?`<button data-divide12="${k}">${icon('utensils')}共锅分餐</button>`:''}</div>
+     ${Summary.diff(d,k)}
      ${source12(d,k)}
     </section>`
   }).join('')}
