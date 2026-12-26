@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5"><meta name="referrer" content="no-referrer">
-<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.3">
+<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.4">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo="><style id="editor-css">*{box-sizing:border-box}
 :root{--ink:#192d26;--muted:#67756f;--pale:#f5f7f5;--paper:#fff;--line:#e2e8e3;--green:#146444;--dark:#124b39;--mint:#e8f4ec;--danger:#af4236;--soft:#f2f6f2;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:var(--pale);font-synthesis:none;accent-color:var(--green);font-variant-numeric:tabular-nums}
 body,h1,h2,h3,p{margin:0}
@@ -2847,6 +2847,46 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
 .cap143 [data-today143]{min-height:41px;color:var(--green);font-size:14px;font-weight:600;margin-left:auto;padding:0 5px}
 .posterActions143{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
 .posterActions143 button{min-height:42px;padding-inline:12px}
+#receive144{width:min(580px,95vw);max-height:min(91dvh,860px);color:var(--ink);font-variant-numeric:tabular-nums;scroll-padding:10px 0 92px}
+#receive144 .section-head{margin-bottom:12px;align-items:flex-start}
+#receive144 small,#receive144 p{color:#53695f;line-height:1.6;font-size:13px;overflow-wrap:anywhere}
+#receive144 p{margin:7px 0 10px}
+#who144{color:var(--green)}
+#receiptInput144{padding:12px;display:block;width:100%;font-size:16px;border-radius:12px;resize:vertical;line-height:1.55}
+#receive144 button{min-height:42px}
+#receive144 #check144{display:flex;width:100%;margin:9px 0}
+#receiptInfo144{color:#225741;font-size:14px;scroll-margin-top:6px}
+#receiptInfo144[data-error=true]{color:#92441c}
+#receiptPreview144{display:grid;gap:10px}
+#receiptPreview144>section,#receiptPreview144>label{margin:0;min-width:0;display:block;border-radius:12px;padding:13px 14px;font-size:14px;line-height:1.5}
+#receiptPreview144 .skip144{background:#f5f4ef;color:#624c28}
+#receiptPreview144 small{display:block}
+#receiptPreview144 .review144{border:1px solid #d9e4db;background:white;cursor:pointer}
+#receiptPreview144 .review144:has(:checked){background:#f3faf4;border-color:#549471}
+.take144,.checkrow144,#batchUndoBox144,#identifyWrap144:not([hidden]),#decision144:not([hidden]){display:flex;align-items:center;gap:9px}
+.take144{padding-bottom:9px}
+.take144 small{margin-left:auto}
+.checkrow144{justify-content:space-between;padding:7px 0;border-top:1px solid #e4ede6;flex-wrap:wrap;gap:4px;color:#334b3f}
+.checkrow144 span:first-child{overflow-wrap:anywhere;font-weight:550}
+.checkrow144 span:last-child{margin-left:auto}
+.checkrow144 small{font-weight:400;font-size:12px!important}
+.checkrow144 strong{color:#137452}
+#identifyWrap144{margin:8px 0 0;font-size:14px;padding:11px 0;cursor:pointer}
+#verifyName144{overflow-wrap:anywhere}
+#decision144{position:sticky;bottom:-25px;background:white;padding:8px 0 19px}
+#decision144 button{flex:1}
+#batchNote144{background:#edf5ec;border-radius:12px;color:#1c563f;padding:12px;margin:14px 0;font-weight:600;font-size:14px}
+#batchNote144 small{display:block;margin:5px 0;font-weight:400}
+#batchUndoBox144 button{font-size:14px}
+#tab-review [data-inbox144],#tab-history [data-inbox144]{color:#146242;font-weight:600;min-height:42px;font-size:14px;gap:6px}
+#tab-review [data-inbox144]{width:100%;margin:12px 0 0;border-radius:9px;background:#eff5ef}
+#tab-history [data-inbox144]{margin:4px 0}
+@media(max-width:700px){
+ #receive144{padding:16px}
+ #decision144{bottom:-16px}
+ #receiptPreview144 .review144{padding:10px}
+ .take144{gap:6px}
+}
 </style>
 </head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
@@ -3249,8 +3289,8 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
   </div></div>
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
- <p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 14.3 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <button type="button" data-inbox144><svg class="ico" aria-hidden="true"><use href="#clipboard-list"/></svg>接收份量单</button><p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
+ <footer>膳谱 14.4 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3333,6 +3373,17 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
 <textarea id="digest-output" readonly aria-label="发送前预览" rows="9"></textarea>
 <p class="helper">仅导出预览文字，不含姓名、身体资料和内部备注。</p>
 <div class="actions end"><button class="secondary" id="digest-text">下载文本</button><button class="primary" id="digest-copy">复制实记</button></div>
+</dialog>
+<dialog id="receive144" aria-labelledby="receiveTitle144">
+ <div class="section-head"><div><h2 id="receiveTitle144">接收份量单</h2><small>当前档案　<b id="who144"></b></small></div><button class="icon-only" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div id="batchNote144" role="status" hidden><span></span><small>本次录入可撤销，刷新、切换档案或修改这批实记后失效。</small><div id="batchUndoBox144"><button type="button" class="secondary" id="batchUndo144">撤销本次</button><button type="button" class="primary" id="batchSee144">查看周报</button></div></div>
+ <p>请对方在餐单链接的「反馈」里点「复制份量单」，把收到的整段文字粘贴到这里。已有实记会保留。</p>
+ <textarea id="receiptInput144" rows="5" placeholder="膳谱 · 实吃份量单" aria-label="粘贴实吃份量单" autocomplete="off" spellcheck="false" maxlength="64000"></textarea>
+ <button type="button" id="check144" class="secondary" disabled>核对份量</button>
+ <p id="receiptInfo144" role="status"></p>
+ <div id="receiptPreview144"></div>
+ <label id="identifyWrap144" hidden><input type="checkbox" id="identify144"><span id="verifyName144"></span></label>
+ <div id="decision144" hidden><button class="secondary" data-close>取消</button><button type="button" id="apply144" class="primary" disabled>记入实吃</button></div>
 </dialog>
 <dialog id="actual-dialog" aria-labelledby="actual-title">
  <div class="section-head"><div><h2 id="actual-title"></h2><small id="actual-date"></small></div><button class="icon-only" id="actual-cancel" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
@@ -3631,6 +3682,432 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div role="status" id="toast" hidden></div>
 <script type="module">
 const factories = {
+"./receipt144.js":(module,require,exports)=>{
+'use strict';
+// Portable text with no profile identifiers, links, notes or executable payload.
+// Each line is checked against a row in the local plan. Numbers are the only
+// information used to create journal entries, always with local food snapshots.
+const {MEALS,today,id}=require('./domain.js');
+const head='膳谱 · 实吃份量单',guide='计划 → 实吃',maxLength=64000;
+const plain=s=>String(s??'').replace(/[\\〔〕\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]/gu,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+const desc=({food:f})=>plain(f.name)+'〔'+plain(f.state)+'〕';
+const round=v=>Math.round(v*1000)/1000;
+const valid=(v,original)=>Number.isFinite(v)&&(v===0||v>=.1&&v<=3000&&(v===original||v===round(v)));
+function readAmount(s,base){
+ if(typeof s!=='string'||!/^\d{1,4}(?:\.\d{1,20})?$/.test(s))return null;
+ return valid(Number(s),base)?Number(s):null;
+}
+function restore(day,raw,status){
+ const edits={};
+ for(const [k] of MEALS){
+  const v=raw?.[k],rows=day.meals[k];
+  if(status[k]!==2||!rows.length||!Array.isArray(v?.amounts)||v.amounts.length!==rows.length)continue;
+  edits[k]={amounts:rows.map((r,i)=>valid(v.amounts[i],r.amount)?v.amounts[i]:null),other:v.other===true};
+ }
+ return edits;
+}
+function amounts(rows,entry,k){
+ if(entry.status[k]===1)return rows.map(r=>r.amount);
+ if(entry.status[k]!==2)return [];
+ return entry.edits?.[k]?.amounts||rows.map(r=>r.amount);
+}
+function inspect(rows,entry,k){
+ const v=amounts(rows,entry,k);
+ const ok=rows.length&&v.length===rows.length&&rows.every((r,i)=>valid(v[i],r.amount));
+ const changed=ok?rows.filter((r,i)=>v[i]!==r.amount).length:0;
+ const other=entry.status[k]===2&&entry.edits?.[k]?.other===true;
+ const ready=!!ok&&v.some(n=>n>0)&&!other&&(entry.status[k]===1||changed>0);
+ return {v,ok,changed,other,ready};
+}
+function describe(rows,entry,k){
+ const {ok,v,changed,other}=inspect(rows,entry,k);
+ if(!ok)return '份量未填完整，需另行核对';
+ if(!v.some(n=>n>0))return other?'原计划食物未吃，另吃了其他食物':'原计划食物全部未吃';
+ const lines=changed?rows.flatMap((r,i)=>r.amount===v[i]?[]:[desc(r)+' '+r.amount+' → '+v[i]+' '+r.food.unit]):[];
+ if(other)lines.push('还吃了其他食物，需另行核对');
+ return lines.join('、');
+}
+function prefix(r,i){return (i+1)+'. '+desc(r)+' '+r.amount+' → '}
+function exportText(days,replies,isDraft,only=null,now=today()){
+ const chunks=[];let skipped=0;
+ if(!isDraft)days.forEach((d,i)=>{
+  if(only!==null&&only!==i||d.date>now)return;
+  const entry=replies[i];
+  for(const [k,label] of MEALS){
+   const rows=d.meals[k];if(!rows.length||!entry?.status[k])continue;
+   const {ready,v,changed}=inspect(rows,entry,k);
+   if(!ready){skipped++;continue}
+   chunks.push([d.date+' '+label+' · '+(changed?'有调整':'按计划'),...rows.map((r,j)=>prefix(r,j)+v[j]+' '+r.food.unit)].join('\n'));
+  }
+ });
+ const count=chunks.length;
+ const content=count?[head,guide,chunks.join('\n\n'),'共 '+count+' 餐 · 结束'].join('\n'):'';
+ const tooLong=content.length>maxLength;
+ return {count,skipped,tooLong,value:tooLong?'':content};
+}
+const invalid=()=>Error('请粘贴完整的「实吃份量单」，从标题到末尾的餐数。');
+function parse(text,days,now=today()){
+ if(typeof text!=='string'||text.length>maxLength)throw invalid();
+ const lines=text.replace(/\r\n?/g,'\n').trim().split('\n').map(s=>s.trim()).filter(Boolean);
+ if(lines.shift()!==head||lines.shift()!==guide)throw invalid();
+ const end=lines.pop(),groups=[],seen=new Set();
+ for(const line of lines){
+  const m=/^(\d{4}-\d\d-\d\d) (早餐|午餐|晚餐|加餐) · (有调整|按计划)$/.exec(line);
+  if(m){
+   const [,date,label,mode]=m,key=MEALS.find(([,s])=>s===label)[0];
+   if(groups.length>=124||seen.has(date+key)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw invalid();
+   seen.add(date+key);groups.push({date,label,key,mode,lines:[]});
+  }else{
+   const g=groups.at(-1);if(!g||g.lines.length>=100||!line.startsWith((g.lines.length+1)+'. '))throw invalid();
+   g.lines.push(line);
+  }
+ }
+ if(!groups.length||end!=='共 '+groups.length+' 餐 · 结束'||groups.some(g=>!g.lines.length))throw invalid();
+ const index=new Map(days.map(d=>[d.date,d]));
+ return groups.map(({date,key,label,mode,lines})=>{
+  const d=index.get(date),rows=d?.meals[key],result={date,key,label,mode};
+  const stop=reason=>({...result,reason});
+  if(date>now)return stop('未来日期');
+  if(!rows?.length)return stop('当前档案没有这餐计划');
+  if(d.journal?.[key]?.length)return stop('已有实记，已保留原记录');
+  const mismatch=()=>stop('计划与原单不一致，请手动核对');
+  if(lines.length!==rows.length)return mismatch();
+  const values=[];
+  for(const [j,r]of rows.entries()){
+   const start=prefix(r,j),end=' '+r.food.unit,s=lines[j];
+   if(!s.startsWith(start)||!s.endsWith(end))return mismatch();
+   const n=readAmount(s.slice(start.length,-end.length),r.amount);
+   if(n===null)return stop('实吃份量无效');
+   values.push(n);
+  }
+  if(!values.some(Boolean))return stop('没有实际食用的项目');
+  if((mode==='有调整')!==rows.some((r,j)=>r.amount!==values[j]))return stop('状态与份量不一致');
+  return {...result,values,rows,day:d};
+ });
+}
+function apply(items,days){
+ if(!items.length||items.some(x=>x.reason||!days.includes(x.day)||x.day.journal?.[x.key]?.length||x.rows!==x.day.meals[x.key]))throw Error('餐单或实记已更改，请重新核对。');
+ const saved=items.map(({day,key,rows,values})=>({day,key,after:rows.flatMap(({food},i)=>values[i]?[{food:structuredClone(food),id:id(),amount:values[i]}]:[])}));
+ for(const x of saved)(x.day.journal??={})[x.key]=x.after;
+ return saved;
+}
+function canUndo(saved,days){
+ return !!saved?.length&&saved.every(x=>days.includes(x.day)&&x.day.journal?.[x.key]===x.after);
+}
+function undo(saved,days){
+ if(!canUndo(saved,days))return false;
+ for(const x of saved){
+  delete x.day.journal[x.key];
+  if(!Object.keys(x.day.journal).length)delete x.day.journal;
+ }
+ return true;
+}
+module.exports={readAmount,restore,inspect,describe,exportText,parse,apply,canUndo,undo,maxLength};
+
+},
+"./portions144.js":(module,require,exports)=>{
+'use strict';
+const R=require('./receipt144.js'),{MEALS,esc,fmt}=require('./domain.js');
+const {reportThumb}=require('./planner.js');
+const {scale}=require('./summary142.js');
+
+function portionBox(d,k,label){
+ const rows=d.meals[k],base=rows.map(r=>r.amount);
+ const presets=[50,75,100,125,150].map(p=>'<button type="button" data-ratio144="'+p+'" '+(scale(base,p)?'':'disabled')+'>'+p+'%</button>').join('');
+ return '<div class="portion144" role="group" aria-label="'+d.date+' '+label+'实际份量">'+
+ '<div class="portionHead144"><b>'+label+'实吃份量</b><small>没吃的填 0</small></div>'+
+ '<div class="ratios144" role="group" aria-label="按整餐计划份量调整">'+presets+'</div>'+
+ rows.map(({food:f,amount:n},j)=>'<div class="food144">'+reportThumb(f.name)+
+ '<div><strong>'+esc(f.name)+'</strong><small>'+esc(f.state)+' <span>计划 '+fmt(n,3)+' '+f.unit+'</span></small></div>'+
+ '<label><input type="number" min="0" max="3000" step="any" inputmode="decimal" autocomplete="off" required data-qty144="'+j+'" aria-label="'+esc(label+' '+f.name+' 实吃 '+f.unit)+'"><span>'+f.unit+'</span></label>'+
+ '<button type="button" data-none144="'+j+'">未吃</button></div>').join('')+
+ '<label class="other144"><input type="checkbox" data-other144> 还吃了其他食物或换了菜</label>'+
+ '<div class="status144" aria-live="polite"></div></div>';
+}
+function meter(rows,entry,k){
+ const {v,ok,changed,other}=R.inspect(rows,entry,k);
+ if(!ok)return '填 0 或 0.1 到 3000 的数字，最多三位小数。';
+ if(other)return '请在「反馈」补充吃了什么和份量。这餐需手动核对。';
+ if(!v.some(Boolean))return '这餐没吃可直接选「没吃」。';
+ if(!changed)return '按整餐比例调整，或逐项填写。份量没变可选「按计划」。';
+ const sum=rows.reduce((n,r,j)=>n+(v[j]?r.food.kcal*v[j]/100:0),0);
+ return '已改 '+changed+' 项'+(rows.every((r,j)=>!v[j]||Number.isFinite(r.food.kcal))?' · 按实吃份量估算 '+fmt(sum,1)+' kcal':'');
+}
+// The plan and feedback tabs both edit the same day/meal. Repaint only the
+// affected widgets while typing so that decimal input keeps its caret.
+function mount({days,replies,replyDay,resetScope,update,persist}){
+ const registry=new Map();
+ function listen(node,i,k){
+  registry.set(node,[i,k]);
+  const onEdit=(j,value,other)=>{
+   const entry=replies[i],rows=days[i].meals[k];
+   if(entry.status[k]!==2)return;
+   const edit=entry.edits[k]??={amounts:rows.map(r=>r.amount),other:false};
+   if(j==='ratio')edit.amounts=value;
+   else if(j==='other')edit.other=other;
+   else edit.amounts[j]=value;
+   if(+replyDay.value!==i){replyDay.value=String(i);replyDay.onchange()}
+   resetScope();update();persist();
+  };
+  node.addEventListener('input',e=>{
+   const el=e.target;
+   if(el.hasAttribute('data-qty144')){
+    const j=+el.dataset.qty144;
+    onEdit(j,R.readAmount(el.value,days[i].meals[k][j].amount));
+   }
+   if(el.hasAttribute('data-other144'))onEdit('other',null,el.checked);
+  });
+  node.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b||b.disabled)return;
+   const rows=days[i].meals[k];
+   if('ratio144'in b.dataset){
+    const v=scale(rows.map(r=>r.amount),+b.dataset.ratio144);
+    if(v)onEdit('ratio',v);
+   }
+   if('none144'in b.dataset){
+    const j=+b.dataset.none144;
+    onEdit(j,R.inspect(rows,replies[i],k).v[j]===0?rows[j].amount:0);
+   }
+  });
+ }
+ function connect(parent,i,k){
+  if(parent.nextElementSibling?.classList.contains('portionWrap144'))return;
+  const node=document.createElement('div');node.className='portionWrap144';node.hidden=true;
+  parent.after(node);listen(node,i,k);
+ }
+ const sections=[...document.querySelectorAll('main section.day,main section.simple-day')];
+ for(const section of sections){
+  const lines=section.querySelectorAll('.mealReply132');
+  for(const line of lines)connect(line,Number(line.dataset.entry144),line.dataset.forMeal);
+ }
+ return function sync(){
+  for(const el of document.querySelectorAll('#reply-items .reply-meal')){
+   connect(el,+replyDay.value,el.querySelector('[data-reply]').dataset.reply);
+  }
+  for(const [node,[i,k]] of registry){
+   if(!node.isConnected){registry.delete(node);continue}
+   const d=days[i],entry=replies[i],rows=d.meals[k];
+   node.hidden=entry.status[k]!==2;
+   if(node.hidden){if(node.childElementCount)node.replaceChildren();continue}
+   if(!node.childElementCount)node.innerHTML=portionBox(d,k,MEALS.find(([id])=>id===k)[1]);
+   const {v,other}=R.inspect(rows,entry,k);
+   const noneButtons=node.querySelectorAll('[data-none144]');
+   node.querySelectorAll('[data-qty144]').forEach((input,j)=>{
+    if(input!==document.activeElement||R.readAmount(input.value,rows[j].amount)!==v[j])input.value=v[j]??'';
+    input.setAttribute('aria-invalid',String(v[j]===null));
+    input.closest('.food144').classList.toggle('changed144',v[j]!==rows[j].amount);
+    noneButtons[j].textContent=v[j]===0?'恢复':'未吃';
+   });
+   node.querySelectorAll('[data-ratio144]').forEach(b=>{
+    const scaled=scale(rows.map(r=>r.amount),+b.dataset.ratio144);
+    b.setAttribute('aria-pressed',String(!!scaled&&v.every((x,j)=>x===scaled[j])));
+   });
+   node.querySelector('[data-other144]').checked=other;
+   const status=node.querySelector('.status144'),msg=meter(rows,entry,k);
+   if(status.textContent!==msg)status.textContent=msg;
+  }
+ };
+}
+function outgoing(get){
+ const panel=get('slip144'),out=get('slipText144'),copy=get('slipCopy144'),status=get('slipInfo144');
+ const jump=get('slipJump144');
+ jump.onclick=()=>{
+  if(!out.value)return;
+  panel.focus({preventScroll:true});
+  panel.scrollIntoView({block:'center'});
+ };
+ let last='';
+ copy.onclick=async()=>{
+  const value=out.value;
+  if(!value)return;
+  try{await navigator.clipboard.writeText(value);if(out.value===value)status.textContent='已复制份量单，粘贴给制定人即可。'}
+  catch{if(out.value===value){out.focus();out.select();status.textContent='请长按或按 Ctrl+C 复制完整份量单。'}}
+ };
+ return function sync(days,replies,draft,only){
+  const {count,skipped,value,tooLong}=R.exportText(days,replies,draft,only);
+  panel.hidden=!count&&!skipped;
+  get('slipTitle144').textContent='发给制定人录入 · '+count+' 餐';
+  if(last!==value){
+   last=value;status.textContent='';out.value=value;
+   out.rows=Math.min(10,Math.max(5,value.split('\n').length));
+  }
+  jump.hidden=out.hidden=copy.hidden=!value;
+  get('reply-panel').classList.toggle('canPreview144',!!value);
+  get('slipWarn144').textContent=tooLong?'文字太长，请改为只选一天。':
+   (skipped?skipped+' 餐未列入。没吃、换菜或份量待确认的餐次，请用上方文字反馈。':'')+
+   (value?'含食物名称和份量，不含姓名与备注。请核对后发送。':'');
+ };
+}
+module.exports={mount,outgoing};
+
+},
+"./portion-style144.js":(module,require,exports)=>{
+'use strict';
+module.exports=`
+@media screen{
+ .portionWrap144[hidden],#reader-tools #slip144[hidden]{display:none!important}
+ .portion144{margin:5px 0 16px;border:1px solid #d9e6d9;border-radius:14px;background:#f6f9f4;padding:14px;color:#193d31;font-size:14px;line-height:1.5;break-inside:avoid}
+ .portion144 .portionHead144,.portion144 .other144{display:flex;align-items:center;gap:8px}
+ .portion144 .portionHead144{justify-content:space-between;margin-bottom:8px}
+ .portion144 small{font-size:12px;color:#556f61;font-weight:400}
+ .ratios144{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:3px 0 8px}
+ .portion144 button,#reader-tools #reply-panel .portion144 button{font-family:inherit;font-weight:550;font-size:14px;line-height:1.25;min-height:40px;color:#20533c;background:white;border:1px solid #d6e4d9;border-radius:8px;padding:6px 2px;cursor:pointer;white-space:nowrap}
+ .portion144 button[aria-pressed=true],#reader-tools #reply-panel .portion144 button[aria-pressed=true]{color:white;background:#1f644c;border-color:#1f644c}
+ .portion144 button:disabled{opacity:.45;cursor:default}
+ .food144{display:grid;align-items:center;grid-template-columns:40px minmax(0,1fr) 115px 58px;gap:12px;border-bottom:1px solid #e0e9de;padding:9px 0}
+ .portion144 .food144 img.thumb{width:40px;height:40px;margin:0;object-fit:contain}
+ .food144 strong,.food144 small{display:block;overflow-wrap:anywhere;white-space:normal}
+ .food144 small span{display:inline-block;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+ .food144 strong{font-weight:620;font-size:15px}
+ .food144 label{display:flex;align-items:center;gap:4px;color:#54675c;font-size:13px;font-weight:400;padding:0}
+ .food144 label>span{width:23px}
+ .food144 input[type=number]{font:550 16px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;width:0;min-width:0;flex:1;height:42px;border-radius:8px;text-align:right;border:1px solid #cadacf;padding:6px 7px;color:#17392d;background:white;appearance:textfield;-moz-appearance:textfield}
+ .food144 input::-webkit-inner-spin-button,.food144 input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+ .food144.changed144 input[type=number]{color:#106445;border-color:#5c9673;background:#f1fff4}
+ .food144 input[aria-invalid=true]{border:1px solid #b55231!important;background:#fff7ee!important}
+ .portion144 .other144{min-height:42px;font-weight:500;color:#365345;font-size:13px;cursor:pointer}
+ .portion144 .other144 input{height:18px;width:18px;margin:0;accent-color:#185d45}
+ .status144{font-size:13px;color:#1d674d;line-height:1.55}
+ .portion144:has([aria-invalid=true]) .status144{color:#923e1c}
+ #reader-tools #reply-panel{position:relative}
+ #reader-tools #reply-panel.canPreview144>summary{justify-content:flex-start;gap:9px;padding-right:107px}
+ #reader-tools #reply-panel #slipJump144{position:absolute;right:12px;top:3px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px;line-height:1.3;padding:6px 7px;min-height:40px;border:0;font-weight:600;background:transparent;color:#166347}
+ #reader-tools #reply-panel #slipJump144:hover{background:#eff6ee}
+ #reader-tools #slip144:focus-visible{outline:2px solid #1c704f;outline-offset:2px}
+ #reader-tools #slip144{padding:13px 14px;background:#eef5ef;border:1px solid #dae7dd;border-radius:12px;margin:8px 0 15px;line-height:1.55}
+ #slipTitle144{font-size:16px;display:block;font-weight:650}
+ #slipWarn144,#slipInfo144{display:block;margin-top:5px;color:#506d5c;font-size:13px}
+ #reader-tools #slipText144{font-size:15px;line-height:1.6;color:#213d34;white-space:pre-wrap;margin:10px 0 4px;padding:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ #reader-tools #slipCopy144{min-height:44px;display:block;width:100%;font-weight:600}
+ #read-nav131 button[data-has144]{position:relative}
+ #read-nav131 button[data-has144]:after{content:'';display:block;position:absolute;border-radius:50%;background:#ce8239;width:8px;height:8px;top:8px;left:calc(50% + 10px)}
+ #reply-panel .send132{position:static!important}
+ .portion144 :focus-visible{outline:2px solid #156542;outline-offset:2px}
+ @media(max-width:580px){
+  .portion144{padding:10px}
+  .food144{grid-template-columns:32px minmax(0,1fr) 96px 45px;gap:6px}
+  .portion144 .food144 img.thumb{width:31px;height:31px}
+  .food144 strong{font-size:14px}
+  .food144 input[type=number]{padding:6px 4px}
+  .ratios144{gap:4px}
+  .portion144 button,#reader-tools #reply-panel .portion144 button{font-size:13px;min-height:42px}
+ }
+ @media(max-width:374px){
+  .food144{grid-template-columns:minmax(0,1fr) 88px 42px}
+  .portion144 .food144 img.thumb{display:none}
+  .portion144 button,#reader-tools #reply-panel .portion144 button{font-size:12px}
+ }
+}
+@media print{.portionWrap144,#slip144{display:none!important}}
+`;
+
+},
+"./receive144.js":(module,require,exports)=>{
+'use strict';
+const R=require('./receipt144.js');
+const {fmt,esc}=require('./domain.js');
+function duplicate(item,profile,people){
+ return people.some(p=>{
+  if(p===profile)return false;
+  const rows=p.days.find(d=>d.date===item.date)?.meals[item.key];
+  return rows?.length===item.rows.length&&rows.every((r,i)=>{
+   const target=item.rows[i];
+   return r.amount===target.amount&&['name','state','unit'].every(key=>r.food[key]===target.food[key]);
+  });
+ });
+}
+function review(item,i){
+ const top='<b>'+esc(item.date)+' · '+item.label+'</b>';
+ if(item.reason)return '<section class="skip144">'+top+'<small>'+esc(item.reason)+'</small></section>';
+ const lines=item.rows.map((r,j)=>{
+  const x=item.values[j],f=r.food;
+  return '<div class="checkrow144"><span>'+esc(f.name)+'<small>'+esc(f.state)+'</small></span><span>'+
+   (x===r.amount?fmt(x,3)+' '+f.unit:fmt(r.amount,3)+' → <strong>'+(x?fmt(x,3)+' '+f.unit:'未吃')+'</strong>')+'</span></div>';
+ }).join('');
+ return '<label class="review144"><span class="take144"><input type="checkbox" data-accept144="'+i+'">'+top+'<small>'+item.mode+'</small></span>'+lines+'</label>';
+}
+function bind({person,people,displayName,usable,commit,show,open}){
+ const get=id=>document.getElementById(id);
+ const modal=get('receive144'),raw=get('receiptInput144'),preview=get('receiptPreview144'),info=get('receiptInfo144'),
+ apply=get('apply144'),identify=get('identify144'),back=get('batchUndo144'),check=get('check144'),note=get('batchNote144');
+ let owner=null,items=[],source='',last=null,hasDuplicate=false;
+ function reset(){
+  source='';items=[];preview.replaceChildren();info.textContent='';info.removeAttribute('data-error');
+  identify.checked=false;get('identifyWrap144').hidden=true;get('decision144').hidden=true;check.disabled=!raw.value.trim();apply.disabled=true;
+ }
+ function clear(){
+  owner=null;raw.value='';reset();note.hidden=true;note.querySelector('span').textContent='';get('who144').textContent='';get('verifyName144').textContent='';
+ }
+ function renderLast(){
+  const valid=last?.person===person()&&R.canUndo(last.saved,person().days);
+  note.hidden=!valid;
+  if(valid)note.querySelector('span').textContent='刚录入 '+last.saved.length+' 餐 · '+last.saved[0].day.date+(last.saved.at(-1).day!==last.saved[0].day?' 起':'');
+ }
+ function message(text,error=false){
+  info.textContent=text;info.dataset.error=String(error);
+ }
+ function ready(){
+  if(!owner||owner!==person()){clear();modal.close();return false}
+  if(!usable()){message('当前无法写入本机，请先处理首页的保存提示。',true);return false}
+  return true;
+ }
+ function choose(){
+  const selected=[...preview.querySelectorAll('input:checked')].map(el=>+el.dataset.accept144);
+  const count=selected.length;
+  apply.disabled=!count||!identify.checked;
+  apply.textContent=count?'记入 '+count+' 餐':'记入实吃';
+  return selected;
+ }
+ function inspect(){
+  reset();if(!ready())return;
+  try{items=R.parse(raw.value,owner.days)}catch(e){message(e.message,true);return}
+  source=raw.value;
+  const eligible=items.filter(x=>!x.reason);
+  preview.innerHTML=items.map(review).join('');
+  const count=eligible.length;
+  hasDuplicate=eligible.some(x=>duplicate(x,owner,people()));
+  message('可录入 '+count+' 餐，跳过 '+(items.length-count)+' 餐。'+(count?'勾选已核对的餐次。':'')+
+    (hasDuplicate?'另有档案使用相同餐单，请核对发送人。':''),hasDuplicate);
+  get('identifyWrap144').hidden=get('decision144').hidden=!count;
+  get('verifyName144').textContent='确认这是「'+displayName(owner)+'」的实吃记录';
+  choose();info.scrollIntoView({block:'start'});
+ }
+ function entry(){
+  clear();owner=person();get('who144').textContent=displayName(owner);renderLast();
+  open('receive144');raw.focus({preventScroll:true});
+ }
+ raw.oninput=reset;check.onclick=inspect;
+ preview.onchange=identify.onchange=choose;
+ apply.onclick=()=>{
+  if(!ready()||!identify.checked||source!==raw.value)return;
+  const sel=choose();if(!sel.length)return;
+  let checked;
+  try{
+   const fresh=R.parse(source,owner.days);
+   checked=sel.map(i=>fresh[i]);
+   if(checked.some((x,j)=>!x||x.reason||x.day!==items[sel[j]].day)){inspect();return}
+   last={person:owner,saved:R.apply(checked,owner.days)};
+  }catch(e){message(e.message,true);return}
+  raw.value='';reset();renderLast();commit();modal.scrollTop=0;
+  back.focus({preventScroll:true});
+ };
+ back.onclick=()=>{
+  if(!ready())return;
+  if(last?.person!==owner||!R.canUndo(last.saved,owner.days)){renderLast();return}
+  if(!R.undo(last.saved,owner.days))return;
+  last=null;reset();renderLast();commit();message('已撤销本批录入，原计划没有改变。');
+ };
+ get('batchSee144').onclick=()=>{
+  if(last?.person!==person())return;
+  const date=last.saved[0].day.date;
+  modal.close();show(date);
+ };
+ modal.onclose=()=>{if(!modal.open)clear()};
+ return {entry,forget:()=>{last=null;clear()}};
+}
+module.exports={bind,duplicate};
+
+},
 "./week143.js":(module,require,exports)=>{
 'use strict';
 const {MEALS,MACROS,esc,fmt,today,foodSnapshot}=require('./domain.js');
@@ -3744,7 +4221,7 @@ function compose(r,icon){
  return header(r,icon)+overview(r)+'<div id="undo143"></div><div class="columns143"><section class="paper panel143"><div class="cap143"><h2>用餐记录</h2>'+(r.items.some(d=>d.current)?'':'<button type="button" data-today143>回到本周</button>')+(r.pending?'<span>待记 '+r.pending+' 餐</span>':'')+'</div>'+
  '<p class="helper143">点格子记录或修改，点日期打开当天餐单。</p>'+board(r,icon)+
  '<div class="legend143"><span>待记 · 有计划未记录</span><span>另记 · 计划外实记</span><span>＋ · 补记一餐</span></div>'+
- '<p class="helper143">待记只算截至今天的计划。三餐指早、午、晚。</p></section>'+
+ '<p class="helper143">待记只算截至今天的计划。三餐指早、午、晚。</p><button type="button" data-inbox144>'+icon('clipboard-list')+'接收份量单</button></section>'+
  '<section id="stats143" class="paper panel143">'+content(r,icon)+'</section></div>'+
  '<details id="share143" class="paper panel143"><summary>分享周报 · '+esc(r.label)+'</summary><div id="exports143">'+share(r,icon)+'</div></details>';
 }
@@ -4589,7 +5066,12 @@ function response(days,replies,answers,isDraft,only=null){
   if(only!==null&&only!==i)return;
   const day=days[i];
   const line=MEALS.filter(([key])=>!isDraft&&day.meals[key]?.length&&status[key]).map(([key,l])=>l+' '+answers[status[key]]).join('，');
-  if(line||note.trim())text.push([day.date,line,note.trim()].filter(Boolean).join('\n'));
+  const detail=isDraft?[]:MEALS.flatMap(([key,l])=>{
+   if(status[key]!==2||!day.meals[key]?.length)return [];
+   const text=require('./receipt144.js').describe(day.meals[key],replies[i],key);
+   return text?[l+' · '+text]:[];
+  });
+  if(line||note.trim())text.push([day.date,line,...detail,note.trim()].filter(Boolean).join('\n'));
  });
  return {count:text.length,value:text.length?(isDraft?'餐单修改意见':'餐单反馈')+'\n'+text.join('\n\n'):''};
 }
@@ -7703,6 +8185,23 @@ const H=require('./health14.js'),R=require('./rules14.js'),Panel=require('./pane
 const Summary=require('./summary142.js');
 const Week=require('./week143.js'),Poster=require('./poster143.js'),Picker=require('./picker143.js');
 let review143=null;
+const inbox144=require('./receive144.js').bind({
+ person,people:()=>state.people,displayName,open:openPanel,usable:()=>!writeError&&!vault.temporary,
+ commit:()=>{
+  lastJournal132=null;
+  changed(false);
+  if(currentTab==='review')drawReview143();
+  else if(currentTab==='home')drawHome();
+  else if(currentTab==='history')renderHistory();
+ },
+ show:date=>{
+  review143={key:'kcal',person:person(),dates:weekEntries(person().days,date).map(d=>d.date)};
+  showTab('review');
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('button[data-inbox144]')&&validInputs())inbox144.entry();
+});
 function drawReview143(){
  if(!review143||review143.person!==person())return;
  const r=review143,profile=person();
@@ -7739,6 +8238,7 @@ function poster143(kind){
  try{
   const canvas=Poster.paint(document.createElement('canvas'),data,weekly);
   const image=new Image();image.alt=weekly?'饮食周报图片，内容见上方文字':'营养小结图片，内容见上方文字';
+  image.width=canvas.width;image.height=canvas.height;
   image.src=canvas.toDataURL('image/png');
   if(!image.src.startsWith('data:image/png'))throw Error('图片生成失败');
   const save=document.createElement('a');
@@ -8129,6 +8629,7 @@ function clearDraft(){
  $('draft-label').textContent='';
 }
 function switchDraft(){
+ inbox144.forget();
  actual14=false;scope142='';metric142='301';$('tab-energy').replaceChildren();
  review143=null;$('tab-review').replaceChildren();$('recent143').replaceChildren();
  changingDraft=true;
@@ -8449,6 +8950,7 @@ function drawHome(){
   <p>${range[0].date.slice(0,4)} 年 ${datePart(range[0].date)} – ${datePart(range.at(-1).date)}</p>
   <button data-basket>${icon('shopping-basket')}采购清单<small>${shopping(week).length} 种</small>${icon('chevron-right')}</button>
   <button data-repeat-week ${n?'':'disabled'}>${icon('copy')}延续到下周${icon('chevron-right')}</button>
+  <button type="button" data-inbox144>${icon('clipboard-list')}接收份量单<small>录入实吃</small>${icon('chevron-right')}</button>
   <button type="button" data-review143>${icon('chart-column')}饮食周报<small>已记 ${range.filter(e=>actualRows(e).length).length} 天</small>${icon('chevron-right')}</button>
   <button data-weekexport="yes" ${n?'':'disabled'}>${icon('share-2')}分享本周${icon('chevron-right')}</button>
   <button data-tab="create">${icon('notebook-pen')}定制新方案${icon('chevron-right')}</button>
@@ -9205,7 +9707,7 @@ function install({days,nodes,available,isDraft,answers,replies,replyDay,renderRe
   for(const [key,label] of MEALS){
    const heading=section.querySelector('h3.'+key);
    if(!heading||!d.meals[key].length)continue;
-   const line=document.createElement('div');line.className='mealReply132';line.dataset.forMeal=key;
+   const line=document.createElement('div');line.className='mealReply132';line.dataset.forMeal=key;line.dataset.entry144=index;
    line.setAttribute('role','group');line.setAttribute('aria-label',d.date+' '+label+'反馈');
    line.innerHTML='<span>这餐</span>'+answers.slice(1).map((text,j)=>'<button type="button" data-choice132="'+(j+1)+'">'+text+'</button>').join('');
    const foods=heading.nextElementSibling;
@@ -9377,7 +9879,7 @@ const css=`
 `;
 function mount(days,draft){
  const $=selector=>document.querySelector(selector);
- const style=document.createElement('style');style.textContent=css+require('./reader-style.js');document.head.append(style);
+ const style=document.createElement('style');style.textContent=css+require('./reader-style.js')+require('./portion-style144.js');document.head.append(style);
  const nav=document.createElement('nav');
  nav.id='read-nav131';nav.setAttribute('aria-label','餐单与反馈');
  nav.innerHTML='<div>'+pages.map(([id,title,d])=>'<button type="button" data-read="'+id+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+title+'</button>').join('')+'</div>';
@@ -9409,6 +9911,7 @@ function mount(days,draft){
   }
  });
  document.body.append(nav);go('plan');
+ nav.querySelector('[data-read=reply]').toggleAttribute('data-has144',!!$('#reply-count').textContent);
 }
 module.exports={mount,mealText};
 
@@ -9423,6 +9926,7 @@ async function mountShopping(days,isDraft){
  const available=days.filter(d=>allRows(d).length);
  if(!available.length)return;
  const {response}=require('./followup.js');
+ const receipt=require('./receipt144.js'),portions=require('./portions144.js');
  let sync=()=>{};
  const answers=['未填','按计划','有调整','没吃'];
  const dayNodes=[...document.querySelectorAll('main section.day,main section.simple-day')];
@@ -9430,12 +9934,18 @@ async function mountShopping(days,isDraft){
  wrap.id='reader-tools';
  wrap.innerHTML=`<details id="buy-panel"><summary>采购清单 <small></small></summary><div class="buy-tools"><select aria-label="采购日期"></select><label><input type="checkbox"> 只看待买</label><button type="button">复制待买</button></div><div class="buy-rows"></div><div class="buy-foot" role="status"></div><textarea hidden readonly aria-label="复制待买清单"></textarea></details>
  <details id="reply-panel"><summary>${isDraft?'给出修改意见':'记录与反馈'} <small id="reply-count"></small></summary>
+ <button id="slipJump144" type="button" aria-controls="slip144" hidden>预览份量单<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></button>
  <div class="reply-line"><select id="reply-day" aria-label="反馈日期"></select><button id="jump-day">查看这天餐单</button></div>
  <div id="reply-items"></div><label class="reply-note"><span id="note-tip"></span><textarea id="reply-note" rows="2" maxlength="320" placeholder="如午餐少了半碗饭，晚餐想换一种蔬菜"></textarea></label>
  <div id="reply-range132" hidden role="group" aria-label="复制反馈的范围"><button type="button" data-range132="day" aria-pressed="true">仅这一天</button><button type="button" data-range132="all" aria-pressed="false">全部已填</button></div>
  <textarea readonly id="reply-out" rows="4" aria-label="发给制定人的文字" hidden></textarea>
  <div class="send132"><button type="button" id="reply-copy">复制当天反馈</button></div>
  <small id="reply-info" role="status">仅复制文字，由你发送。</small>
+ <div id="slip144" role="region" aria-labelledby="slipTitle144" tabindex="-1" hidden>
+ <b id="slipTitle144"></b><span id="slipWarn144"></span>
+ <textarea id="slipText144" rows="5" aria-label="实吃份量单预览" readonly></textarea>
+ <button type="button" id="slipCopy144">复制份量单</button><span id="slipInfo144" role="status"></span>
+ </div>
  </details>
  <div class="keep-line"><label><input id="reply-keep" type="checkbox"> 本机记住勾选与反馈</label><small id="keep-state" role="status">默认刷新后清空</small></div>`;
  bar.after(wrap);
@@ -9474,7 +9984,7 @@ async function mountShopping(days,isDraft){
   if(!isDraft&&d.date<=today())for(const [k] of MEALS){
    if(d.meals[k].length&&[1,2,3].includes(entry?.status?.[k]))status[k]=entry.status[k];
   }
-  return {status,note:typeof entry?.note==='string'?entry.note.slice(0,320):''};
+  return {status,edits:receipt.restore(d,entry?.edits,status),note:typeof entry?.note==='string'?entry.note.slice(0,320):''};
  });
  const marks=new Map();
  for(const option of range.options){
@@ -9576,6 +10086,7 @@ async function mountShopping(days,isDraft){
   try{await navigator.clipboard.writeText(text);if(n===rev)note.textContent='已复制待买清单';}
   catch{if(n!==rev)return;fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();note.textContent='请长按或按 Ctrl+C 复制';}
  };
+ const syncSlip=portions.outgoing(get);
  function updateResponse(){
   replyRev++;
   const all=response(available,replies,answers,isDraft);
@@ -9584,6 +10095,8 @@ async function mountShopping(days,isDraft){
   out.hidden=!content.count;get('reply-copy').disabled=!content.count;
   get('reply-copy').textContent=sendAll?'复制全部反馈（'+all.count+' 天）':'复制当天反馈';
   out.value=content.value;
+  syncSlip(available,replies,isDraft,sendAll?null:+replyDay.value);
+  document.querySelector('#read-nav131 [data-read=reply]')?.toggleAttribute('data-has144',!!all.count);
   get('reply-info').textContent=content.count?'复制上方文字后，请自行粘贴发送。':all.count?'这天尚未填写，可切换到「全部已填」。':'填写后可预览并复制反馈。';
   sync();
  }
@@ -9602,7 +10115,7 @@ async function mountShopping(days,isDraft){
   updateResponse();
  }
  get('reply-items').onclick=e=>{
-  const btn=e.target.closest('button');if(!btn)return;
+  const btn=e.target.closest('button[data-reply]');if(!btn)return;
   const {reply,choice}=btn.dataset;answer(+replyDay.value,reply,+choice);
   get('reply-items').querySelector('[data-reply="'+reply+'"][data-choice="'+choice+'"]')?.focus({preventScroll:true});
  };
@@ -9620,7 +10133,9 @@ async function mountShopping(days,isDraft){
   try{await navigator.clipboard.writeText(text);if(n===replyRev)get('reply-info').textContent='已复制，请粘贴发送';}
   catch{if(n===replyRev){out.focus();out.select();get('reply-info').textContent='长按或按 Ctrl+C 复制'}}
  };
- sync=require('./reader-day.js').install({days,nodes:dayNodes,available,isDraft,answers,replies,replyDay,renderReply:replyDay.onchange,answer});
+ const syncDays=require('./reader-day.js').install({days,nodes:dayNodes,available,isDraft,answers,replies,replyDay,renderReply:replyDay.onchange,answer});
+ const syncPortions=portions.mount({days:available,replies,replyDay,resetScope,update:updateResponse,persist});
+ sync=()=>{syncDays();syncPortions()};
  render();renderReply();
 }
 
