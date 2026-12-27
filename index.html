@@ -2929,6 +2929,23 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 #actual-dialog #actual-save,#restore-dialog #confirm-restore{min-height:44px}
+
+#bridge-file148{display:block;max-width:100%;min-height:44px}
+/* Keep adjacent comparison and star targets distinct on both card and list layouts. */
+#tab-library #results-cn .food11>label,#tab-library #results-cn [data-fav11],#tab-library #results-cn [data-quick11]{min-width:44px;min-height:44px}
+#tab-library #results-cn button:focus-visible,#tab-library .food11>label:focus-within{outline:3px solid #196c53;outline-offset:-3px}
+#tab-library #results-cn [data-fact]{scroll-margin-block:100px 175px}
+#tab-library #results-cn .call11{flex-wrap:wrap}
+@media(min-width:761px){
+ #tab-library #results-cn.list11 [data-fav11]{left:50px}
+ #tab-library #results-cn.list11 .food11{padding-left:96px}
+}
+@media(max-width:760px){
+ #tab-library #results-cn.list11 .food11{padding-left:47px;min-height:98px}
+ #tab-library #results-cn.list11 [data-fav11]{left:1px;bottom:2px;top:auto}
+ #tab-library #results-cn.list11 .food11>label{top:1px;left:1px}
+}
+#tab-library #more-cn11{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5;min-height:44px}
 </style>
 </head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <symbol id="calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
@@ -3187,12 +3204,17 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  <div id="global-error" class="notice error" hidden role="alert"></div>
  <section id="save-warning" hidden role="alert"><span id="save-note"></span><button class="secondary" id="rescue">备份本档案</button><button class="primary" id="save-again">重试保存</button><button class="primary" id="save-as">另存副本</button></section>
  <noscript>需要启用 JavaScript 才能编辑餐单。</noscript>
- <div id="loading">正在读取本机餐单…</div>
+ <div id="loading" role="status">正在打开膳谱…<div id="retry148" hidden>加载较慢，请检查网络。重试不会清除本机档案。<button type="button" class="secondary">重新加载</button></div></div>
+<script>
+{const retry=document.getElementById('retry148');
+ retry.querySelector('button').onclick=()=>location.reload();
+ setTimeout(()=>{if(retry.isConnected&&!retry.parentElement.hidden)retry.hidden=false},8000);}
+</script>
  <section id="tab-home" class="tab-panel sheet" hidden></section>
  <section id="tab-review" class="tab-panel sheet" hidden></section>
  <section id="tab-energy" class="tab-panel sheet" hidden></section>
  <section id="tab-create" class="tab-panel sheet" hidden>
-  <div class="guide-head"><h1>定制方案</h1><p>生成后保存为新档案，原餐单不变。</p></div>
+  <div class="guide-head"><h1>定制方案</h1><p>估算供日常配餐参考，不能替代个体医疗评估。生成后保存为新档案，原餐单不变。</p></div>
   <div class="build-grid"><div id="progress11"></div>
    <form id="consult" class="paper"><div class="line-actions"><h2>01　基本信息</h2><button class="minor right" type="button" data-reuse>带入当前档案</button></div><div class="fields">
     <label>称呼（姓名）<input name="name" maxlength="60" required placeholder="如 小林" autocomplete="off"></label>
@@ -3332,7 +3354,7 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
  <button type="button" data-inbox144><svg class="ico" aria-hidden="true"><use href="#clipboard-list"/></svg>接收份量单</button><p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 14.7 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <footer>膳谱 14.8 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3450,6 +3472,10 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
 <div class="archive-actions"><button id="help-backup" class="primary"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg>下载完整备份</button>
 <label class="secondary file-button"><svg class="ico" aria-hidden="true"><use href="#upload"></use></svg>导入备份<input aria-label="导入档案备份" type="file" accept=".json,application/json" class="import"></label></div>
 <button id="backup-all" class="secondary full">备份全部档案</button><p class="helper">文件未加密，含身体资料、内部备注和历史版本。请自行保管。发送给他人请使用「预览与导出」。</p>
+<details id="bridge148"><summary>需要回到 14.6？</summary>
+<p>优先用 14.7 或更新版本导入完整备份。原版 14.6 只支持 v3 等旧格式，不会管理独立的自填食物列表。必须回退时，先保留 v4 原件，再选择文件检查。仅在所有自填食物均能从餐次或常用餐按原顺序找回时提供兼容副本。此操作不会写入档案。</p>
+<label>选择完整备份<input id="bridge-file148" type="file" accept=".json,application/json"></label>
+<p id="bridge-status148" role="status"></p><button type="button" class="secondary" id="bridge-save148" disabled>下载 14.6 兼容副本</button></details>
 <details><summary>备份范围与旧版兼容</summary><p>恢复计划、实记、导出版本、收藏、自定义食物、采购勾选，以及新版的常用餐、库存和体重记录。换设备请导出 JSON，在新设备导入。不会自动同步。旧版自填食物仅能从留存的餐次和常用餐中找回。最近移除、核对勾选和定制草稿不迁移。导入会新建档案，当前计划需重新核对。旧文件可找回其中已有的吃完记录，缺少的导出历史需回原浏览器重新备份。</p></details>
 <details><summary>食物数据与计算说明</summary><p>《中国食物成分表》标准版第6版选录 152 条，第一册 116 条、第二册 36 条（杨月欣主编，2018、2019）。编号和 PDF 页码见食物详情。不溶性膳食纤维不能代替总膳食纤维，缺项不计作零。</p><p>营养值按食材份量换算。点食物名可查看原始数据与来源。顶部供能比例按碳水、蛋白质、脂肪每克 4、4、9 千卡估算。分餐图按所选指标计算各餐占比。热量采用食材标注值，取整可能造成少量合计差。缺失项不按零计算。</p>
 <p>食物数据取自 <a href="https://github.com/syntagmatic/parallel-coordinates/blob/a98af71e9c9939e20c5478a2255a7c3b4c0aea6a/examples/data/nutrients.csv" target="_blank" rel="noreferrer">Nutrients 参考表</a>，按每 100 g 计。牛奶等饮品也按质量记录，按体积计量请录入产品标签。</p><details class="credits"><summary>开源组件与许可</summary><p>点击组件名称查看所用版本的仓库与许可文件。</p><div><a href="https://github.com/SortableJS/Sortable/tree/031649b8116565e02419e8aa2d252d7d8c82b9da" rel="noreferrer" target="_blank">SortableJS 1.15.7</a><span>MIT</span></div><div><a href="https://github.com/datalog/qrcode-generator/tree/96d2982e78f89c0e419682e4124ce3e10f0fa2e4" rel="noreferrer" target="_blank">QR Code Generator</a><span>MIT</span></div><div><a href="https://github.com/iconi-to/free-food/tree/c0fa2d9e926654dbca889512d425976d06157d91" rel="noreferrer" target="_blank">Iconito Food</a><span>MIT</span></div><div><a href="https://github.com/lucide-icons/lucide/tree/bc3f40176b3c9a1a1a926652a1c4de414d8d6356" rel="noreferrer" target="_blank">Lucide</a><span>ISC + MIT</span></div><div><a href="https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc" rel="noreferrer" target="_blank">Fluent Emoji</a><span>MIT</span></div><p class="helper">旧版图标资料见上方链接。当前内置 216 张重新绘制的食物与餐具插图。</p><details><summary>许可原文</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">https://github.com/SortableJS/Sortable
@@ -3730,18 +3756,94 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div role="status" id="toast" hidden></div>
 <script type="module">
 const factories = {
+"./bridge148.js":(module,require,exports)=>{
+'use strict';
+const B=require('./backup.js'),S=require('./reliable147.js');
+const problem=()=>Error('字段或顺序无法完整保留，已停止。请保留原件并用 14.7 或新版恢复。');
+// Compare semantic data only. New profile / day / meal-row IDs and review reset
+// belong to the restore contract. Ignore no other differences or missing keys.
+function canonical(value){
+ return JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+}
+function body(p){
+ const x=structuredClone(p);
+ delete x.reviewed;
+ for(const d of x.days){
+  delete d.id;
+  for(const r of [...Object.values(d.meals),...Object.values(d.journal||{})].flat())delete r.id;
+ }
+ for(const c of x.combos)for(const r of c.rows)delete r.id;
+ return canonical(x);
+}
+function validate(raw,people){
+ const batch=raw.format===B.batchFormat;
+ if(batch&&Object.keys(raw).some(k=>!['format','exportedAt','size','active','files','checksum147'].includes(k)))throw problem();
+ for(const [i,file] of (batch?raw.files:[raw]).entries()){
+  if(file.format!==B.SCHEMA||Object.keys(file).some(k=>!['format','exportedAt','person','counts','checksum147'].includes(k))||batch&&'checksum147' in file)throw problem();
+  const out=B.makeBackup(people[i]);
+  if(typeof file.person.reviewed!=='boolean'||body(file.person)!==body(out.person)||canonical(file.counts)!==canonical(out.counts))throw problem();
+ }
+}
+async function downgrade(raw){
+ if(![B.SCHEMA,B.batchFormat].includes(raw?.format))throw Error('请选择原始 v4 单档或 v2 全档备份。v3 可直接导入 14.6。');
+ await S.check(raw);
+ const people=B.unpack(raw);
+ validate(raw,people);
+ const one=f=>{
+  const {customFoods,...person}=f.person,{custom,purchases,sizes,...counts}=f.counts;
+  if(canonical(customFoods)!==canonical(S.collect(person)))throw Error('含独立自填食物或顺序不一致，14.6 无法完整保留。未转换。请用 14.7 或新版恢复 v4 原件。');
+  return {format:B.SCHEMA3,exportedAt:f.exportedAt,counts,person};
+ };
+ const draft=raw.format===B.SCHEMA?one(raw):{format:B.oldBatch,exportedAt:raw.exportedAt,active:raw.active,size:raw.size,files:raw.files.map(one)};
+ const after=B.unpack(draft);
+ for(const [i,p] of after.entries())if(body(B.makeBackup(p).person)!==body(B.makeBackup(people[i]).person))throw problem();
+ return S.seal(draft);
+}
+function bind(byId){
+ const input=byId('bridge-file148'),button=byId('bridge-save148'),status=byId('bridge-status148');
+ let result=null,round=0;
+ const reset=()=>{round++;result=null;button.disabled=true;input.value='';status.textContent=''};
+ input.onchange=async()=>{
+  const file=input.files?.[0];reset();if(!file)return;
+  const request=round;
+  try{
+   if(file.size>B.MAX_BACKUP_BYTES)throw Error('超过 64 MB，请按档案分别备份。');
+   status.textContent='正在检查完整性和旧版字段…';
+   const out=await downgrade(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())));
+   if(request!==round)return;
+   const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+   if(blob.size>B.MAX_BACKUP_BYTES)throw Error('兼容副本超过 64 MB，已停止。');
+   result=blob;
+   status.textContent=(out.size||1)+' 份档案可转换。仅供本人恢复，含未加密的私人记录。旧版不校验摘要，不单列自填食物，勿删除原件。';
+   button.disabled=false;
+  }catch(e){if(request===round)status.textContent=e instanceof SyntaxError||e instanceof TypeError?'文件损坏或格式无效，未转换。':e.message}
+ };
+ button.onclick=()=>{
+  if(!result)return;
+  const a=document.createElement('a'),url=URL.createObjectURL(result);
+  a.href=url;a.download='膳谱_仅供本人_14.6兼容_'+Date.now()+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  reset();status.textContent='请确认下载成功，再到 14.6 导入并恢复为新档案。';
+ };
+ return reset;
+}
+module.exports={bind,downgrade,validate,body};
+
+},
 "./reliable147.js":(module,require,exports)=>{
 'use strict';
 const D=require('./domain.js');
-const catalogue=new Set(Object.values(require('./catalog.js').foods).map(f=>JSON.stringify(D.foodSnapshot(f))));
+const catalogue=new Set([...Object.values(require('./catalog.js').foods),...Object.values(require('./catalog.js').legacy)].map(f=>JSON.stringify(D.foodSnapshot(f))));
 const key=f=>JSON.stringify(D.foodSnapshot(f));
 function collect(p){
  const seen=new Map();
- function add(f){
+ function add(f,explicit=false){
   const k=key(f);
-  if(!catalogue.has(k)&&!seen.has(k))seen.set(k,D.foodSnapshot(f));
+  if((explicit||!catalogue.has(k))&&!seen.has(k))seen.set(k,D.foodSnapshot(f));
  }
- for(const f of p.customFoods||[])add(f);
+ // A newer built-in may have been retained as a personal entry on 14.7.
+ for(const f of p.customFoods||[])add(f,true);
  for(const d of p.days||[]){
   for(const r of D.allRows(d))add(r.food);
   for(const r of Object.values(d.journal||{}).flat())add(r.food);
@@ -5105,7 +5207,8 @@ function micro(f,v,sort){
  (mismatch?'<p class="warn14">两个版本数值不同。配餐沿用上方原表。SR28 每 100 g 为 '+d[208]+' kcal，碳水 '+d[205]+' g、蛋白质 '+d[203]+' g、脂肪 '+d[204]+' g。</p>':'')+
  '<div class="ref14"><a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/sr28_doc.pdf" target="_blank" rel="noreferrer">USDA 数据说明 ↗</a><a href="https://github.com/maxsu/USDA-SR28" target="_blank" rel="noreferrer">SR28 数据表 ↗</a></div>':
  '<p>《中国食物成分表》第 6 版'+(f.volume===2?'第二册':'第一册')+' · 编码 '+esc(f.code)+' · PDF 第 '+f.page+'–'+(f.page+1)+' 页。原表只报告不溶性纤维，不等同于总膳食纤维。</p>';
- return '<h3>营养成分 · '+(v?fmt(v,3)+' g':'请核对份量')+'</h3>'+src+supplementSource(f)+
+ const verified=f.chinaReference&&!f.art145?'<p class="helper">书页 '+(f.page-24)+'–'+(f.page-23)+'。本轮对照食部率、能量、三大营养素、不溶性纤维及维生素 C、钙、钾、钠、镁、铁、硒。其余字段未逐项复核。'+(f.code==='039202'?'干豇豆不溶性纤维由 6.1 更正为 7.1 g。':f.code==='063903'?'原表为红桑葚，蛋白质由 0.6 更正为 1.6 g。':f.code==='071004'?'原表为干核桃，43% 用于带壳毛重。核桃仁直接填净重。':'')+'</p>':'';
+ return '<h3>营养成分 · '+(v?fmt(v,3)+' g':'请核对份量')+'</h3>'+src+verified+supplementSource(f)+
  '<p class="helper">— 未列数值　微量 Tr　0 原表记零。千焦按配餐 kcal × 4.184 换算。各项可能重叠，请勿将总量与分项相加。</p>'+table(choice)+
  Object.entries(sections).map(([label,g])=>{
   const keys=Object.keys(g).filter(k=>d[k]!=null);
@@ -5122,7 +5225,12 @@ const MEALS=[['breakfast','早餐'],['lunch','午餐'],['dinner','晚餐'],['sna
 const MACROS=['kcal','protein','carbs','fat'];
 const GOALS={balance:'健康饮食',reduce:'减重',muscle:'增肌',maintain:'维持体重',loss:'减脂',gain:'增重',performance:'支持日常运动',other:'其他目标'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,d=0)=>Number.isFinite(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:d}):'未知';
+const decimals=new Map();
+function fmt(n,d=0){
+ if(!Number.isFinite(n))return '未知';
+ if(!decimals.has(d))decimals.set(d,new Intl.NumberFormat('zh-CN',{maximumFractionDigits:d}));
+ return decimals.get(d).format(n);
+}
 // Local record identifiers only. Older browsers may lack randomUUID.
 function id(crypto = globalThis.crypto) {
  if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID();
@@ -5496,14 +5604,16 @@ function references(cn,global){
 function guides(){return '<div class="guides13">'+guideKeys.map(k=>cite(k)).join('')+'</div>'}
 // Historic snapshots must not take on a newer food's provenance if the values have changed.
 const stamp=f=>JSON.stringify([f.name,f.unit,f.state,f.source,...MACROS.map(k=>f[k]??null)]);
+const oldStamps=new Set(Object.values(require('./catalog.js').legacy).map(v=>JSON.stringify(require('./domain.js').foodSnapshot(v))));
 const index=new Map(Object.values(foods).map(f=>[stamp(f),f]));
 function sourceCard(f,caption=''){
- const ref=index.get(stamp(f)),china=ref?.chinaReference;
+ const previous=oldStamps.has(JSON.stringify(require('./domain.js').foodSnapshot(f)));
+ const ref=previous?null:index.get(stamp(f)),china=ref?.chinaReference;
  const line=ref&&!china?Number(ref.source.match(/第 (\d+) 行/)?.[1]):0;
  const desc=ref?(china?'中国食物成分表 · '+ref.code:'Nutrients · 第 '+line+' 行'):'自填或历史数据';
  const sample=([['能量','kcal','kcal'],['蛋白质','protein','g'],['碳水','carbs','g'],['脂肪','fat','g']]).map(([label,k,u])=>'<span>'+label+'<strong>'+(Number.isFinite(f[k])?fmt(f[k],3)+' '+u:'未列')+'</strong></span>').join('');
  const detail=china?'杨月欣主编，北京大学医学出版社，'+(ref.volume===2?'2019。ISBN 9787565919787':'2018。ISBN 9787565916991')+'。页码按收录时的 PDF 计，外部书目可核对版本，不含全书。':
-  line?'以上四项已与原表 nutrients.csv 第 '+line+' 行核对（含表头）。原文件在 GitHub，版本 a98af71。':'此条保留录入时的数值，请与食品包装或提供者核对。';
+  line?'以上四项已与原表 nutrients.csv 第 '+line+' 行核对（含表头）。原文件在 GitHub，本轮文件标识 d4d2c0b。':previous?'此条保留 14.7 或更早版本的旧值。新版已更正，请在食物库核对后自行替换。':'此条保留录入时的数值，请与食品包装或提供者核对。';
  const access=china?actions(ref.volume===2?20:14,'核对图书版本'):line?actions(17,'查看原表文件'):'';
  return '<details class="ref13 record13" data-kind="'+(china?'cn':line?'csv':'manual')+'"><summary>'+esc(caption||desc)+'</summary><div class="readout13"><strong>'+esc(f.name)+' · '+esc(f.state)+' · 每 100 '+esc(f.unit)+'</strong><div class="facts13">'+sample+'</div><p>'+esc(ref?.source||f.source||'来源未填写')+'</p><p>'+esc(ref?.sourceNote||f.sourceNote||'')+'</p><p>'+esc(detail)+'</p>'+access+'</div></details>';
 }
@@ -5738,6 +5848,7 @@ function readExtras(r,stored,p){
 function parseBackup(raw){
  if(!record(raw)||![SCHEMA,SCHEMA3,SCHEMA2,LEGACY_SCHEMA].includes(raw.format))throw Error('请选择膳谱的 JSON 档案备份');
  const r=raw.person,p=readPerson(r,true);
+ if(raw.format===SCHEMA3&&(Object.hasOwn(r,'customFoods')||Object.hasOwn(raw.counts||{},'sizes')))throw Error('备份版本与字段不一致，请使用原始完整文件。');
  Object.assign(p,require('./health14.js').validateExtras(r));
  if(raw.format===LEGACY_SCHEMA){p.customFoods=safe.collect(p);return p;}
  if([SCHEMA,SCHEMA3].includes(raw.format))readExtras(r,raw.counts,p);
@@ -5805,7 +5916,12 @@ module.exports = {intake,groupSummary};
 'use strict';
 const {china} = require('./china.js');
 const {foods} = require('./foods.json');
-module.exports = {foods:{...china,...foods,...require('./china145.js').foods}};
+// Never reinterpret the two v1 link codes. Current full reports send these as snapshots.
+const legacy={cn6039202:china.cn6039202,cn6063903:china.cn6063903};
+const current={...china,...foods,...require('./china145.js').foods};
+current.cn6039202={...legacy.cn6039202,insoluble:7.1,sourceNote:legacy.cn6039202.sourceNote.replace('6.1 g','7.1 g')};
+current.cn6063903={...legacy.cn6063903,protein:1.6,sourceNote:'原表为桑葚（红）。'+legacy.cn6063903.sourceNote};
+module.exports={foods:current,legacy};
 
 },
 "./china145.js":(module,require,exports)=>{
@@ -6085,7 +6201,7 @@ function generate(x,cat){
  }
  return p;
 }
-function lookup(f,cat){return Object.values(cat).find(q=>q.name===f.name&&q.state===f.state&&q.unit===f.unit&&q.source===f.source&&['protein','kcal','fat','carbs'].every(k=>q[k]===f[k]))}
+function lookup(f,cat){return Object.values(cat).find(q=>q.name===f.name&&q.state===f.state&&q.unit===f.unit&&q.source===f.source&&(!require("./catalog.js").legacy[q.id]||q.sourceNote===f.sourceNote)&&['protein','kcal','fat','carbs'].every(k=>q[k]===f[k]))}
 function swaps(r,cat,metric){
  const f=lookup(r.food,cat);if(!f||!['protein','carbs','kcal','fat'].includes(metric)||!f[metric])return [];
  const pool=['肉类','水产'].includes(f.category)?['肉类','水产']:[f.category];
@@ -6114,14 +6230,29 @@ const names={
  '052002':'鲜海带','052008':'干紫菜','046010':'藕片','047203':'芋艿 毛芋','045401':'鲜笋','045337':'通菜 藤藤菜',
  '045317':'芫荽','045324':'莴苣 莴笋茎','062302':'干红枣 干枣 枣干','042109':'青豆 毛豆仁 菜用大豆'
 };
-function searchFoods(query,foods,category='全部'){
- const q=norm(query),expanded=[q,...Object.entries(aliases).filter(([a,b])=>q.includes(a)||q.includes(b)).flatMap(([a,b])=>[q.replace(a,b),q.replace(b,a)])];
- const values=Object.values(foods).filter(f=>!f.fixedOnly&&(q||category==='全部'||f.category===category));
- return values.filter(f=>!q||expanded.some(x=>(f.code?.includes(x)||[f.name+' '+f.category+' '+f.state,f.group145,names[f.code]].some(s=>norm(s).includes(x))))).sort((a,b)=>{const score=f=>(expanded.some(x=>norm(f.name.split(/[\[（(]/)[0])===x)?10:0)+(f.chinaReference?3:0);return score(b)-score(a);});
+// Memoize only the immutable built-in table, never a profile or its queries.
+const index148=new WeakMap();
+function terms(f){
+ const signature=JSON.stringify([f.name,f.category,f.state,f.group145,f.code]);
+ let hit=index148.get(f);
+ if(!hit||hit.signature!==signature){
+  hit={signature,first:norm(f.name.split(/[\[（(]/)[0]),terms:[f.name+' '+f.category+' '+f.state,f.group145,names[f.code]].map(norm)};
+  index148.set(f,hit);
+ }
+ return hit;
 }
-
-
-module.exports = {searchFoods};
+function searchFoods(query,foods,category='全部'){
+ const q=norm(query),expanded=new Set([q,...Object.entries(aliases).filter(([a,b])=>q.includes(a)||q.includes(b)).flatMap(([a,b])=>[q.replace(a,b),q.replace(b,a)])]);
+ const hits=[];
+ for(const f of Object.values(foods)){
+  if(f.fixedOnly||(!q&&category!=='全部'&&f.category!==category))continue;
+  const t=terms(f);
+  if(q&&![...expanded].some(x=>f.code?.includes(x)||t.terms.some(s=>s.includes(x))))continue;
+  hits.push({f,score:(expanded.has(t.first)?10:0)+(f.chinaReference?3:0)});
+ }
+ return hits.sort((a,b)=>b.score-a.score).map(h=>h.f);
+}
+module.exports={searchFoods};
 
 },
 "./planner.js":(module,require,exports)=>{
@@ -6426,7 +6557,7 @@ function rowsOf(p){return p.days.flatMap(d=>Object.values(d.meals).flat());}
 async function shareURL(r,origin,foods={}){
  if(!globalThis.CompressionStream)throw Error('浏览器不支持压缩链接，请使用图片或下载网页');
  const payload={p:projection(r.person),v:r.version,t:r.createdAt,issues:r.issues};
- const directory=new Map(Object.entries(foods).map(([k,f])=>[JSON.stringify(foodSnapshot(f)),k]));
+ const directory=new Map(Object.entries(foods).filter(([k])=>!Object.hasOwn(require("./catalog.js").legacy,k)).map(([k,f])=>[JSON.stringify(foodSnapshot(f)),k]));
  for(const row of rowsOf(payload.p)){
   const key=directory.get(JSON.stringify(row.food));
   if(key)row.food=key;
@@ -6453,7 +6584,7 @@ async function readShare(hash,foods={}){
   for(const row of rowsOf(p)){
    if(typeof row.food!=='string')continue;
    if(!Object.hasOwn(foods,row.food))throw invalid();
-   row.food=foodSnapshot(foods[row.food]);
+   row.food=foodSnapshot(Object.hasOwn(require("./catalog.js").legacy,row.food)?require("./catalog.js").legacy[row.food]:foods[row.food]);
   }
   const temp={...makeBackup(blankPerson()).person,...p,reviewed:false,privateNotes:'',care:'unknown'};
   const checked=parseBackup({format:'shidu-person-plan-v1',person:temp});
@@ -7293,7 +7424,7 @@ function choose11(k){
  if(line&&((k&&window.innerWidth<721)||line.getBoundingClientRect().bottom>window.innerHeight*.67||line.getBoundingClientRect().top<0))line.scrollIntoView({block:'start'});
 }
 function syncEditor11(){
- if(currentTab==='meals')for(const [k] of MEALS){if($('foot12-'+k))$('foot12-'+k).innerHTML=source12(day(),k)}
+
  const box=$('nav-editor11');if(!box)return;
  keepInspection13(box,mealNav11(day(),true)+rail11(day())+spreadUndo11());
  for(const [k] of MEALS){const group=$('meal-'+k);if(group)group.hidden=!!meal11&&meal11!==k}
@@ -7476,7 +7607,7 @@ function stepEdit(forward){
  if(updated===day().meals)return;
  act12(null);day().meals=updated;changed();renderMeals();
 }
-function renderWeek(anchor=day().date){
+function renderWeek(anchor=day().date,refresh=true){
  weekFocus=anchor;
  const week=weekOf(anchor,person().days),now=today(),current=day().date;
  const existing=new Map(person().days.map(d=>[d.date,d]));
@@ -7488,7 +7619,7 @@ function renderWeek(anchor=day().date){
   const number=Number(date.slice(-2)),month=Number(date.slice(5,7));
   return '<button data-date="'+date+'" class="weekday'+(d&&allRows(d).length?' has-plan':'')+(date===now?' now':'')+'" aria-label="'+esc(label)+'" title="'+esc(label)+'" '+(here?'aria-current="date"':'')+'><span>周'+'日一二三四五六'[new Date(date+'T12:00:00Z').getUTCDay()]+'</span><b>'+(date.slice(0,7)!==current.slice(0,7)?month+'/':'')+number+'</b><i></i></button>';
  }).join('');
- renderWeekTotals();
+ if(refresh)renderWeekTotals();
  for(const [id,step] of [['week-prev',-7],['week-next',7]]){
   try{dateAfter(anchor,step);$(id).disabled=false;}catch{$(id).disabled=true;}
  }
@@ -7796,7 +7927,7 @@ function rowHTML(row,key,title){
 }
 function renderMeals(){
  for(const sorter of sorters)sorter.destroy();sorters=[];
- const d=day();edits.focus(person().id+'/'+d.id);historyState();renderWeek();
+ const d=day();edits.focus(person().id+'/'+d.id);historyState();renderWeek(day().date,false);
  $('date-title').textContent=dateLabel(d.date);
  $('date-open').title=d.date+' · 选择日期或添加一天';
  $('day-notes').value=d.notes;$('day-scope').value=d.scope;
@@ -8142,7 +8273,7 @@ function refreshExport(){
  if(!exportState||exportState.personId!==person().id)return;
  if(previousReport){
   if(!history147)return;
-  shownReport=Safe.outgoing(history147,{includeBody:$('include-body').checked,includeContext:$('context147').checked});
+  shownReport=Safe.outgoing({...history147,issues:history147.draft?['历史草稿，执行前请重新核对。']:[]},{includeBody:$('include-body').checked,includeContext:$('context147').checked});
   reportSaved=true;paintReport();return;
  }
  const dayIds=checked('export-day');
@@ -8434,6 +8565,8 @@ async function backup(all=false){
  }catch(err){toast(err.message);}
 }
 $('backup-all').onclick=()=>backup(true);
+const clearBridge148=require('./bridge148.js').bind($);
+$('help-dialog').addEventListener('close',()=>{clearBridge148();$('bridge148').open=false});
 let pendingImport=null,importBusy=false,importRound147=0;
 function syncImport(){
  const x=pendingImport;
@@ -8447,7 +8580,7 @@ function syncImport(){
  $('restore-counts').hidden=!n;$('restore-extra').textContent=n?extraSummary(selected):'';
  const names=selected.map(displayName);
  const duplicate=new Set(names).size!==names.length||state.people.some(t=>names.includes(displayName(t)));
- $('restore-note').textContent=!n?'请选择需要恢复的档案。':n>limit?'本机还可添加 '+limit+' 份，请减少选择。':(x.legacy?'旧文件仅恢复已包含的计划和吃完记录，不含导出历史。':x.older?'旧版文件无完整性校验，请核对明细。':'')+(duplicate?'存在同名档案，不会合并。':'')+'新增 '+n+' 份独立档案，原档案不变。请重新核对方案。';
+ $('restore-note').textContent=!n?'请选择需要恢复的档案。':n>limit?'本机还可添加 '+limit+' 份，请减少选择。':(x.legacy?'旧文件仅恢复已包含的计划和吃完记录，不含导出历史。':x.older?(x.checked?'旧版兼容副本，已核对摘要。':'旧版文件无完整性校验，请核对明细。'):'')+(duplicate?'存在同名档案，不会合并。':'')+'新增 '+n+' 份独立档案，原档案不变。请重新核对方案。';
  $('confirm-restore').disabled=!n||n>limit;
 }
 $('restore-list').onchange=syncImport;
@@ -8467,6 +8600,7 @@ async function importFile(e){
   const raw=await Safe.check(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())));
   if(request!==importRound147||owner!==person()||importBusy||pendingImport)return;
   const people=unpack(raw);
+  if([batchFormat,require('./backup.js').SCHEMA].includes(raw.format))require('./bridge148.js').validate(raw,people);
   if(state.people.length>=100)throw Error('本机已达 100 份档案上限。请先备份并整理现有档案。');
   $('restore-list').hidden=$('restore-toggle').hidden=people.length<2;
   $('restore-list').innerHTML=people.length>1?people.map((p,i)=>{
@@ -8474,7 +8608,7 @@ async function importFile(e){
    return `<label><input type="checkbox" checked data-restore-index="${i}"><span>${esc(displayName(p))}<small>${n.days} 天 · ${n.logged} 餐实记 · ${n.versions} 版导出</small></span></label>`;
   }).join(''):'';
   $('restore-time').textContent=typeof raw.exportedAt==='string'&&Number.isFinite(Date.parse(raw.exportedAt))?'备份于 '+new Date(raw.exportedAt).toLocaleString('zh-CN',{hour12:false}):'旧版档案';
-  pendingImport={all:people,preferred:people[raw.active??0]||people[0],legacy:raw.format===LEGACY_SCHEMA,older:!raw.checksum147};
+  pendingImport={all:people,preferred:people[raw.active??0]||people[0],legacy:raw.format===LEGACY_SCHEMA,older:![batchFormat,require('./backup.js').SCHEMA].includes(raw.format),checked:!!raw.checksum147};
   syncImport();openPanel('restore-dialog');$('restore-list').scrollTop=0;
  }catch(err){toast(err instanceof SyntaxError?'无法读取，请选用完整的 JSON 档案备份':err.message);}
 }
@@ -9319,7 +9453,7 @@ function comboOptions(){
  sel.options[1].disabled=!comboOriginal().length;
  sel.value=mix.source;
 }
-function loadCombo(src){
+function loadCombo(src,defer=false){
  clearYield12();
  const saved=/^c\d+$/.test(src)?person().combos[Number(src.slice(1))]:null;
  mix.source=src;$('combo-source').value=src;mix.dirty=false;mix.factor=1;mix.matches=[];
@@ -9329,9 +9463,9 @@ function loadCombo(src){
  $('combo-name').value=saved?.name||'';
  $('combo-mode').value=src==='current'?'replace':'add';
  $('combo-delete').hidden=!saved;
- drawCombo();
+ if(!defer)drawCombo();
 }
-function openCombo(meal,blank=false){
+function openCombo(meal,blank=false,defer=false){
  if(!validInputs())return;
  const actual=meal==='actual',key=actual?logEditor?.k:meal;
  if(!key||!day().meals[key])return;
@@ -9340,7 +9474,8 @@ function openCombo(meal,blank=false){
  mix={actual,key,label,source:'empty'};
  $('combo-head').textContent=label+' · '+(actual?'实记搭配':'常用餐与批量添加');
  comboOptions();
- loadCombo(!blank&&comboOriginal().length?'current':'empty');
+ loadCombo(!blank&&comboOriginal().length?'current':'empty',defer);
+ if(defer)return;
  openPanel('combo-box');
  if(!mix.rows.length)$('combo-search').focus();
 }
@@ -9538,7 +9673,7 @@ function quickLabels131(){
  for(const b of select('#results-cn [data-quick11]')){
   const k=b.dataset.quick11,on=compareFoods.includes(k),verb=compareFoods.length?(on?'移除':'勾选'):'加入';
   b.querySelector('span').textContent=verb;
-  b.setAttribute('aria-label',verb+catalog[k].name+(compareFoods.length?'':'至'+picked11(target11)));
+  b.setAttribute('aria-label',verb+catalog[k].name+' '+catalog[k].state+(compareFoods.length?'':'至'+picked11(target11)));
   b.classList.toggle('remove131',on);
   b.querySelector('use')?.setAttribute('href',on?'#x':'#plus');
  }
@@ -9612,15 +9747,16 @@ $('cmp-use131').onclick=()=>{
 $('cmp-clear').onclick=()=>{resetCompare();paintCompare();$('comparison').close()};
 
 
+let visible148=[];
 let view11='grid',cap11=24;
 const units11=f=>Object.entries({carbs:'碳水',protein:'蛋白质',fat:'脂肪',insoluble:'不溶性纤维'}).map(([k,l])=>`<span>${l}<b>${f[k]==null?'—':fmt(f[k],1)}</b></span>`).join('');
 function renderCard11(f,fav){
  return `<article class="food11">
  <label><input type="checkbox" data-compare="${f.id}" aria-label="选择${esc(f.name)} ${esc(f.state)}" ${compareFoods.includes(f.id)?'checked':''}></label>
- <button data-fav11="${f.id}" aria-label="收藏${esc(f.name)}" title="收藏" aria-pressed="${fav.includes(f.id)}">${icon('star')}</button>
+ <button data-fav11="${f.id}" aria-label="收藏${esc(f.name)} ${esc(f.state)}" title="收藏" aria-pressed="${fav.includes(f.id)}">${icon('star')}</button>
  <button data-fact="${f.id}" title="详情与换算">${photo(f)}<span><b>${esc(f.name)}</b><small>${esc(f.state)} · ${f.page?'中国表':'Nutrients'}</small>${Micro.badge(f,$('sort-cn').value)}</span></button>
  <div class="nut11">${units11(f)}</div>
- <div class="call11"><span><b>${f.kcal==null?'—':fmt(f.kcal,1)}</b> kcal</span><button data-quick11="${f.id}" aria-label="添加${esc(f.name)}至${picked11(target11)}">${icon('plus')}<span>加入</span></button></div></article>`
+ <div class="call11"><span><b>${f.kcal==null?'—':fmt(f.kcal,1)}</b> kcal</span><button data-quick11="${f.id}" aria-label="添加${esc(f.name)} ${esc(f.state)}至${picked11(target11)}">${icon('plus')}<span>加入</span></button></div></article>`
 }
 function drawLibrary(keep=false){
  if(keep!==true)cap11=24;
@@ -9635,7 +9771,8 @@ function drawLibrary(keep=false){
  $('meal-target11').value=target11;
  $('group11').innerHTML=Object.keys(groups).map(k=>`<button data-group11="${k}" aria-pressed="${k===category.value}">${k==='收藏'?icon('star'):''}${k}</button>`).join('');
  $('match-cn').textContent=order?rows.length+' / '+total14+' 种有数值':rows.length+' 种 · 每 100 g';
- $('catalog12').innerHTML=foot('weigh', (order==='iodine'?'碘来自《中国食物成分表》第 6 版表四。按品名匹配，采样地区见食物详情。':order==='biotin'?'生物素来自《中国食物成分表》第 6 版表 5-2，按食品编码匹配。':source==='new145'?'本次新增来自《中国食物成分表》第 6 版第一、二册。':source==='cn'?'中国食物成分表第 6 版，详见各条页码。':source==='us'?'营养扩展值来自 USDA SR28 对应食物。':'优先匹配实际食物和称重状态。')+(order?'按每 100 g 可食部排序，微量和缺值不排名。'+(!source&&!['biotin','iodine'].includes(order)?'国外扩展项用 USDA SR28 匹配值，详情可查编号。':''):'同名不同状态的数值会不同。'),category.value==='全部'?'选择食材':category.value+' · 选用依据',true);
+ $('catalog12').innerHTML=foot('weigh', (order==='iodine'?'碘来自《中国食物成分表》第 6 版表四。按品名匹配，采样地区见食物详情。':order==='biotin'?'生物素来自《中国食物成分表》第 6 版表 5-2，按食品编码匹配。':source==='new145'?'本次新增来自《中国食物成分表》第 6 版第一、二册。':source==='cn'?'中国食物成分表第 6 版，详见各条页码。':source==='us'?'扩展项为 USDA SR28 近似匹配。':'优先匹配实际食物和称重状态。')+(order?'按每 100 g 可食部排序，微量和缺值不排名。'+(!source&&!['biotin','iodine'].includes(order)?'国外扩展项用 USDA SR28 匹配值，详情可查编号。':''):'同名不同状态的数值会不同。'),category.value==='全部'?'选择食材':category.value+' · 选用依据',true);
+ visible148=rows;
  $('results-cn').className=view11+'11';
  select('[data-view11]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view11===view11));
  $('results-cn').innerHTML=rows.length?rows.slice(0,cap11).map(f=>renderCard11(f,fav)).join(''):`<div class="empty11">${visual11(211)}<b>${category.value==='收藏'&&!fav.length?'还没有收藏，点星标保存常吃的食物':order&&total14?'当前筛选没有这项成分的数值，可更换来源或营养素':'没有符合条件的食物'}</b><button class="secondary" data-reset11>查看全部食物</button></div>`;
@@ -9657,21 +9794,31 @@ function basketAction11(){
 }
 function toMeal11(ids,amounts=[]){
  if(!ids.length||!validInputs())return;
- openCombo(target11,true);
- if(!mix||!$('combo-box').open)return;
+ openCombo(target11,true,true);
+ if(!mix||mix.key!==target11)return;
  mix.rows=ids.map((key,i)=>{
   const f=catalog[key];return {id:id(),food:foodSnapshot(f),amount:amounts[i]??(['油脂','调味','坚果','籽类'].includes(f.category)?10:100)}
  });
  mix.library11=true;
  $('combo-head').textContent=dateShort11(day().date)+' · '+picked11(target11)+'份量';
- mixRebase();drawCombo();$('combo-list').querySelector('input')?.focus();$('combo-box').scrollTop=0;
+ mixRebase();drawCombo();openPanel('combo-box');$('combo-list').querySelector('input')?.focus();$('combo-box').scrollTop=0;
 }
 $('meal-target11').onchange=e=>{target11=e.target.value;drawLibrary(true)};
 $('batch11').onclick=()=>toMeal11(compareFoods);
-$('more-cn11').onclick=()=>{const prev=cap11;cap11+=36;drawLibrary(true);select('#results-cn [data-fact]')[prev]?.focus({preventScroll:true})};
+$('more-cn11').onclick=()=>{
+ const prev=cap11,more=$('more-cn11'),list=$('results-cn'),fav=favorites();
+ const next=visible148.slice(prev,prev+36);
+ if(!next.length)return;
+ list.insertAdjacentHTML('beforeend',next.map(f=>renderCard11(f,fav)).join(''));
+ cap11+=next.length;
+ if(compareFoods.length)quickLabels131();
+ more.hidden=visible148.length<=cap11;
+ more.textContent='显示更多 · 还剩 '+(visible148.length-cap11)+' 种';
+ list.children[prev].querySelector('[data-fact]').focus();
+};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'),a=b?.dataset;if(!a)return;
- if(a.group11){category.value=a.group11;drawLibrary()}
+ if(a.group11){category.value=a.group11;drawLibrary();$('group11').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
  if(a.view11){view11=a.view11;drawLibrary(true)}
  if(a.quick11){
   if(compareFoods.length)b.closest('.food11').querySelector('[data-compare]').click();
@@ -9689,7 +9836,8 @@ document.addEventListener('click',e=>{
  }
  if('clear11'in a){resetCompare();paintCompare()}
 });
-for(const n of ['find-cn','source-cn','sort-cn','kind-cn'])$(n).oninput=drawLibrary;
+for(const n of ['find-cn','source-cn','sort-cn','kind-cn'])$(n).oninput=e=>{if(!e.isComposing)drawLibrary()};
+$('find-cn').oncompositionend=()=>drawLibrary();
 let replacing;
 function drawSwaps(){
  const r=replacing,k=$('match-by').value;
