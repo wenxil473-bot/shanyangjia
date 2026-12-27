@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f5"><meta name="referrer" content="no-referrer">
-<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.5">
+<meta name="description" content="安排每日饮食，按熟重分餐，核对食材来源与每周记录。分享餐单后，对方可按天查看并回复执行情况。"><title>膳谱 · 餐单与饮食记录</title><meta name="application-version" content="14.6">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDIxLjVoMzhhMTkuMDUgMTkuMDUgMCAwIDEtMzggMFoiIGZpbGw9IiMxNDYzNDYiLz4KPHBhdGggZD0iTTIxIDE5QzExIDIwIDYgMTQgNiA3YzExLS4zIDE1IDUgMTUgMTJaIiBmaWxsPSIjNjNiMzViIi8+CjxwYXRoIGQ9Ik0yMiAxOUMyMSA4IDI5IDIgMzkgMmMwIDEwLTUgMTctMTcgMTdaIiBmaWxsPSIjMTQ2MzQ2Ii8+CjxwYXRoIGQ9Ik02IDI3YzEwIDAgMjEgLjcgMzItNEMzMCAzMSAxOSAzNSAxMCAzNVoiIGZpbGw9IiM4MmM4NmEiLz4KPC9zdmc+Cgo="><style id="editor-css">*{box-sizing:border-box}
 :root{--ink:#192d26;--muted:#67756f;--pale:#f5f7f5;--paper:#fff;--line:#e2e8e3;--green:#146444;--dark:#124b39;--mint:#e8f4ec;--danger:#af4236;--soft:#f2f6f2;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);background:var(--pale);font-synthesis:none;accent-color:var(--green);font-variant-numeric:tabular-nums}
 body,h1,h2,h3,p{margin:0}
@@ -2398,6 +2398,12 @@ body>main.wrap #tab-create,body>main.wrap #tab-library{margin-top:23px}
 .mass145 input{display:block;width:100%;min-width:0;margin-top:5px;font-variant-numeric:tabular-nums}
 .mass145+small{display:block;line-height:1.65;color:#485e56}
 
+/* Reuse the existing status line. Never cover the undo target. */
+.leaf146{display:inline-flex;align-items:center;gap:5px;color:#215b40;font-weight:550;vertical-align:middle}
+#tab-home .journal132 .leaf146 .ico,#tab-review .leaf146 .ico,#shop-count.leaf146 .ico{width:16px;height:16px;flex:none;stroke:#386e42;fill:#cee49a;transform:rotate(6deg)}
+#tab-home .journal132 button,#tab-review .undo143 button{flex:none}
+#shop-count.leaf146{font-size:13px}
+
 body .brand .word132,body .viewbar .word132{display:inline-flex;align-items:flex-start;line-height:1.16;white-space:nowrap;letter-spacing:.055em;color:#163a2f;font-weight:700}
 body .viewbar .word132{font-size:17px}
 body .viewbar .word132>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.45;letter-spacing:0;color:#506555}
@@ -3295,7 +3301,7 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
  <button type="button" data-inbox144><svg class="ico" aria-hidden="true"><use href="#clipboard-list"/></svg>接收份量单</button><p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 14.5 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <footer>膳谱 14.6 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3400,7 +3406,7 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  <div class="actions"><button type="button" data-combo="actual" class="minor">常用餐</button><button class="minor" id="actual-plan">按原计划</button><button id="actual-save" class="primary">记录本餐</button></div>
 </dialog>
 <dialog id="shopping-dialog" aria-labelledby="shopping-title"><div class="section-head"><h2 id="shopping-title">备料清单</h2><button type="button" class="icon-only" aria-label="关闭" data-close><svg class="ico" aria-hidden="true"><use href="#x"></use></svg></button></div>
- <label>汇总范围<select id="shopping-range"><option value="day">当天</option><option value="week">餐单所在周</option><option value="all">全部日期</option></select></label><div class="splitinputs12 shops12"><label>选择餐次<select id="shop-meal12"><option value="">所有餐次</option><option value="breakfast">早餐</option><option value="lunch">午餐</option><option value="dinner">晚餐</option><option value="snack">加餐</option></select></label><label>备餐份数<select id="shop-scale12"><option value="1">1 份</option><option value="2">2 份</option><option value="3">3 份</option><option value="4">4 份</option><option value="5">5 份</option><option value="6">6 份</option><option value="7">7 份</option><option value="8">8 份</option><option value="9">9 份</option><option value="10">10 份</option><option value="11">11 份</option><option value="12">12 份</option><option value="13">13 份</option><option value="14">14 份</option><option value="15">15 份</option><option value="16">16 份</option><option value="17">17 份</option><option value="18">18 份</option><option value="19">19 份</option><option value="20">20 份</option></select></label></div><div class="shop-head"><small id="shop-range"></small><b id="shop-count"></b></div><progress id="shop-meter" aria-label="采购进度"></progress><div class="shop-head"><label class="check"><input id="shop-left" type="checkbox">只看待买</label><button id="shop-reset" class="minor">清空勾选</button></div><details id="stock-info"><summary id="stock-summary"></summary><div id="stock-view"></div></details><p class="helper stock-tip">按同一称重状态扣除已有量。库存由你更新，打卡不会自动扣减。</p><p id="shop-finish" hidden>本次采购已完成</p><div id="shopping-body" class="scroller"></div><div id="buy12"></div><button id="copy-shopping" class="primary full"><svg class="ico" aria-hidden="true"><use href="#copy"></use></svg>复制清单</button><textarea hidden readonly class="fallback" aria-label="备料文字"></textarea></dialog>
+ <label>汇总范围<select id="shopping-range"><option value="day">当天</option><option value="week">餐单所在周</option><option value="all">全部日期</option></select></label><div class="splitinputs12 shops12"><label>选择餐次<select id="shop-meal12"><option value="">所有餐次</option><option value="breakfast">早餐</option><option value="lunch">午餐</option><option value="dinner">晚餐</option><option value="snack">加餐</option></select></label><label>备餐份数<select id="shop-scale12"><option value="1">1 份</option><option value="2">2 份</option><option value="3">3 份</option><option value="4">4 份</option><option value="5">5 份</option><option value="6">6 份</option><option value="7">7 份</option><option value="8">8 份</option><option value="9">9 份</option><option value="10">10 份</option><option value="11">11 份</option><option value="12">12 份</option><option value="13">13 份</option><option value="14">14 份</option><option value="15">15 份</option><option value="16">16 份</option><option value="17">17 份</option><option value="18">18 份</option><option value="19">19 份</option><option value="20">20 份</option></select></label></div><div class="shop-head"><small id="shop-range"></small><b id="shop-count" role="status"></b></div><progress id="shop-meter" aria-label="采购进度"></progress><div class="shop-head"><label class="check"><input id="shop-left" type="checkbox">只看待买</label><button id="shop-reset" class="minor">清空勾选</button></div><details id="stock-info"><summary id="stock-summary"></summary><div id="stock-view"></div></details><p class="helper stock-tip">按同一称重状态扣除已有量。库存由你更新，打卡不会自动扣减。</p><p id="shop-finish" hidden>采购辛苦啦，歇一会儿吧。</p><div id="shopping-body" class="scroller"></div><div id="buy12"></div><button id="copy-shopping" class="primary full"><svg class="ico" aria-hidden="true"><use href="#copy"></use></svg>复制清单</button><textarea hidden readonly class="fallback" aria-label="备料文字"></textarea></dialog>
 <dialog id="restore-dialog" aria-labelledby="restore-title">
  <div class="section-head"><h2 id="restore-title">确认恢复</h2><button type="button" class="icon-only" aria-label="关闭" data-close><svg class="ico" aria-hidden="true"><use href="#x"></use></svg></button></div>
  <div class="shop-head"><h3 id="restore-name"></h3><button id="restore-toggle" class="minor" hidden>取消全选</button></div><small id="restore-time"></small><div id="restore-list"></div>
@@ -3687,6 +3693,40 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div role="status" id="toast" hidden></div>
 <script type="module">
 const factories = {
+"./kind146.js":(module,require,exports)=>{
+'use strict';
+// Only the most recent undo action carries a line of encouragement.
+// No profile field, cross-session counter, random timer or share payload.
+const {MEALS}=require('./domain.js');
+const has=(d,key)=>!!d.journal?.[key]?.length;
+const any=d=>MEALS.some(([key])=>has(d,key));
+function journal(days,d,k,earlier,now){
+ if(earlier?.length||!has(d,k)||d.date!==now)return '';
+ if(k!=='snack'&&MEALS.slice(0,3).every(([key])=>has(d,key)))return '三餐都记下了，真细心';
+ if(MEALS.some(([key])=>key!==k&&has(d,key)))return '';
+ const previous=days.filter(x=>x.date<now&&any(x));
+ if(!previous.length)return '记下第一餐，开了个好头';
+ const last=previous.reduce((s,x)=>x.date>s?x.date:s,'');
+ if(Date.parse(now)-Date.parse(last)>=3*86400000)return '欢迎回来，从这餐开始';
+ const n=previous.length+1;
+ if([3,7,14,30,60,100,180,365].includes(n))return '累计 '+n+' 天，真有耐心';
+ return '';
+}
+function week(days){
+ if(days===7)return '每天都有实记';
+ if(days>=3)return '用心记了';
+ return '有实记';
+}
+// Only thank the reader for completed responses. The copy instruction
+// and the temporary-storage warning have priority over any decoration.
+function progress(n,total,keep,ready){
+ const temp=keep?'':' · 暂存';
+ if(ready&&n===total&&total>=2)return '谢谢你 · 已填 '+n+' / '+total+temp+' · 去反馈复制';
+ return '已填 '+n+' / '+total+' 餐'+(n?temp+' · 在「反馈」复制':'');
+}
+module.exports={journal,week,progress};
+
+},
 "./receipt144.js":(module,require,exports)=>{
 'use strict';
 // Portable text with no profile identifiers, links, notes or executable payload.
@@ -3925,7 +3965,7 @@ function outgoing(get){
  copy.onclick=async()=>{
   const value=out.value;
   if(!value)return;
-  try{await navigator.clipboard.writeText(value);if(out.value===value)status.textContent='已复制份量单，粘贴给制定人即可。'}
+  try{await navigator.clipboard.writeText(value);if(out.value===value)status.textContent='已复制，请粘贴给制定人。份量记得真仔细。'}
   catch{if(out.value===value){out.focus();out.select();status.textContent='请长按或按 Ctrl+C 复制完整份量单。'}}
  };
  return function sync(days,replies,draft,only){
@@ -4220,7 +4260,7 @@ function header(r,icon){
  '<div class="range143"><button type="button" data-turn143="-7" aria-label="周报上一周">'+icon('chevron-left')+'</button><b>'+r.start.replaceAll('-','.')+' — '+r.end.slice(r.end.slice(0,4)===r.start.slice(0,4)?5:0).replaceAll('-','.')+'</b><button type="button" data-turn143="7" aria-label="周报下一周">'+icon('chevron-right')+'</button></div>';
 }
 function overview(r){
- return '<div class="fig143"><span>有实记<b>'+r.days+' <small>天</small></b></span><span>共记录<b>'+r.logged+' <small>餐</small></b></span><span>三餐均已记<b>'+r.three+' <small>天</small></b></span></div>';
+ return '<div class="fig143"><span>'+require('./kind146.js').week(r.days)+'<b>'+r.days+' <small>天</small></b></span><span>共记录<b>'+r.logged+' <small>餐</small></b></span><span>三餐均已记<b>'+r.three+' <small>天</small></b></span></div>';
 }
 function compose(r,icon){
  return header(r,icon)+overview(r)+'<div id="undo143"></div><div class="columns143"><section class="paper panel143"><div class="cap143"><h2>用餐记录</h2>'+(r.items.some(d=>d.current)?'':'<button type="button" data-today143>回到本周</button>')+(r.pending?'<span>待记 '+r.pending+' 餐</span>':'')+'</div>'+
@@ -6818,6 +6858,7 @@ const {MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,id,today,rmr,totals,allRow
 const {displayMetrics,tableOverview,overviewCSS,reportHTML,reportText}=require('./report.js');
 const {makeBackup,parseBackup,counts,MAX_BACKUP_BYTES,LEGACY_SCHEMA,batchFormat,unpack}=require('./backup.js');
 const embeddedFoodTable=require('./catalog.js');
+const Kind=require('./kind146.js');
 const getQR=()=>require('./qr.js');
 const getSortable=()=>require('./sortable.js');
 const {intake,groupSummary}=require('./intake.js');
@@ -7813,9 +7854,13 @@ function updateBasket(save){
   box.hidden=el.parentElement.hidden=left&&counted&&!box.querySelector('[data-stock]:focus');
   if(!left||!counted)lines.push((counted?'✓ ':'□ ')+r.name+'（'+r.state+'） '+(amt?fmt(amt,2)+' '+r.unit:'库存充足'));
  });
- $('shop-count').textContent=bad?'请检查库存数量':'待买 '+(checks.length-bought.length-enough)+' / '+checks.length+' 项';
+ const complete=!bad&&checks.length>0&&bought.length+enough===checks.length;
+ const status=$('shop-count');
+ status.classList.toggle('leaf146',complete);
+ if(complete)status.innerHTML=icon('leaf')+checks.length+' 项备齐'+(left?'':'，辛苦啦');
+ else status.textContent=bad?'请检查库存数量':'待买 '+(checks.length-bought.length-enough)+' / '+checks.length+' 项';
  $('shop-meter').max=checks.length||1;$('shop-meter').value=bought.length+enough;
- $('shop-finish').hidden=!(left&&checks.length&&lines.length===0&&!bad);
+ $('shop-finish').hidden=!(left&&complete);
  $('shop-reset').disabled=!bought.length;
  $('copy-shopping').disabled=!lines.length||!!bad;
  shoppingText=(left?'待购清单':'采购清单')+' · '+$('shop-range').textContent+'\n'+lines.join('\n');
@@ -8319,7 +8364,7 @@ function drawReview143(){
  $('tab-review').innerHTML=Week.compose(r.model,icon);
  const last=lastJournal132;
  if(last&&r.days.includes(last.d)&&undoAvailable132(last.d,last.k)){
-  $('undo143').innerHTML='<div class="undo143"><span>'+Week.short(last.d.date)+' '+picked11(last.k)+(last.after?'实记已更新':'记录已移除')+'</span><button type="button" data-return143>'+icon('undo-2')+'撤销</button></div>';
+  $('undo143').innerHTML='<div class="undo143" role="status"><span>'+Week.short(last.d.date)+' '+picked11(last.k)+' '+journalLabel146(last,last.after?'实记已更新':'记录已移除')+'</span><button type="button" data-return143>'+icon('undo-2')+'撤销</button></div>';
  }
 }
 function openReview143(key='kcal'){
@@ -8900,6 +8945,10 @@ $('actual-dialog').oncancel=e=>{e.preventDefault();exitActual()};
 $('actual-dialog').onclose=()=>{
  logEditor=null;$('recent143').replaceChildren();$('delta142').textContent='';$('actual-list').replaceChildren();$('actual-results').replaceChildren();
 };
+function journalLabel146(last,normal){
+ const text=last.note&&last.d.date===today()?last.note:'';
+ return text?'<span class="leaf146">'+icon('leaf')+esc(text)+'</span>':'<span>'+esc(normal)+'</span>';
+}
 function undoAvailable132(d,k){
  const a=lastJournal132;
  return a?.d===d&&a.p===person()&&a.k===k&&a.after===d.journal?.[k];
@@ -8929,7 +8978,7 @@ function setJournal(d,k,rows){
  }
  const earlier=d.journal?.[k];
  act12(null);if(rows?.length)(d.journal??={})[k]=structuredClone(rows);else if(d.journal)delete d.journal[k];
- lastJournal132={p,d,k,earlier,created,after:d.journal?.[k]};
+ lastJournal132={p,d,k,earlier,created,after:d.journal?.[k],note:Kind.journal(p.days,d,k,earlier,today())};
  changed(false);if(inWeek)drawReview143();else drawHome();
  return true;
 }
@@ -9044,7 +9093,7 @@ function drawHome(){
     return `<section class="serving10">
      <div class="topmeal10"><div class="when"><b>${icon(mealIcons[k])}${l}</b><span>${energyOf(rows)} kcal</span></div>
      <div class="tick">${d.date>now?'<small>未到日期</small>':log?`<button data-actual="${k}" class="done10" aria-label="修改${l}实记">${icon('check-check')}已记 ${energyOf(log)} kcal</button>`:`${rows.length?`<button data-log="${k}" aria-label="按计划吃完${l}">${icon('check')}按计划吃完</button>`:''}<button data-actual="${k}" aria-label="填写${l}实记">实记</button>`}</div></div>
-     ${undoAvailable132(d,k)?`<div class="journal132"><span>${log?lastJournal132.earlier?'已修改':'已记录':'已移除'}${l}实记</span><button data-undo-log132="${k}" aria-label="撤销${l}实记操作">${icon('undo-2')}撤销</button></div>`:''}
+     ${undoAvailable132(d,k)?`<div class="journal132" role="status">${journalLabel146(lastJournal132,(log?lastJournal132.earlier?'已修改':'已记录':'已移除')+l+'实记')}<button data-undo-log132="${k}" aria-label="撤销${l}实记操作">${icon('undo-2')}撤销</button></div>`:''}
      ${mac11(rows)}<div class="foodgrid">${meal11&&!rows.length?'<div class="none11">还没安排'+l+'，可以添加食物或选择常用餐。</div>':''}${rows.map(r=>`<div class="piece10"><button data-details="${r.id}" title="${esc(r.food.name)} · 查看来源与营养">${photo(r.food)}<span>${esc(r.food.name)}<small>${meal11?nutrition(r)+' kcal':fmt(r.amount,2)+' '+r.food.unit} · ${esc(r.food.state)}</small></span></button>${meal11?portionButtons11(r):''}${!unsafe&&lookup(r.food,catalog)?`<button class="swap10" aria-label="替换${l}${esc(r.food.name)}" title="替换食物" data-swap="${r.id}">${icon('arrow-right-left')}</button>`:''}</div>`).join('')}</div>
      <div class="line10 more10"><button data-add="${k}" aria-label="添加${l}食物">${icon('plus')}添加食物</button><button data-combo="${k}" aria-label="${l}常用餐与批量添加">${icon('book-open')}常用餐</button>${rows.length?`<button data-divide12="${k}">${icon('utensils')}共锅分餐</button>`:''}</div>
      ${Summary.diff(d,k)}
@@ -9769,6 +9818,7 @@ $('custom-form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.targe
 },
 "./reader-day.js":(module,require,exports)=>{
 'use strict';
+const Kind=require('./kind146.js'),Receipt=require('./receipt144.js');
 const {MEALS,allRows,today,esc}=require('./domain.js');
 
 // Limit the screen and printout to the same selected date. The link stays intact.
@@ -9848,8 +9898,9 @@ function install({days,nodes,available,isDraft,answers,replies,replyDay,renderRe
   }
   for(const {meter,index,keys}of quick){
    const n=keys.filter(k=>replies[index].status[k]).length;
-   const suffix=get('reply-keep').checked?'':' · 暂存';
-   meter.textContent='已填 '+n+' / '+keys.length+' 餐'+(n?suffix+' · 在「反馈」复制':'');
+   const ready=n===keys.length&&keys.every(k=>Receipt.inspect(available[index].meals[k],replies[index],k).ready);
+   const message=Kind.progress(n,keys.length,get('reply-keep').checked,ready);
+   if(meter.textContent!==message)meter.textContent=message;
   }
  };
 }
@@ -10177,7 +10228,7 @@ async function mountShopping(days,isDraft){
   const invalid=lines.querySelector('input:invalid');
   pick('summary small').textContent='待买 '+todo.length+' / '+items.length;
   copy.disabled=!todo.length||!!invalid;
-  note.textContent=invalid?'请检查已有数量。':(todo.length?'':'已全部备齐。')+(scope!=='all'&&available.length>1?'单日清单独立扣减库存，多天采购请选择全部日期。':'按标注状态合计，勾选按日期范围分开。');
+  note.textContent=invalid?'请检查已有数量。':(items.length&&!todo.length?'都备齐了，辛苦啦。':'')+(scope!=='all'&&available.length>1?'单日清单独立扣减库存，多天采购请选择全部日期。':'按标注状态合计，勾选按日期范围分开。');
   text=['待买清单 · '+chosen[0].date+(chosen.length>1?' 至 '+chosen.at(-1).date+'（'+chosen.length+' 天）':''),...todo].join('\n');
  }
  lines.oninput=e=>{
@@ -10251,7 +10302,7 @@ async function mountShopping(days,isDraft){
  });
  get('reply-copy').onclick=async()=>{
   const n=replyRev,text=out.value;
-  try{await navigator.clipboard.writeText(text);if(n===replyRev)get('reply-info').textContent='已复制，请粘贴发送';}
+  try{await navigator.clipboard.writeText(text);if(n===replyRev)get('reply-info').textContent='已复制，请粘贴发送。谢谢你认真反馈。';}
   catch{if(n===replyRev){out.focus();out.select();get('reply-info').textContent='长按或按 Ctrl+C 复制'}}
  };
  const syncDays=require('./reader-day.js').install({days,nodes:dayNodes,available,isDraft,answers,replies,replyDay,renderReply:replyDay.onchange,answer});
