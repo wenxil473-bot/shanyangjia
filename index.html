@@ -3354,7 +3354,7 @@ button.go142{display:flex;justify-content:space-between;grid-column:1/-1;width:1
  </section>
  <section id="tab-history" class="tab-panel" hidden><button data-tab="profile" class="back13"><svg class="ico" aria-hidden="true"><use href="#chevron-left"/></svg>返回我的档案</button><div class="titlebar"><h1>导出记录</h1><button class="primary" data-preview><svg class="ico" aria-hidden="true"><use href="#share-2"></use></svg>预览与导出</button></div><div id="archive11"><input type="search" placeholder="查食物、称呼、日期或版本号" aria-label="搜索导出记录" id="history-find11"><select aria-label="核对状态" id="history-type11"><option value="">全部状态</option><option value="draft">草稿</option><option value="done">已核对</option></select><small id="match-history11"></small></div>
  <button type="button" data-inbox144><svg class="ico" aria-hidden="true"><use href="#clipboard-list"/></svg>接收份量单</button><p class="helper scope12">导出记录保存发送时的版本。修改原餐单后，可重新导出并比对变化。完整备份另含内部备注、体检和运动记录，请留给自己。</p><div id="delivery-history" class="card"></div></section>
- <footer>膳谱 14.8 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
+ <footer>膳谱 14.8.1 <span>·</span> 档案仅保存在当前浏览器 <span>·</span> <button id="data-help">备份与恢复</button></footer>
 </main>
 <dialog id="comparison" class="tool10" aria-labelledby="cmp-title"><div class="section-head"><h2 id="cmp-title">食物对比</h2><button class="icon-only" data-close aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
  <div class="cmp-opts"><label class="check"><input id="equal-kcal" type="checkbox">按第一项热量换算</label><button class="minor" id="cmp-standard">重置份量</button></div>
@@ -3756,6 +3756,55 @@ EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div role="status" id="toast" hidden></div>
 <script type="module">
 const factories = {
+"./evidence24.js":(module,require,exports)=>{
+'use strict';
+// Keep the note out of stored records, links and the food-only projection.
+// The exact snapshot includes source text, URL, weight basis and all four macros.
+const {foodSnapshot}=require('./domain.js'),{foods}=require('./catalog.js');
+const key=f=>JSON.stringify(foodSnapshot(f));
+const notes={
+ cn6019013:'主表为散装生样。碳水口径待核，按原表 57.8 g 估算，勿再扣不溶性纤维。',
+ cn6045213:'生鲜样品。能量按表列 69 kcal 估算，与三大营养素粗算有差异，原因待核。',
+ cn6063903:'中文主表为红桑葚，英文索引颜色不同。品种待核，不适用于桑葚干。',
+ cn6061227:'仅称果肉。表列食部率不用于整果去皮去核换算，原始取样待核。',
+ cn6012001x:'稻米代表值，干重为配餐约定，样本处理待核。请勿按熟饭称量。',
+ cn6014101:'大麦（元麦）。干重为配餐约定，原样加工状态待核。',
+ cn6019005:'索引指去壳荞麦，干重为配餐约定。热处理待核，勿套用烤荞麦仁。',
+ cn6031101:'按干豆安排份量，原样加工状态待核。不可套用泡发或煮熟重量。',
+ cn6071017:'原味杏仁的品种与烘烤状态待核。只称可食仁。',
+ n871:'05062 指生鸡胸净肉。去骨、去皮并去除可分离脂肪后称量，不再扣废弃率。',
+ n952:'05096 指生鸡大腿净肉。去骨、去皮并去除可分离脂肪后称量，不套用带骨腿重量。',
+ n5927:'商制白面包。SR23 的钠 511 mg 由标签换算，扩展表用 SR28 的 490 mg。具体产品看标签。',
+ n4872:'混合虾种，湿热熟制。SR23 与 SR28 的脂肪酸均为配方估算。加盐或保水处理会影响钠。',
+ n5424:'普通型硫酸钙豆腐。早期资料未证实总糖为零，SR28 总糖 0.62 g 由另一种豆腐折算，本条未列实测值。',
+ n5423:'硬质硫酸钙豆腐。SR28 未列总糖，不能当作无糖。配餐蛋白质与碳水沿用原表。',
+ n3915:'干奇亚籽。SR28 总糖未列，维生素 C 记录为 1.6 mg（资料不全）。总膳食纤维与早期版本不同。',
+ n6666:'烤制干荞麦仁。SR28 未列总糖，不能当作无糖。',
+ n3648:'生青大豆，只称去荚豆仁。SR28 未列总糖，不能当作无糖。',
+ n4712:'称冲煮后的咖啡液。SR28 多不饱和脂肪酸为计算值 0.001 g，冲煮浓度可能不同。',
+ n6786:'原条目为未强化长意面，无加盐，煮熟沥水后称。SR28 名称范围更宽。',
+ n6788:'原条目为未强化长意面，按干重称。SR28 名称范围更宽。',
+ n2592:'鲜桃去核称重。早期品种未注明，SR28 扩展数据限定黄肉桃。',
+ n3850:'按未再烘烤的腰果仁称量。脱壳时已热处理，SR28 未列废弃率。',
+ n3920:'SR28 同列整粒和粉碎份量。干燥及烘烤状态未注明，按实际可食净重估算。'
+};
+const bySnapshot=new Map(Object.entries(notes).map(([id,n])=>[key(foods[id]),n]));
+const note=f=>bySnapshot.get(key(f))||'';
+const affected=rows=>rows.some(r=>note(r.food));
+const caveat='部分食材有版本差异或口径待核，营养值仅供估算。';
+// Only annotate methods traced to SR28 rows. Empty means no extra label.
+const methods={
+ n5424:{269:'折算'},n4872:{606:'配方估算',645:'配方估算',646:'配方估算'},
+ n3915:{401:'资料不全',291:'资料不全'},n4712:{646:'计算',291:'推定零'},
+ n871:{269:'推定零',291:'推定零',401:'推定零'},n952:{269:'推定零',291:'推定零',401:'推定零'}
+};
+function qualifier(f,k){
+ const method=methods[f.id]?.[k];
+ return method&&note(f)?' · '+method:'';
+}
+module.exports={note,affected,caveat,qualifier};
+
+},
 "./bridge148.js":(module,require,exports)=>{
 'use strict';
 const B=require('./backup.js'),S=require('./reliable147.js');
@@ -4069,7 +4118,7 @@ module.exports={readAmount,restore,inspect,describe,exportText,parse,apply,canUn
 },
 "./portions144.js":(module,require,exports)=>{
 'use strict';
-const R=require('./receipt144.js'),{MEALS,esc,fmt}=require('./domain.js');
+const R=require('./receipt144.js'),{MEALS,esc,fmt,quantity}=require('./domain.js');
 const {reportThumb}=require('./planner.js');
 const {scale}=require('./summary142.js');
 
@@ -4093,7 +4142,7 @@ function meter(rows,entry,k){
  if(!v.some(Boolean))return '这餐没吃可直接选「没吃」。';
  if(!changed)return '按整餐比例调整，或逐项填写。份量没变可选「按计划」。';
  const sum=rows.reduce((n,r,j)=>n+(v[j]?r.food.kcal*v[j]/100:0),0);
- return '已改 '+changed+' 项'+(rows.every((r,j)=>!v[j]||Number.isFinite(r.food.kcal))?' · 按实吃份量估算 '+fmt(sum,1)+' kcal':'');
+ return '已改 '+changed+' 项'+(rows.every((r,j)=>!v[j]||Number.isFinite(r.food.kcal))?' · 按实吃份量估算 '+quantity(sum,1)+' kcal':'');
 }
 // The plan and feedback tabs both edit the same day/meal. Repaint only the
 // affected widgets while typing so that decimal input keeps its caret.
@@ -4378,12 +4427,17 @@ module.exports={bind,duplicate};
 },
 "./week143.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {MEALS,MACROS,esc,fmt,today,foodSnapshot}=require('./domain.js');
 const Summary=require('./summary142.js'),Rank=require('./ranks15.js'),M=require('./micro14.js');
 const label=k=>Rank.labels[k][0];
 const unit=k=>Rank.labels[k][1];
 const shown=n=>n==null?'—':n!==0&&Math.abs(n)<.01?M.value(n):fmt(n,2);
-const quantity=(t)=>t.sum==null?(t.trace?'微量':'—'):(t.known===t.count?'':'≥')+shown(t.sum);
+function quantity(t){
+ if(t.sum==null)return t.trace?'微量':'—';
+ const v=shown(t.sum);
+ return (t.known===t.count?'':v.startsWith('<')?'已知 ':'≥')+v;
+}
 const short=d=>+d.slice(5,7)+'/'+(+d.slice(8));
 const weekday=d=>'周'+'日一二三四五六'[new Date(d+'T12:00:00Z').getUTCDay()];
 function subtotal(rows,key){
@@ -4403,9 +4457,11 @@ function recent(days,date,k){
 // The report model intentionally retains no food rows or free-form profile fields.
 function calculate(days,key='kcal',cutoff=today()){
  if(!Object.hasOwn(Rank.labels,key)||!days.length)throw Error('请选择日期和成分');
+ let caution=false;
  let scheduled=0,logged=0,pending=0,extras=0,paired=0,excluded=0,realSum=0,planSum=0;
  const items=days.map(d=>{
   const future=d.date>cutoff,plan=Summary.entries(d,false,''),real=future?[]:Summary.entries(d,true,'');
+  caution ||= Evidence.affected(plan)||Evidence.affected(real);
   const meals=MEALS.map(([k,l])=>{
    const p=plan.filter(r=>r.meal===l),a=real.filter(r=>r.meal===l);
    const state=future?(p.length?'later':'locked'):a.length?(p.length?'both':'extra'):p.length?'pending':'blank';
@@ -4427,7 +4483,7 @@ function calculate(days,key='kcal',cutoff=today()){
  const both=items.filter(v=>v.three&&v.real.complete);
  const mean=both.length?both.reduce((n,r)=>n+r.real.sum,0)/both.length:null;
  const diff=realSum-planSum;
- return {key,label:label(key),unit:unit(key),start:items[0].date,end:items.at(-1).date,items,
+ return {...(caution?{caution}:{}),key,label:label(key),unit:unit(key),start:items[0].date,end:items.at(-1).date,items,
   days:items.filter(v=>v.count).length,scheduled,logged,pending,extras,paired,excluded,
   planSum:paired?planSum:null,realSum:paired?realSum:null,diff:paired?(Math.abs(diff)<1e-8?0:diff):null,
   three:items.filter(v=>v.three).length,mean,n:both.length,hasData:!!(logged+scheduled)};
@@ -4437,6 +4493,7 @@ function pairs(r){
  if(!r.paired)return '暂无可对照的餐次';
  return r.paired+' 餐可对照 · 计划 '+shown(r.planSum)+'，实记 '+shown(r.realSum)+'，差值 '+signed(r.diff)+' '+r.unit;
 }
+const cautionLine=r=>r.caution?Evidence.caveat:null;
 function reportText(r){
  if(!r.hasData)return '';
  return ['膳谱 · 饮食周报',r.start+' 至 '+r.end,
@@ -4444,6 +4501,7 @@ function reportText(r){
   '',r.label+'（'+r.unit+'）  计划 / 实记',
   ...r.items.map(d=>short(d.date)+'   '+quantity(d.plan)+' / '+quantity(d.real)+'   '+(d.future?'未来':d.count?'已记 '+d.count+' 餐':'未记')),
   '',pairs(r),r.n?'早午晚均已记且有完整数值的 '+r.n+' 天，实记日均 '+shown(r.mean)+' '+r.unit+'（含加餐）':'',
+  cautionLine(r),
   '仅对照同日同餐且双方数值齐全的记录。',
   '≥ 为已知小计，— 表示无数值。未记录不代表没吃。'].filter(v=>v!==null).join('\n').replace(/\n{3,}/g,'\n\n');
 }
@@ -4474,7 +4532,7 @@ function content(r,icon){
  '<div class="compare143"><span>同餐计划<b>'+esc(shown(r.planSum))+'</b></span><span>同餐实记<b>'+esc(shown(r.realSum))+'</b></span><span>实记 − 计划<b>'+esc(signed(r.diff))+'</b></span></div>'+
  '<p>'+(r.paired?'已对照 '+r.paired+' 餐':'暂无可对照的餐次')+'，仅比较同日同餐且双方数值齐全的记录。'+(r.excluded?'另有 '+r.excluded+' 餐缺数值。':'')+'</p></div>'+
  '<div class="trend143">'+chart(r)+'</div>'+
- '<p class="helper143">图中包含全部已填餐次。≥ 为已知小计，— 表示无数值。未记不等于没吃。</p>'+
+ '<p class="helper143">'+(cautionLine(r)||'')+'图中包含全部已填餐次。≥ 为已知小计，— 表示无数值。未记不等于没吃。</p>'+
  (r.n?'<p class="average143">三餐均已记且数值齐全的 '+r.n+' 天，实记日均 <b>'+esc(shown(r.mean)+' '+r.unit)+'</b>，含加餐。</p>':'')+
  '<button type="button" class="go142" data-compare143>查看食物库中的'+esc(r.label)+'排名 '+icon('chevron-right')+'</button>';
 }
@@ -4504,6 +4562,7 @@ module.exports={calculate,recent,reportText,compose,content,share,short,quantity
 },
 "./poster143.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {MACROS,MEALS}=require('./domain.js');
 const S=require('./summary142.js'),W=require('./week143.js'),Rank=require('./ranks15.js');
 function dayModel(day,actual,scope,key){
@@ -4516,13 +4575,13 @@ function dayModel(day,actual,scope,key){
   return {key:k,name:Rank.labels[k][0],value:W.quantity(t),unit:t.sum==null?'':Rank.labels[k][1],
    available:t.known,all:t.count,partial:t.known<t.count};
  }).filter(v=>v.available||v.key===key||MACROS.includes(v.key));
- return {title:'营养小结',type:actual?'实记':'计划',date:day.date,meals:meals.join('、'),count:rows.length,values};
+ return {...(Evidence.affected(rows)?{caution:true}:{}),title:'营养小结',type:actual?'实记':'计划',date:day.date,meals:meals.join('、'),count:rows.length,values};
 }
 const dark='#143e33',ink='#182f29',gray='#49685e',green='#287259',gold='#d5a453',mint='#edf4ee',white='#ffffff';
 function paint(canvas,data,weekly){
  if(!data||weekly&&!data.hasData)throw Error('没有可导出的数据');
  const rows=weekly?0:data.values.length-4;
- const height=weekly?1440:948+rows*70;
+ const height=weekly?1440:948+rows*70+(data.caution?44:0);
  canvas.width=1080;canvas.height=height;
  const c=canvas.getContext('2d');if(!c)throw Error('此浏览器暂时无法生成图片');
  function rect(x,y,w,h,r,color){
@@ -4574,11 +4633,11 @@ function paint(canvas,data,weekly){
     text(W.quantity(t),788+j*210,y,32,j?dark:gray,j?650:500,'right',180);
    }
   });
-  rect(62,1092,956,135,22,mint);
+  rect(62,1092,956,r.caution?119:135,22,mint);
   text('同餐对照  ·  '+r.paired+' 餐',88,1131,30,gray);
   text(r.paired?'计划 '+W.shown(r.planSum)+'   实记 '+W.shown(r.realSum)+'   相差 '+W.signed(r.diff)+' '+r.unit:'暂无可对照的餐次',88,1182,34,dark,650,'left',890);
-  text('只对照同日同餐、两边数值齐全的记录。图中含所有已填餐次。',74,1256,26,gray);
-  text(r.n?'早午晚均已记且数值齐全的 '+r.n+' 天，日均 '+W.shown(r.mean)+' '+r.unit+'（含加餐）':'未记不代表没吃。暂无早午晚均已记且数值齐全的日期。',74,1300,28,ink,550,'left',930);
+  text('只对照同日同餐、两边数值齐全的记录。图中含所有已填餐次。',74,r.caution?1235:1256,26,gray);
+  text(r.n?'早午晚均已记且数值齐全的 '+r.n+' 天，日均 '+W.shown(r.mean)+' '+r.unit+'（含加餐）':'未记不代表没吃。暂无早午晚均已记且数值齐全的日期。',74,r.caution?1274:1300,28,ink,550,'left',930);
  }else{
   const a=data.values[0];
   text((data.type==='计划'?'计划热量':'已记热量')+'  ·  '+data.count+' 项食物',74,384,32,gray);
@@ -4595,6 +4654,7 @@ function paint(canvas,data,weekly){
   });
   text(data.type==='计划'?'按计划份量估算，不能代表实际摄入。':'只统计已记录的食物，未记录不代表没吃。',74,height-126,28,gray);
  }
+ if(data.caution)text(Evidence.caveat,74,height-(weekly?126:170),26,gray);
  text('≥ 为已知小计，微量与缺值未计入，— 表示无数值。',74,height-83,26,gray,500,'left',705);
  text('shanyangjia.top',1004,height-83,26,dark,600,'right',210);
  return canvas;
@@ -4624,6 +4684,7 @@ module.exports={picker,results};
 },
 "./summary142.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {MEALS,MACROS,foodSnapshot,esc,fmt}=require('./domain.js');
 const {foods}=require('./catalog.js');
 const Rank=require('./ranks15.js'), M=require('./micro14.js'), F=require('./followup.js');
@@ -4645,7 +4706,7 @@ function entries(day,real,scope){
 function total(rows,key){
  const parts=rows.map(r=>{
   const raw=key==='268'?require('./reliable147.js').kj(r.food):MACROS.includes(key)?r.food[key]:r.match?M.rankValue(r.match,key):null;
-  return {...r,raw,value:Number.isFinite(raw)?raw*r.amount/100:null};
+  return {...r,raw,value:Number.isFinite(raw)&&Number.isFinite(r.amount)&&r.amount>0?raw*r.amount/100:null};
  }).sort((a,b)=>(b.value??-1)-(a.value??-1));
  const numeric=parts.filter(p=>p.value!=null);
  const trace=parts.filter(p=>p.raw==='Tr').length;
@@ -4655,7 +4716,7 @@ function total(rows,key){
 const number=n=>n!==0&&Math.abs(n)<.01?M.value(n):fmt(n,2);
 function display(t){
  const u=Rank.labels[t.key][1];
- return t.sum==null?(t.trace?'微量':'—'):number(t.sum)+' '+u;
+ return t.sum==null?(t.trace?'微量':'—'):(t.known<t.count?'已知 ':'')+number(t.sum)+' '+u;
 }
 function caption(t){
  return t.known===t.count?'全部有数值':t.known+' / '+t.count+' 项有数值';
@@ -4672,6 +4733,7 @@ function summaryText(d,actual,scope,key){
   Rank.labels[t.key][0]+'  '+display(t)+(t.known===t.count?'':'（'+caption(t)+'）'));
  return ['膳谱 · 营养小结',heading(d,rows,actual,scope),...lines,
   actual?'仅含已记录的食物。':'按计划份量估算，非实际摄入。',
+  ...(Evidence.affected(rows)?[Evidence.caveat]:[]),
   '只合计有数值的部分。微量和缺值未计入，— 表示无数值。'].join('\n');
 }
 function source(p,key){
@@ -4701,9 +4763,9 @@ function contribution(t){
  const parts=t.parts.map(p=>{
   const name=esc(p.food.name),v=p.value==null?M.value(p.raw):number(p.value)+' '+u;
   const share=t.sum&&p.value!=null?Math.min(100,100*p.value/t.sum):0;
-  return '<details class="portion142"><summary><span>'+name+'<small>'+p.meal+' · '+esc(p.food.state)+' · '+fmt(p.amount,3)+' '+esc(p.food.unit)+'</small></span><b>'+esc(v)+'</b>'+
+  return '<details class="portion142"><summary><span>'+name+'<small>'+p.meal+' · '+esc(p.food.state)+' · '+fmt(p.amount,3)+' '+esc(p.food.unit)+'</small></span><b>'+esc(v)+(p.match?Evidence.qualifier(p.match,t.key):'')+'</b>'+
     (p.value==null?'':'<span class="bar142" aria-hidden="true"><i style="width:'+share+'%"></i></span>')+'</summary>'+
-    '<p>'+esc(source(p,t.key))+access(p,t.key)+(p.value==null?'':'<br>每 100 '+esc(p.food.unit)+' 含 '+esc(M.value(p.raw))+' '+u+' × '+fmt(p.amount,3)+' ÷ 100')+'</p></details>';
+    '<p>'+esc([source(p,t.key),Evidence.note(p.food)].filter(Boolean).join(' · '))+access(p,t.key)+(p.value==null?'':'<br>每 100 '+esc(p.food.unit)+' 含 '+esc(M.value(p.raw))+' '+u+' × '+fmt(p.amount,3)+' ÷ 100')+'</p></details>';
  }).join('');
  const missing=t.count-t.known-t.trace;
  return '<div class="row142 result142"><h3>'+esc(label)+' · '+(t.known<t.count?'已知小计':'合计')+'</h3><b>'+esc(display(t))+'</b></div>'+
@@ -4726,6 +4788,7 @@ function panel(d,actual,scope,key){
  const meals=MEALS.filter(([,l])=>rows.some(r=>r.meal===l)).map(([,l])=>l).join('、');
  const copy='<details class="share142"><summary>分享营养小结</summary><p>可复制文字或生成图片，不含姓名、体检数据、食物名和备注。</p><textarea id="text142" aria-label="营养小结预览" rows="7" readonly>'+esc(summaryText(d,actual,scope,key))+'</textarea><div class="btns143"><button type="button" class="secondary" id="copy142">复制小结</button><button type="button" class="primary" data-poster143="day">生成图片</button></div><small role="status" id="status142"></small><div id="posterday143" class="paperimg143" hidden></div></details>';
  return tabs+'<div class="row142 intro142"><p class="note142">'+(actual?'仅统计实记':'按计划份量估算')+' · '+meals+' · '+rows.length+' 项食物</p><button type="button" data-preview142>分享小结</button></div>'+
+ (Evidence.affected(rows)?'<p class="note142">'+esc(Evidence.caveat)+'</p>':'')+
  '<div class="cards142">'+cards+'</div>'+
  picker(key,'key142')+
  '<div aria-live="polite">'+contribution(total(rows,key))+'</div>'+
@@ -4870,7 +4933,7 @@ function lows(p,t){
  return labels.filter((label,i)=>t[keys[i]].value+1e-8<Math.max(i===1?g:0,energy*[.5,.1,.2][i]/factors[i])||energy<=0);
 }
 function warnings(p,d,t){
- if(p.care!=='general'||!(p.age>=19&&p.age<=64)||d.scope!=='full'||!t.kcal.count)return [];
+ if(p.care!=='general'||!(p.age>=19&&p.age<=64)||!require('./domain.js').completeDay(d)||!t.kcal.count)return [];
  const low=lows(p,t);
  const note=low.length?[low.join('、')+'低于本站全天配餐下限']:[];
  if(t.kcal.known===t.kcal.count&&t.kcal.value<(p.target?Math.max(1200,p.target*.75):1200))note.push('低于本站复核线（1,200 kcal 或已设目标的 75%，取较高值），请核对全天份量');
@@ -5082,7 +5145,7 @@ function sync(root,a,sex,target){
 }
 function actual(t){
  const e=t.kcal.value;
- if(!e||R.keys.some(k=>t[k].known<t[k].count))return '';
+ if(!e||t.kcal.known!==t.kcal.count||R.keys.some(k=>t[k].known<t[k].count))return '';
  return R.keys.map((k,i)=>R.labels[i]+' '+fmt(t[k].value*R.factors[i]/e*100,1)+'%').join(' · ')
 }
 module.exports={selected,choices,eligible,fromNotes,showMeats,tip,sliders,sync,refs,actual};
@@ -5090,7 +5153,8 @@ module.exports={selected,choices,eligible,fromNotes,showMeats,tip,sliders,sync,r
 },
 "./energy14.js":(module,require,exports)=>{
 'use strict';
-const {allRows,totals,fmt,esc,rmr,MEALS}=require('./domain.js');
+const {completeDay,totals,quantity,esc,rmr,MEALS}=require('./domain.js');
+const Evidence=require('./evidence24.js');
 const R=require('./rules14.js'),P=require('./panel14.js');
 const colors=['#176148','#da9437','#4874a4','#96bfa8'];
 function components(p,d,real){
@@ -5099,9 +5163,9 @@ function components(p,d,real){
  const t=totals(rows),count=MEALS.filter(([k])=>meals[k]?.length).length;
  const gross=p.tdee||null,rest=p.exam14?.bmr||rmr(p),net=p.sport14?.[d.date]??null;
  const kcal=rows.length&&t.kcal.known===t.kcal.count?t.kcal.value:null;
- const tef=kcal==null?null:Math.round(kcal*.1);
+ const tef=kcal==null?null:kcal>0&&kcal<5?kcal*.1:Math.round(kcal*.1);
  const left=gross&&rest&&tef!=null?gross-rest-tef-(net||0):null;
- const complete=real?d.scope==='full'&&MEALS.slice(0,3).every(([k])=>meals[k]?.length)&&MEALS.every(([k])=>!d.meals[k].length||meals[k]?.length)&&count>=3:d.scope==='full'&&MEALS.slice(0,3).every(([k])=>meals[k]?.length);
+ const complete=completeDay(d,real);
  const parts=left==null||left<0||!complete?[]:[
   [p.exam14?.bmr?'报告 BMR':'静息 RMR',rest],['食物热效应 TEF',tef],
   ...(net==null?[]:[['运动 EAT',net]]),[net==null?'活动及未分项':'日常活动等余量',left]];
@@ -5114,20 +5178,21 @@ function chart(parts,number,unit,suffix){
   const start=offset;offset+=n*100/sum;
   return colors[i]+' '+start+'% '+offset+'%';
  });
- return '<div class="piebox14"><div aria-hidden="true" class="pie14" style="background:'+(sum?'conic-gradient('+series.join(',')+')':'#e8efeb')+'"><span><b>'+fmt(number)+'</b><small>'+unit+'</small></span></div><div class="key14">'+(sum?valid.map(([l,n],i)=>'<div><i style="background:'+colors[i]+'"></i>'+l+'<b>'+fmt(n,1)+'</b><small>'+fmt(n/sum*100,1)+'%</small></div>').join(''):'<p>数据不足，暂不拆分</p>')+'<small>'+suffix+'</small></div></div>';
+ return '<div class="piebox14"><div aria-hidden="true" class="pie14" style="background:'+(sum?'conic-gradient('+series.join(',')+')':'#e8efeb')+'"><span><b>'+esc(quantity(number))+'</b><small>'+unit+'</small></span></div><div class="key14">'+(sum?valid.map(([l,n],i)=>'<div><i style="background:'+colors[i]+'"></i>'+l+'<b>'+esc(quantity(n,1))+'</b><small>'+esc(quantity(n/sum*100,1))+'%</small></div>').join(''):'<p>数据不足，暂不拆分</p>')+'<small>'+suffix+'</small></div></div>';
 }
-const show=n=>Number.isFinite(n)?fmt(n,1)+' kcal':'—';
+const show=n=>Number.isFinite(n)?esc(quantity(n,1))+' kcal':'—';
 function detail(p,d,real){
  const c=components(p,d,real),{t,gross,net,kcal,tef,left,rest,complete,parts}=c;
  const delta=gross&&kcal!=null&&complete?kcal-gross:null;
- const mp=kcal==null||R.keys.some(k=>t[k].known<t[k].count)?[]:R.keys.map((k,i)=>[R.labels[i]+' '+fmt(t[k].value,1)+' g',t[k].value*R.factors[i]]);
+ const mp=kcal==null||R.keys.some(k=>t[k].known<t[k].count)?[]:R.keys.map((k,i)=>[R.labels[i]+' '+esc(quantity(t[k].value,1))+' g',t[k].value*R.factors[i]]);
  const note=!gross?'需在「我的」填写全天消耗或通过定制估算。':!rest?'缺少静息估算参数或报告基础代谢。':!complete?'仅展示已有餐次。补全全天计划或记录后再拆分消耗。':tef==null?'缺少部分能量数据。':left<0?'分项超过全天消耗，请检查净运动值、静息与全天消耗口径。':'';
  const demo=!!p.demo&&!gross&&!rest&&!real&&net==null;
  const warn=!real?R.warnings(p,d,t).join('，'):'';
  return '<div class="metrics14">'+[['全天消耗 TDEE',show(gross)],[real?'已记摄入':'计划摄入',show(kcal)],['摄入 − 消耗',delta==null?'—':(delta>0?'+':'')+show(delta)]].map(([label,v])=>'<div><small>'+label+'</small><b>'+v+'</b></div>').join('')+'</div>'+
  '<div class="duo14"><section class="paper"><h2>摄入构成 <small>· '+c.count+' 餐</small></h2>'+chart(mp,kcal,'kcal', '按三大营养素折算热量的合计画图。中心为食物表总热量，两者可能因纤维和取整不同。')+
- (p.target?'<p>每日目标 '+show(p.target)+'　'+(kcal!=null?fmt(kcal/p.target*100,1)+'%':'')+'</p>':'')+
+ (p.target?'<p>每日目标 '+show(p.target)+'　'+(complete&&kcal!=null?esc(quantity(kcal/p.target*100,1))+'%':'三餐和热量齐全后显示占比')+'</p>':'')+
  (p.mix14?'<p>配餐目标　'+p.mix14.join(' / ')+'%（碳水 / 蛋白质 / 脂肪）</p>':'')+
+ (Evidence.affected(c.rows)?'<p class="helper">'+esc(Evidence.caveat)+'</p>':'')+
  (warn?'<p class="warn14">'+warn+'。请在餐单中核对。</p>':'')+
  MEALS.map(([k,l])=>{const rows=(real?d.journal:d.meals)?.[k]||[],m=totals(rows).kcal;return '<div class="splitline">'+l+'<b>'+(!rows.length?'未记录':m.known===m.count?show(m.value):'数据不全')+'</b></div>'}).join('')+P.refs('amdr','dri')+'</section>'+
  '<section class="paper"><h2>消耗构成 <small>· '+(demo?'示例演示':'估算')+'</small></h2>'+
@@ -5169,6 +5234,7 @@ for(const [code,row] of Object.entries(supp.iodine)){
 for(const [code,[page,biotin,choline]] of Object.entries(supp.vitamin)){
  const id='cn6'+code;data[id]={...data[id],biotin,...(choline==null?{}:{421:choline})};
 }
+const {qualifier}=require('./evidence24.js');
 const {fmt,esc}=require('./domain.js');
 const all=Object.assign({},...Object.values(sections)),lead=['401','303','304','301','306','307','309','317','291','255','320','328','418'];
 const get=(f,k)=>String(k)==='268'?kj(f):data[f.id]?.[k],value=(n,factor=1)=>Number.isFinite(n)?(n*factor>0&&n*factor<.0001?'<0.0001':fmt(n*factor,4)):n==='Tr'?'微量':'—';
@@ -5185,7 +5251,7 @@ function rank(rows,key,asc=false){
 function badge(f,key){
  if(!key||!labels[key])return '';
  const [l,u]=labels[key];
- return '<em class="badge14">'+esc(l)+' <strong>'+value(rankValue(f,key))+' '+u+'</strong></em>';
+ return '<em class="badge14">'+esc(l)+' <strong>'+value(rankValue(f,key))+' '+u+qualifier(f,key)+'</strong></em>';
 }
 function supplementSource(f){
  if(!f.chinaReference)return '';
@@ -5200,7 +5266,7 @@ function micro(f,v,sort){
  const choice=Object.hasOwn(all,sort)?[sort,...lead.filter(k=>k!==sort)].slice(0,6):lead.slice(0,6);
  const scale=v/100;
  function table(keys){
-  return '<table class="compare microtable14"><thead><tr><th>成分</th><th>100 g</th><th>本份</th></tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(all[k][0])+' <small>'+esc(all[k][1])+'</small></th><td>'+value(d[k])+'</td><td><b>'+(v?value(d[k],scale):'—')+'</b></td></tr>').join('')+'</tbody></table>'
+  return '<table class="compare microtable14"><thead><tr><th>成分</th><th>100 g</th><th>本份</th></tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(all[k][0])+' <small>'+esc(all[k][1])+qualifier(f,k)+'</small></th><td>'+value(d[k])+'</td><td><b>'+(v?value(d[k],scale):'—')+'</b></td></tr>').join('')+'</tbody></table>'
  }
  const mismatch=sr&&[f.kcal,f.protein,f.carbs,f.fat].some((v,i)=>v!==d[[208,203,205,204][i]]);
  const src=sr?'<p>扩展数据来自 USDA SR28 · NDB '+sr+'。按相近品种、处理方式匹配，可能与原条目存在差异。</p><small>'+esc(d.raw)+'</small>'+
@@ -5246,9 +5312,25 @@ const today=()=>dateClock.format(new Date());
 const blankDay=(date=today())=>({id:id(),date,label:'',scope:'partial',meals:Object.fromEntries(MEALS.map(([k])=>[k,[]])),notes:''});
 function blankPerson(){return {id:id(),name:'',goal:'',age:null,sex:'',height:null,weight:null,care:'unknown',allergy:'unknown',restrictions:'',preferences:'',setting:'',budget:'',activity:'',target:null,targetBasis:'',tdee:null,tdeeBasis:'',instructions:'',privateNotes:'',author:'',reviewed:false,days:[blankDay()],deliveries:[],updatedAt:null};}
 function rmr(p){if(p.care!=='general'||!['male','female'].includes(p.sex)||!(p.age>=19&&p.age<=78&&p.height>=120&&p.height<=230&&p.weight>=30&&p.weight<=250))return null;return 10*p.weight+6.25*p.height-5*p.age+(p.sex==='male'?5:-161);}
-function totals(rows){const result={};for(const k of MACROS){const known=rows.filter(r=>Number.isFinite(r.food[k]));result[k]={value:known.length?known.reduce((s,r)=>s+r.food[k]*r.amount/100,0):null,known:known.length,count:rows.length};}return result;}
+function totals(rows){const result={};for(const k of MACROS){const known=rows.filter(r=>Number.isFinite(r.food[k])&&Number.isFinite(r.amount)&&r.amount>0);result[k]={value:known.length?known.reduce((s,r)=>s+r.food[k]*r.amount/100,0):null,known:known.length,count:rows.length};}return result;}
 const allRows=d=>MEALS.flatMap(([k])=>d.meals[k]);
-const totalText=(t,k,d=0)=>(t[k].known<t[k].count?'已知部分 ':'')+quantity(t[k].value,d);
+// A day marked full can still be under construction. Never infer a missing meal.
+function completeDay(d,real=false){
+ const meals=real?d.journal:d.meals;
+ return d.scope==='full'&&MEALS.slice(0,3).every(([k])=>meals?.[k]?.length>0)&&
+  (!real||MEALS.every(([k])=>!d.meals[k].length||meals?.[k]?.length>0));
+}
+function planGap(d,t,target){
+ const x=t.kcal;
+ return Number.isFinite(target)&&completeDay(d)&&x.count>0&&x.known===x.count?x.value-target:null;
+}
+function subtotalText(x,d=0,explicit=false){
+ if(!x.known)return '—';
+ const v=quantity(x.value,d);
+ if(x.known===x.count)return v;
+ return (explicit?'已知部分 ':v.startsWith('<')?'已知 ':'≥ ')+v;
+}
+const totalText=(t,k,d=0)=>subtotalText(t[k],d,true);
 function quantity(n,d=0){return n>0&&n<.5*10**(-d)?'<'+String(10**(-d)):fmt(n,d)}
 function review(p,days=p.days){const issues=[];
  if(!p.name.trim())issues.push('填写接收人的称呼或代号');
@@ -5272,7 +5354,7 @@ const personKeys=['name','goal','age','sex','height','weight','care','allergy','
 function recipientData(p,{dayIds=p.days.map(d=>d.id),includeBody=false}={}){const days=p.days.filter(d=>dayIds.includes(d.id));const out=Object.fromEntries(personKeys.map(k=>[k,p[k]]));if(!includeBody)for(const k of ['age','sex','height','weight'])delete out[k];return {...out,days:days.map(d=>({date:d.date,label:d.label,scope:d.scope,notes:d.notes,meals:Object.fromEntries(MEALS.map(([k])=>[k,d.meals[k].map(r=>({amount:r.amount,food:foodSnapshot(r.food)}))]))}))};}
 function makeDelivery(p,options={}){const days=p.days.filter(d=>(options.dayIds||p.days.map(d=>d.id)).includes(d.id));const issues=review(p,days);return require('./reliable147.js').outgoing({format:'shidu-recipient-report-v1',version:p.deliveries.length+1,createdAt:new Date().toISOString(),draft:issues.length>0,issues,person:recipientData(p,options)},options);}
 
-module.exports = {MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,quantity,id,today,blankDay,blankPerson,rmr,totals,allRows,totalText,review,shopping,foodSnapshot,personKeys,recipientData,makeDelivery};
+module.exports = {completeDay,planGap,subtotalText,MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,quantity,id,today,blankDay,blankPerson,rmr,totals,allRows,totalText,review,shopping,foodSnapshot,personKeys,recipientData,makeDelivery};
 
 },
 "./followup.js":(module,require,exports)=>{
@@ -5542,6 +5624,7 @@ body .provenance li .ref13>summary{font-size:13px}
 },
 "./references.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {esc,fmt,MACROS}=require('./domain.js');
 const {foods}=require('./catalog.js');
 const urls=[
@@ -5614,8 +5697,9 @@ function sourceCard(f,caption=''){
  const sample=([['能量','kcal','kcal'],['蛋白质','protein','g'],['碳水','carbs','g'],['脂肪','fat','g']]).map(([label,k,u])=>'<span>'+label+'<strong>'+(Number.isFinite(f[k])?fmt(f[k],3)+' '+u:'未列')+'</strong></span>').join('');
  const detail=china?'杨月欣主编，北京大学医学出版社，'+(ref.volume===2?'2019。ISBN 9787565919787':'2018。ISBN 9787565916991')+'。页码按收录时的 PDF 计，外部书目可核对版本，不含全书。':
   line?'以上四项已与原表 nutrients.csv 第 '+line+' 行核对（含表头）。原文件在 GitHub，本轮文件标识 d4d2c0b。':previous?'此条保留 14.7 或更早版本的旧值。新版已更正，请在食物库核对后自行替换。':'此条保留录入时的数值，请与食品包装或提供者核对。';
+ const note=Evidence.note(f);
  const access=china?actions(ref.volume===2?20:14,'核对图书版本'):line?actions(17,'查看原表文件'):'';
- return '<details class="ref13 record13" data-kind="'+(china?'cn':line?'csv':'manual')+'"><summary>'+esc(caption||desc)+'</summary><div class="readout13"><strong>'+esc(f.name)+' · '+esc(f.state)+' · 每 100 '+esc(f.unit)+'</strong><div class="facts13">'+sample+'</div><p>'+esc(ref?.source||f.source||'来源未填写')+'</p><p>'+esc(ref?.sourceNote||f.sourceNote||'')+'</p><p>'+esc(detail)+'</p>'+access+'</div></details>';
+ return '<details class="ref13 record13" data-kind="'+(china?'cn':line?'csv':'manual')+'"><summary>'+esc(caption||desc)+'</summary><div class="readout13"><strong>'+esc(f.name)+' · '+esc(f.state)+' · 每 100 '+esc(f.unit)+'</strong><div class="facts13">'+sample+'</div><p>'+esc(ref?.source||f.source||'来源未填写')+'</p><p>'+esc(ref?.sourceNote||f.sourceNote||'')+'</p><p>'+esc(detail)+'</p>'+(note?'<p class="helper">'+esc(note)+'</p>':'')+access+'</div></details>';
 }
 function mealSources(rows,label){
  const map=new Map(rows.map(r=>[stamp(r.food),r.food]));
@@ -6354,7 +6438,7 @@ function breakdown(d){
  const complete=k=>t[k].known===t[k].count;
  const grams=nutrients.map(([k,,factor])=>complete(k)?t[k].value*factor:null);
  const meals=MEALS.map(([key])=>totals(d.meals[key]).kcal.value??0);
- return {t,macros:percentages(grams),meals:complete('kcal')?percentages(meals):null,count:rows.length,
+ return {t,macros:complete('kcal')?percentages(grams):null,meals:complete('kcal')?percentages(meals):null,count:rows.length,
   incomplete:rows.length>0&&!Object.keys(t).every(complete)};
 }
 function compactName(name){return name;}
@@ -6603,7 +6687,8 @@ module.exports = {shareURL,readShare};
 },
 "./report.js":(module,require,exports)=>{
 'use strict';
-const {GOALS,MEALS,MACROS,esc,fmt,quantity,allRows,totalText,totals,shopping}=require('./domain.js');
+const Evidence=require('./evidence24.js');
+const {planGap,subtotalText,GOALS,MEALS,MACROS,esc,fmt,quantity,allRows,totalText,totals,shopping}=require('./domain.js');
 const {foot}=require('./insights.js');
 const {dish}=require('./dish.js');
 const {guides,sourceCard,mealSources}=require('./references.js');
@@ -6622,7 +6707,7 @@ function tableOverview(days,active=''){
   const texts=displayMetrics.map(([k])=>{
    const x=t[k];
    if(!x.known)return '—';
-   return (x.known<x.count?'≥ ':'')+quantity(x.value,k==='kcal'?0:1);
+   return esc(subtotalText(x,k==='kcal'?0:1));
   });
   const label=date?esc(dateStamp(date))+(partial&&rows.length?' *':''):'合计';
   const cls=!date?'sum':date===active?'current':!rows.length?'unfilled':'';
@@ -6817,8 +6902,8 @@ footer{padding:14px 5px;color:#5e718a;font-size:.8rem}
 
 `+require('./common-style.js');
 function metricCards(rows){
- const t=totals(rows);
- return '<div class="stats">'+displayMetrics.map(([k,l,u])=>'<div><span>'+l+'</span><b>'+totalText(t,k,k==='kcal'?0:1)+'</b><span>'+u+'</span></div>').join('')+'</div>';
+ const t=totals(rows),hint=Evidence.affected(rows)?'<p class="sub">'+esc(Evidence.caveat)+'</p>':'';
+ return '<div class="stats">'+displayMetrics.map(([k,l,u])=>'<div><span>'+l+'</span><b>'+totalText(t,k,k==='kcal'?0:1)+'</b><span>'+u+'</span></div>').join('')+'</div>'+hint;
 }
 function selectedOverview(days){
  if(days.length<2)return '';
@@ -6833,10 +6918,10 @@ function bodyLine(p){
 function reportBody(report,picture=()=>''){const p=report.person,sourceMap=new Map();for(const d of p.days)for(const r of allRows(d)){const f=r.food;sourceMap.set(JSON.stringify(f),f);}const sources=[...sourceMap.values()];
  const allergy={none:'自述无已知食物过敏、饮食禁忌或相关医嘱',unknown:'尚未确认',present:p.restrictions};
  const single=p.days.length===1;
- return `<main><header class="receipt-header"><h1>${esc(p.name||'未命名对象')}的饮食方案<span class="badge">${report.draft?'待核对草稿':'已核对'}</span></h1><p class="sub">${esc(p.days[0]?.date||'未选日期')}${p.days.length>1?' 至 '+esc(p.days.at(-1).date):''} · ${p.days.length}个计划日 · 版本 ${report.version} · 生成于 ${esc(new Date(report.createdAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}))}（北京时间）</p>${single?metricCards(allRows(p.days[0])):''}${single&&p.days[0].scope!=='full'?'<p class="sub">部分餐单 · 只汇总所列食物</p>':''}</header>${report.draft?'<div class="draft"><b>本稿尚未完成核对，请勿直接作为执行方案。</b><ul>'+report.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':''}<div class="receipt-info"><h2>基本信息</h2><p>目标：${esc(GOALS[p.goal]||'待明确')}${p.setting?' · 用餐条件：'+esc(p.setting):''}${p.budget?' · 预算：'+esc(p.budget):''}</p>${bodyLine(p)?'<p>身体资料　'+esc(bodyLine(p))+'</p>':''}<p>过敏 / 忌口 / 医嘱：${esc(allergy[p.allergy])}</p>${p.preferences?'<p>口味及偏好：'+esc(p.preferences)+'</p>':''}${p.activity?'<p>日常活动：'+esc(p.activity)+'</p>':''}${p.target!=null?`<p>摄入参考目标：<b>${fmt(p.target)} kcal/天</b>。依据：${esc(p.targetBasis||'未附')}。目标由方案制定者提供。</p>`:''}${p.tdee!=null?`<p>全天消耗参考：${fmt(p.tdee)} kcal/天。依据：${esc(p.tdeeBasis||'未附')}。此数值为参考，不是测量保证。</p>`:''}${p.instructions?'<h2>执行说明</h2><div class="note">'+esc(p.instructions)+'</div>':''}</div>${selectedOverview(p.days)}${p.days.map(d=>`<section class="day d${new Date(d.date+'T12:00:00Z').getUTCDay()}"><h2>${esc(d.date)} · ${esc(dateStamp(d.date).slice(0,2))}${d.label?' · '+esc(d.label):''}</h2><p class="sub">${d.scope==='full'?'全天餐单 · 下列合计为所列食材的计划摄入':'部分餐单 · 下列合计不能代表全天摄入，也不用于判断热量缺口'}</p>${single?'':metricCards(allRows(d))}${p.target!=null&&d.scope==='full'&&allRows(d).length>0&&totals(allRows(d)).kcal.known===totals(allRows(d)).kcal.count?`<p class="sub">与摄入参考目标相差 ${fmt(totals(allRows(d)).kcal.value-p.target)} kcal，不代表实际减重结果。</p>`:''}${MEALS.filter(([k])=>d.meals[k].length).map(([k,label])=>`<h3 class="${k}">${dish(d.meals[k],k,label,true)}${label} <small>约 ${totalText(totals(d.meals[k]),'kcal')} kcal</small></h3><div class="table-wrap"><table><thead><tr><th>食物 / 称重口径</th><th class="num">份量</th><th class="num">能量 kcal</th><th class="num">蛋白 g</th><th class="num">碳水 g</th><th class="num">脂肪 g</th></tr></thead><tbody>${d.meals[k].map(r=>`<tr><td><div class="food-caption">${picture(r.food)}<div>${esc(r.food.name)}<small>${esc(r.food.state)}</small></div></div></td><td class="num">${fmt(r.amount,3)} ${r.food.unit}</td>${MACROS.map(n=>`<td class="num">${quantity(r.food[n]==null?null:r.food[n]*r.amount/100,n==='kcal'?0:1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${mealSources(d.meals[k],label)}`).join('')}${d.notes?'<div class="note">'+esc(d.notes)+'</div>':''}${foot('weigh')}</section>`).join('')}<div class="shopping-report"><h2 id="ingredients">备料清单</h2><p class="sub">仅汇总所列计划日。按可食部和原称重状态相加，未计入去皮、去骨或烹调损耗。相同食物不同状态分别列示。</p><div class="table-wrap"><table><thead><tr><th>食物</th><th>状态</th><th class="num">总量</th></tr></thead><tbody>${shopping(p.days).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.state)}</td><td class="num">${fmt(r.amount,3)} ${r.unit}</td></tr>`).join('')}</tbody></table></div></div><div class="provenance"><h2>数据来源与核算口径</h2><p class="sub">食物营养按每100 g或100 mL数据乘份量核算，生重、熟重及体积不能互换。数值为估算，未知值不记作0，独立取整可能产生少量合计差。包装配方、食堂用油和实际剩余量会影响结果。此文件是生成时的固定版本，后续修改需重新导出。</p><details class="report-guide13"><summary>查阅膳食指南与计算方法</summary>${guides()}</details><ul class="source">${sources.map(f=>`<li>${sourceCard(f,f.name+' · '+f.state+' ｜ '+(f.source||'自填记录'))}</li>`).join('')}</ul></div><footer>${p.author?'方案整理：'+esc(p.author)+' · ':''}版本 ${report.version}<br>供饮食安排与沟通参考，不替代疾病诊疗或治疗饮食处方。若实际食材、过敏情况或身体状态变化，请联系方案制定者重新核对。</footer></main>`;
+ return `<main><header class="receipt-header"><h1>${esc(p.name||'未命名对象')}的饮食方案<span class="badge">${report.draft?'待核对草稿':'已核对'}</span></h1><p class="sub">${esc(p.days[0]?.date||'未选日期')}${p.days.length>1?' 至 '+esc(p.days.at(-1).date):''} · ${p.days.length}个计划日 · 版本 ${report.version} · 生成于 ${esc(new Date(report.createdAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}))}（北京时间）</p>${single?metricCards(allRows(p.days[0])):''}${single&&p.days[0].scope!=='full'?'<p class="sub">部分餐单 · 只汇总所列食物</p>':''}</header>${report.draft?'<div class="draft"><b>本稿尚未完成核对，请勿直接作为执行方案。</b><ul>'+report.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':''}<div class="receipt-info"><h2>基本信息</h2><p>目标：${esc(GOALS[p.goal]||'待明确')}${p.setting?' · 用餐条件：'+esc(p.setting):''}${p.budget?' · 预算：'+esc(p.budget):''}</p>${bodyLine(p)?'<p>身体资料　'+esc(bodyLine(p))+'</p>':''}<p>过敏 / 忌口 / 医嘱：${esc(allergy[p.allergy])}</p>${p.preferences?'<p>口味及偏好：'+esc(p.preferences)+'</p>':''}${p.activity?'<p>日常活动：'+esc(p.activity)+'</p>':''}${p.target!=null?`<p>摄入参考目标：<b>${fmt(p.target)} kcal/天</b>。依据：${esc(p.targetBasis||'未附')}。目标由方案制定者提供。</p>`:''}${p.tdee!=null?`<p>全天消耗参考：${fmt(p.tdee)} kcal/天。依据：${esc(p.tdeeBasis||'未附')}。此数值为参考，不是测量保证。</p>`:''}${p.instructions?'<h2>执行说明</h2><div class="note">'+esc(p.instructions)+'</div>':''}</div>${selectedOverview(p.days)}${p.days.map(d=>`<section class="day d${new Date(d.date+'T12:00:00Z').getUTCDay()}"><h2>${esc(d.date)} · ${esc(dateStamp(d.date).slice(0,2))}${d.label?' · '+esc(d.label):''}</h2><p class="sub">${d.scope==='full'?'全天餐单 · 下列合计为所列食材的计划摄入':'部分餐单 · 下列合计不能代表全天摄入，也不用于判断热量缺口'}</p>${single?'':metricCards(allRows(d))}${planGap(d,totals(allRows(d)),p.target)!=null?`<p class="sub">与摄入参考目标相差 ${fmt(totals(allRows(d)).kcal.value-p.target)} kcal，不代表实际减重结果。</p>`:''}${MEALS.filter(([k])=>d.meals[k].length).map(([k,label])=>`<h3 class="${k}">${dish(d.meals[k],k,label,true)}${label} <small>约 ${totalText(totals(d.meals[k]),'kcal')} kcal</small></h3><div class="table-wrap"><table><thead><tr><th>食物 / 称重口径</th><th class="num">份量</th><th class="num">能量 kcal</th><th class="num">蛋白 g</th><th class="num">碳水 g</th><th class="num">脂肪 g</th></tr></thead><tbody>${d.meals[k].map(r=>`<tr><td><div class="food-caption">${picture(r.food)}<div>${esc(r.food.name)}<small>${esc(r.food.state)}</small></div></div></td><td class="num">${fmt(r.amount,3)} ${r.food.unit}</td>${MACROS.map(n=>`<td class="num">${quantity(r.food[n]==null?null:r.food[n]*r.amount/100,n==='kcal'?0:1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${mealSources(d.meals[k],label)}`).join('')}${d.notes?'<div class="note">'+esc(d.notes)+'</div>':''}${foot('weigh')}</section>`).join('')}<div class="shopping-report"><h2 id="ingredients">备料清单</h2><p class="sub">仅汇总所列计划日。按可食部和原称重状态相加，未计入去皮、去骨或烹调损耗。相同食物不同状态分别列示。</p><div class="table-wrap"><table><thead><tr><th>食物</th><th>状态</th><th class="num">总量</th></tr></thead><tbody>${shopping(p.days).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.state)}</td><td class="num">${fmt(r.amount,3)} ${r.unit}</td></tr>`).join('')}</tbody></table></div></div><div class="provenance"><h2>数据来源与核算口径</h2><p class="sub">食物营养按每100 g或100 mL数据乘份量核算，生重、熟重及体积不能互换。数值为估算，未知值不记作0，独立取整可能产生少量合计差。包装配方、食堂用油和实际剩余量会影响结果。此文件是生成时的固定版本，后续修改需重新导出。</p><details class="report-guide13"><summary>查阅膳食指南与计算方法</summary>${guides()}</details><ul class="source">${sources.map(f=>`<li>${sourceCard(f,f.name+' · '+f.state+' ｜ '+(f.source||'自填记录'))}</li>`).join('')}</ul></div><footer>${p.author?'方案整理：'+esc(p.author)+' · ':''}版本 ${report.version}<br>供饮食安排与沟通参考，不替代疾病诊疗或治疗饮食处方。若实际食材、过敏情况或身体状态变化，请联系方案制定者重新核对。</footer></main>`;
 }
 function reportHTML(r,picture){return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>'+esc(r.person.name||'个人')+'的饮食方案</title><style>'+REPORT_CSS+'</style></head><body>'+reportBody(r,picture)+'</body></html>';}
-function reportText(r){const p=r.person;return `${p.name||'未命名对象'}的饮食方案｜版本${r.version}\n${r.draft?'【待核对草稿，不直接执行】\n'+r.issues.join('，'):'【已核对】'}\n目标：${GOALS[p.goal]||'待明确'}\n${p.target!=null?'摄入参考目标：'+fmt(p.target)+' kcal/天，依据：'+p.targetBasis+'\n':''}${bodyLine(p)?'身体资料　'+bodyLine(p)+'\n':''}过敏/忌口：${p.allergy==='none'?'自述无已知':p.allergy==='present'?p.restrictions:'尚未确认'}\n${p.instructions}\n\n`+p.days.map(d=>`${d.date} ${d.label}（${d.scope==='full'?'全天餐单':'部分餐单，非全天摄入'}）\n`+MEALS.filter(([k])=>d.meals[k].length).map(([k,l])=>l+'：'+d.meals[k].map(x=>`${x.food.name} ${fmt(x.amount,3)}${x.food.unit}（${x.food.state}）`).join('，')).join('\n')+`\n所列合计：${totalText(totals(allRows(d)),'kcal')} kcal，蛋白 ${totalText(totals(allRows(d)),'protein',1)}g，碳水 ${totalText(totals(allRows(d)),'carbs',1)}g，脂肪 ${totalText(totals(allRows(d)),'fat',1)}g\n${d.notes}`).join('\n\n')+'\n\n称重状态不可互换，以上为计划估算。完整数据来源与备料汇总见同版本HTML/PDF方案。';}
+function reportText(r){const p=r.person;return `${p.name||'未命名对象'}的饮食方案｜版本${r.version}\n${r.draft?'【待核对草稿，不直接执行】\n'+r.issues.join('，'):'【已核对】'}\n目标：${GOALS[p.goal]||'待明确'}\n${p.target!=null?'摄入参考目标：'+fmt(p.target)+' kcal/天，依据：'+p.targetBasis+'\n':''}${bodyLine(p)?'身体资料　'+bodyLine(p)+'\n':''}过敏/忌口：${p.allergy==='none'?'自述无已知':p.allergy==='present'?p.restrictions:'尚未确认'}\n${p.instructions}\n\n`+p.days.map(d=>`${d.date} ${d.label}（${d.scope==='full'?'全天餐单':'部分餐单，非全天摄入'}）\n`+MEALS.filter(([k])=>d.meals[k].length).map(([k,l])=>l+'：'+d.meals[k].map(x=>`${x.food.name} ${fmt(x.amount,3)}${x.food.unit}（${x.food.state}）`).join('，')).join('\n')+`\n所列合计：${totalText(totals(allRows(d)),'kcal')} kcal，蛋白 ${totalText(totals(allRows(d)),'protein',1)}g，碳水 ${totalText(totals(allRows(d)),'carbs',1)}g，脂肪 ${totalText(totals(allRows(d)),'fat',1)}g\n${Evidence.affected(allRows(d))?Evidence.caveat+'\n':''}${d.notes}`).join('\n\n')+'\n\n称重状态不可互换，以上为计划估算。完整数据来源与备料汇总见同版本HTML/PDF方案。';}
 
 
 module.exports = {displayMetrics,dateStamp,tableOverview,overviewCSS,REPORT_CSS,bodyLine,reportBody,reportHTML,reportText};
@@ -6844,6 +6929,7 @@ module.exports = {displayMetrics,dateStamp,tableOverview,overviewCSS,REPORT_CSS,
 },
 "./report-image.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {GOALS,MEALS,fmt,totals,allRows,totalText}=require('./domain.js');
 
 const {foodImage}=require('./planner.js');
@@ -6946,10 +7032,11 @@ function imagePages(report,art=new Map()){
     c.round(x+10,y+28,7,7,2,['#f2ce90','#a8d6bf','#b9d7dc','#f2c9c6'][i]);
     c.text(label,x+23,y+38,15,'#e4efe9',500);
     const s=sum[k];
-    const n=s.known?((s.known<s.count?'≥ ':'')+require('./domain.js').quantity(s.value,k==='kcal'?0:1)):'—';
+    const n=require('./domain.js').subtotalText(s,k==='kcal'?0:1);
     c.text(n,x+10,y+71,n.length>7?16:23,'white',650,'left',104);
    });
   });
+  if(Evidence.affected(allRows(day)))paragraph(Evidence.caveat,16,gray);
   if(specs.some(([k])=>sum[k].known<sum[k].count))paragraph('部分数据缺失，仅汇总已知值。',16,gold);
   if(Object.hasOwn(p,'age'))paragraph('身体资料　'+[p.age==null?'':p.age+' 岁',p.height==null?'':p.height+' cm',p.weight==null?'':p.weight+' kg',p.sex==='male'?'男性参数':p.sex==='female'?'女性参数':''].filter(Boolean).join(' · '),16);
   if(p.target!=null)paragraph('摄入目标　'+fmt(p.target)+' kcal / 天　'+p.targetBasis,16);
@@ -7127,8 +7214,9 @@ module.exports = {weekOf,weekEntries,mealBreakdown,moveRow,editTrail,groups,filt
 },
 "./editor.js":(module,require,exports)=>{
 'use strict';
+const Evidence=require('./evidence24.js');
 const {foot,context,variety,divide,weekData,splitBasket,ready}=require('./insights.js');
-const {MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,id,today,rmr,totals,allRows,totalText,review,foodSnapshot,makeDelivery,shopping,blankDay}=require('./domain.js');
+const {MAX_DAYS,MAX_EXPORT,MEALS,MACROS,GOALS,esc,fmt,quantity,planGap,subtotalText,id,today,rmr,totals,allRows,totalText,review,foodSnapshot,makeDelivery,shopping,blankDay}=require('./domain.js');
 const {displayMetrics,tableOverview,overviewCSS,reportHTML,reportText}=require('./report.js');
 const {makeBackup,parseBackup,counts,MAX_BACKUP_BYTES,LEGACY_SCHEMA,batchFormat,unpack}=require('./backup.js');
 const embeddedFoodTable=require('./catalog.js');
@@ -7171,7 +7259,7 @@ let picked12='',note12='',chartMetric12='kcal',real12=false;
 const act12=(row,msg='')=>{picked12=row?.id||'';note12=msg};
 function source12(d,k){
  const rows=d.meals[k],label=picked11(k),log=d.journal?.[k],r=rows.find(x=>x.id===picked12);
- const expanded=`<details class="explain12"><summary>逐项核算 · ${rows.length} 项</summary>${rows.map(({food:f,amount})=>`<div><b>${esc(f.name)} <small>${esc(f.state)}</small></b><span>${fmt(amount,3)} ${esc(f.unit)} × ${fmt(f.kcal,3)} ÷ 100 ≈ ${Number.isFinite(f.kcal)?fmt(f.kcal*amount/100,1):'—'} kcal</span>${sourceCard(f)}</div>`).join('')}<p>按每 100 克或每 100 毫升的数值折算，合计后取整。生熟重分开，缺值只计已知部分。</p></details>`;
+ const expanded=`<details class="explain12"><summary>逐项核算 · ${rows.length} 项</summary>${rows.map(({food:f,amount})=>`<div><b>${esc(f.name)} <small>${esc(f.state)}</small></b><span>${fmt(amount,3)} ${esc(f.unit)} × ${fmt(f.kcal,3)} ÷ 100 ≈ ${Number.isFinite(f.kcal)?esc(quantity(f.kcal*amount/100,1)):'—'} kcal</span>${sourceCard(f)}</div>`).join('')}<p>按每 100 克或每 100 毫升的数值折算，合计后取整。生熟重分开，缺值只计已知部分。</p></details>`;
  if(r)return context(rows,label,picked12,note12)+expanded;
  if(!r&&log?.length&&rows.length===0)return foot('diary','已记录 '+energyOf(log)+' kcal。此餐没有计划，实吃记录保留。',label+'实记',true);
  if(log?.length)return foot('diary',`实吃 ${energyOf(log)} kcal，计划 ${energyOf(rows)} kcal。两份记录独立保存，改计划不会改实吃。`,label+'实记',true)+(rows.length?expanded:'');
@@ -7196,7 +7284,7 @@ function groupPanel12(){
  <div class="kinds12">${Object.entries(v.groups).map(([name,n],i)=>`<button data-kind12="${name}" title="查看食物库中的${name}">${visual11(images[i])}<span>${name}</span><b>${n}</b></button>`).join('')}</div>
  <details><summary>查看计数明细 · ${w.unknown} 项未匹配</summary><p>当天　${esc(v.names.join('、')||'暂无可计数食物')}</p><p>本周　${esc(w.names.join('、')||'暂无可计数食物')}</p><p>按主要原料粗计，同源食品尽量合并。油脂、调味、饮品等共 ${w.out} 项未计。份量过少、复合食物和漏记会影响结果，不据此判定达标。</p></details></div>
  <div class="weekly12"><div class="top12"><span>${real12?'实记日均':'计划日均'} <b>${daily.n?Week.shown(daily.mean):'—'}</b> ${unit}</span><select aria-label="选择本周指标" id="metric12">${Object.entries(options).map(([k,l])=>`<option value="${k}" ${k===chartMetric12?'selected':''}>${l}</option>`).join('')}</select></div>
- <div class="bars12">${week.map((x,i)=>`<button data-date="${x.date}" aria-label="${x.date} ${suffix}${options[chartMetric12]} ${info.values[i]==null?'暂无完整数值':fmt(info.values[i],2)+' '+unit}" ${d.date===x.date?'aria-current="date"':''}><small>${info.values[i]==null?'—':fmt(info.values[i],unit==='g'?1:0)}</small><i style="--h:${100*(info.values[i]||0)/max}%"></i><span>${tagDay11(x.date)}</span></button>`).join('')}</div>
+ <div class="bars12">${week.map((x,i)=>`<button data-date="${x.date}" aria-label="${x.date} ${suffix}${options[chartMetric12]} ${info.values[i]==null?'暂无完整数值':esc(Week.shown(info.values[i]))+' '+unit}" ${d.date===x.date?'aria-current="date"':''}><small>${info.values[i]==null?'—':esc(quantity(info.values[i],unit==='g'?1:0))}</small><i style="--h:${100*(info.values[i]||0)/max}%"></i><span>${tagDay11(x.date)}</span></button>`).join('')}</div>
  <small>${avgNote}</small><button type="button" data-review143="chart" class="link143">核对每餐记录，查看周报 ${icon('chevron-right')}</button></div></div>
  ${foot(real12?'diary':'many')}`;
 }
@@ -7492,8 +7580,9 @@ function shiftAmount11(a){
 function energyRing11(plan,done){
  const a=done.kcal,b=plan.kcal,ok=b.count&&a.count&&b.known===b.count&&a.known===a.count&&b.value>0;
  const n=ok?Math.round(100*a.value/b.value):null;
- const label=n==null?'实记 / 计划':'已记占计划 '+n+'%';
- return `<div class="balance11"><div class="ring11" style="--pie:${Math.min(n||0,100)}%"><span>${n==null?icon('utensils'):n>999?'999%+':n+'%'}</span></div><div><small>${label}</small>
+ const shown=n===0&&a.value>0?'&lt;1':n;
+ const label=n==null?'实记 / 计划':'已记占计划 '+shown+'%';
+ return `<div class="balance11"><div class="ring11" style="--pie:${Math.min(n||0,100)}%"><span>${n==null?icon('utensils'):n>999?'999%+':shown+'%'}</span></div><div><small>${label}</small>
  <div class="kcal10"><strong>${statNumber(done,'kcal')}</strong><span> / ${statNumber(plan,'kcal')} kcal</span></div></div></div>`
 }
 function board11(days){
@@ -7850,8 +7939,7 @@ function renderHistory(){
  ).join(''):'<div class="placeholder">'+visual11(214)+'<h2>暂无导出记录</h2><p>保存或导出后，可在这里查看当时的餐单。</p><button data-tab="meals" class="secondary">编辑餐单</button></div>';
 }
 function statNumber(t,k){
- const x=t[k];if(!x.count||!x.known)return '—';
- return (x.known<x.count?'≥ ':'')+portion(x.value,k);
+ return subtotalText(t[k],k==='kcal'?0:1);
 }
 const metricIcons=[
  '<path d="M13 2c1 5-3 6-2 10 2-1 3-2 4-5 4 3 6 6 5 10a8.4 8.4 0 0 1-16-1c-.7-4 1-6 3-8-.2 2 .1 3 1 4-1-4 4-6 5-10Z"/><path d="M9 21c-2-3 1-5 3-7 0 2 3 3 3 5a3 3 0 0 1-1 2"/>',
@@ -7880,7 +7968,7 @@ function renderDistribution(){
  const [,label,unit]=displayMetrics.find(([key])=>key===k);
  $('dist12').innerHTML=foot('weigh',shares?'每餐'+label+' ÷ 当天所列'+label+'总量。当前分布来自已排餐单，没有预设每餐必须达到的比例。':'选择指标后，按已填的各餐数值计算占比。数据不全或合计为零时不计算比例。',label+'分布',true);
  const colors=['#bc8c4e','#428164','#517781','#a17d7e'];
- const value=s=>s.known?(s.known<s.count?'≥ ':'')+portion(s.value,k):'—';
+ const value=s=>subtotalText(s,k==='kcal'?0:1);
  let offset=0,arcs='';
  if(shares)shares.forEach((v,i)=>{
   if(v===0)return;
@@ -9174,7 +9262,7 @@ function diary(d,range){
  return `
  <div id="week-detail" hidden>
  <div class="chart-key"><span>计划</span><span>已记录</span> kcal</div>
- ${week.map(x=>`<button class="chart-row" data-date="${x.date}" ${x.date===d.date?'aria-current="date"':''}><span>${+x.date.slice(5,7)}/${+x.date.slice(8)}</span><span class="chart-lines"><i style="width:${100*x.planned/scale}%"></i><i style="width:${100*x.actual/scale}%"></i></span><span>${x.planned===null?'—':fmt(x.planned)}</span><b>${x.actual===null?'—':fmt(x.actual)}</b><small>${x.meals?x.meals+' 餐':'未记'}</small></button>`).join('')}
+ ${week.map(x=>`<button class="chart-row" data-date="${x.date}" ${x.date===d.date?'aria-current="date"':''}><span>${+x.date.slice(5,7)}/${+x.date.slice(8)}</span><span class="chart-lines"><i style="width:${100*x.planned/scale}%"></i><i style="width:${100*x.actual/scale}%"></i></span><span>${x.planned===null?'—':esc(quantity(x.planned))}</span><b>${x.actual===null?'—':esc(quantity(x.actual))}</b><small>${x.meals?x.meals+' 餐':'未记'}</small></button>`).join('')}
  <p>只汇总已记录的食物。未记录或热量资料不全的日期显示「—」，不按零计算。</p></div>`;
 }
 let logEditor=null,lastJournal132=null;
@@ -9339,7 +9427,7 @@ function kcalPanel(p,d,planned,actual,loggedMeals,gap){
  ${rows}
  <div class="goal10">${goal?`<div>每日目标 <b>${fmt(goal)} kcal</b></div>${gap==null?'':`<div>计划与目标差值 <b>${gap>0?'+':''}${fmt(gap)} kcal</b></div>`}`:`<button data-tab="profile">填写能量目标 ${icon('chevron-right')}</button>`}
  ${p.tdee?`<div>估算消耗 <b>${fmt(p.tdee)} kcal</b></div>`:''}
- ${count&&d.scope==='partial'?'<small>当前仅安排部分餐次</small>':''}
+ ${count&&d.scope==='partial'?'<small>当前仅安排部分餐次</small>':goal&&count&&gap==null?'<small>三餐和热量齐全后再比较目标。</small>':''}
  ${displayMetrics.some(([k])=>[actual[k],planned[k]].some(t=>t.count&&t.known<t.count))?'<small>≥ 仅计已知数据，— 表示无数据。</small>':''}
  </div><button class="go142" type="button" data-summary142><b>${meal11?picked11(meal11):''}营养明细</b><span>钙、铁、维生素等</span>${icon('chevron-right')}</button></section>`;
 }
@@ -9380,7 +9468,7 @@ function drawHome(){
   const {grams,uncertain}=groupSummary(known,types);
   return `<div class="splitline">${name} <b>${grams==null?'—':fmt(grams,1)+' g'}</b><em>${uncertain?'需换算或补录':'已列重量'}</em></div>`;
  }
- const gap=p.target!=null&&items.length&&t.kcal.known===items.length&&d.scope==='full'?Math.round(t.kcal.value-p.target):null;
+ const gap=planGap(d,t,p.target);
  keepInspection13($('tab-home'),`<div class="home-top">
   <div><h1>${layout11==='day'?datePart(d.date)+'<small>'+tagDay11(d.date)+'</small>':'<span class="weektag11">'+Number(range[0].date.slice(5,7))+'/'+Number(range[0].date.slice(-2))+' – '+Number(range.at(-1).date.slice(5,7))+'/'+Number(range.at(-1).date.slice(-2))+'</span>'}</h1>
   <p>${esc(displayName(p))}${p.goal?'　·　'+esc(GOALS[p.goal]):''}${d.label?'　·　'+esc(d.label):''}</p></div>
@@ -9718,15 +9806,15 @@ function updateComparison(){
  });
  const maxima=displayMetrics.map((m,i)=>Math.max(0,...values.map(row=>row[i]||0)));
  for(const [i,row]of values.entries()){
-  $('cmp-grid-'+i).innerHTML=row.map((v,j)=>`<span><small>${displayMetrics[j][1]} ${displayMetrics[j][2]}</small><strong>${v==null?'—':fmt(v,j?1:0)}</strong><i style="width:${maxima[j]&&v?100*v/maxima[j]:0}%"></i></span>`).join('');
+  $('cmp-grid-'+i).innerHTML=row.map((v,j)=>`<span><small>${displayMetrics[j][1]} ${displayMetrics[j][2]}</small><strong>${v==null?'—':esc(quantity(v,j?1:0))}</strong><i style="width:${maxima[j]&&v?100*v/maxima[j]:0}%"></i></span>`).join('');
  }
  const key=$('sort-cn').value;
  if(Micro.all[key])items.forEach((f,i)=>{
   const n=Micro.get(f,key),amount=fields[i].valueAsNumber,def=Micro.all[key];
-  $('cmp-grid-'+i).insertAdjacentHTML('beforeend','<span class="cmp-extra14"><small>'+esc(def[0])+' '+def[1]+'</small><strong>'+(amount>0&&fields[i].checkValidity()?Micro.value(n,amount/100):'—')+'</strong></span>');
+  $('cmp-grid-'+i).insertAdjacentHTML('beforeend','<span class="cmp-extra14"><small>'+esc(def[0])+' '+def[1]+Evidence.qualifier(f,key)+'</small><strong>'+(amount>0&&fields[i].checkValidity()?Micro.value(n,amount/100):'—')+'</strong></span>');
  });
  $('cmp-use131').disabled=bad;
- $('cmp-note').textContent=bad?'可输入 0.1–3000。无法等热量换算或超出范围时显示 —。':(lock?'以首项为基准，换算份量保留两位小数。':'各项可单独修改份量。')+'横条只比较同一列，— 表示数据缺失。请核对生熟状态与单位。';
+ $('cmp-note').textContent=bad?'可输入 0.1–3000。无法等热量换算或超出范围时显示 —。':(lock?'以首项为基准，换算份量保留两位小数。':'各项可单独修改份量。')+'横条只比较同一列，— 表示数据缺失。请核对生熟状态与单位。'+(items.some(f=>Evidence.note(f))?Evidence.caveat:'');
 }
 function initComparison(){
  $('cmp-values').innerHTML=compareFoods.map((k,i)=>{
@@ -9749,7 +9837,7 @@ $('cmp-clear').onclick=()=>{resetCompare();paintCompare();$('comparison').close(
 
 let visible148=[];
 let view11='grid',cap11=24;
-const units11=f=>Object.entries({carbs:'碳水',protein:'蛋白质',fat:'脂肪',insoluble:'不溶性纤维'}).map(([k,l])=>`<span>${l}<b>${f[k]==null?'—':fmt(f[k],1)}</b></span>`).join('');
+const units11=f=>Object.entries({carbs:'碳水',protein:'蛋白质',fat:'脂肪',insoluble:'不溶性纤维'}).map(([k,l])=>`<span>${l}<b>${f[k]==null?'—':esc(quantity(f[k],1))}</b></span>`).join('');
 function renderCard11(f,fav){
  return `<article class="food11">
  <label><input type="checkbox" data-compare="${f.id}" aria-label="选择${esc(f.name)} ${esc(f.state)}" ${compareFoods.includes(f.id)?'checked':''}></label>
@@ -9883,7 +9971,7 @@ document.addEventListener('click',async e=>{
     const k=displayMetrics[i]?.[0];
     if(k)cell.textContent=good&&Number.isFinite(f[k])?portion(f[k]*v/100,k):'—';
    });
-   microView14(f,good?v:null);$('converted').textContent=good?displayMetrics.map(([k,l,u])=>l+' '+(Number.isFinite(f[k])?fmt(v*f[k]/100,1)+u:'—')).join(' · '):'请填写 0.1–3000 g 可食净重';$('portion-details12').innerHTML=good?context([{food:f,amount:v}],'本份','','',false):foot('weigh');select('[data-insert]').forEach(b=>b.disabled=!good);};$('convert').oninput();
+   microView14(f,good?v:null);$('converted').textContent=good?displayMetrics.map(([k,l,u])=>l+' '+(Number.isFinite(f[k])?quantity(v*f[k]/100,1)+u:'—')).join(' · '):'请填写 0.1–3000 g 可食净重';$('portion-details12').innerHTML=good?context([{food:f,amount:v}],'本份','','',false):foot('weigh');select('[data-insert]').forEach(b=>b.disabled=!good);};$('convert').oninput();
  }
  if(a.insert){if(day().meals[a.to].length>=100)throw Error('本餐食材数量已达上限');checkpoint();day().meals[a.to].push({id:id(),amount:+$('convert').value,food:foodSnapshot(catalog[a.insert])});act12(day().meals[a.to].at(-1),'新增');changed();meal11=target11=a.to;layout11='day';renderMeals();$('details-dialog').close();showTab('home');toast('已添加至 '+day().date+' · '+displayName(person()));}
  if(a.swap){
